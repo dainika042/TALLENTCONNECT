@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect Admin - Reports & Trends</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .skill-gap-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            width: 150px;
+        }
+
+        .skill-bar-container {
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-demand {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+        }
+
+        .skill-supply {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            background: #38a169;
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+
+        .skill-gap-value {
+            width: 80px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .gap-high {
+            color: #e53e3e;
+        }
+
+        .gap-medium {
+            color: #dd6b20;
+        }
+
+        .gap-low {
+            color: #38a169;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn i {
+            margin-right: 5px;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .export-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Date Range Selector */
+        .date-range-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .date-range-selector select {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+
+        .skill-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        .skill-level {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .date-range-selector {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .export-options {
+                flex-direction: column;
+            }
+
+            .card-footer {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a>
+                </li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company
+                        Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li class="active"><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports
+                        & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive
+                        Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security &
+                        Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a>
+                </li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a>
+                </li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof
+                        Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Reports & Trends</h1>
+                <div class="date-range-selector">
+                    <span>Date Range:</span>
+                    <select id="time-range">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last Quarter</option>
+                        <option value="180">Last 6 Months</option>
+                        <option value="365">Last Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                    <div id="custom-range" style="display:none;">
+                        <input type="date" id="start-date">
+                        <span>to</span>
+                        <input type="date" id="end-date">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Analytics Dashboard</h2>
+                    <p>View platform performance metrics, trends, and generate custom reports.</p>
+                </div>
+                <button class="btn" id="export-full-report-btn"><i class="fas fa-download"></i> Export Full Report</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Students</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">12,548</div>
+                    <div class="stat-label">+324 this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Companies</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">248</div>
+                    <div class="stat-label">+12 this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Job Postings</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1,245</div>
+                    <div class="stat-label">+143 this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Placement Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">68%</div>
+                    <div class="stat-label">+5% from last month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs for Reports -->
+            <div class="tabs">
+                <div class="tab active" data-tab="registrations">Student Registrations</div>
+                <div class="tab" data-tab="companies">Top Companies</div>
+                <div class="tab" data-tab="skills">Skills Gap Analysis</div>
+                <div class="tab" data-tab="exports">Export Reports</div>
+            </div>
+
+            <!-- Student Registrations Tab -->
+            <div class="tab-content active" id="registrations-tab">
+                <div class="content-grid">
+                    <!-- Registration Trends Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Student Registration Trends</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="registrationChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="export-options">
+                                <button class="btn btn-success" id="export-registration-excel"><i class="fas fa-file-excel"></i> Export as Excel</button>
+                                <button class="btn btn-danger" id="export-registration-pdf"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demographic Breakdown Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Demographic Breakdown</h3>
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="demographicChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-detailed-demographics">View Detailed Demographics</button>
+                        </div>
+                    </div>
+
+                    <!-- College-wise Distribution Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Colleges by Registrations</h3>
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>College</th>
+                                            <th>Students</th>
+                                            <th>Growth</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>State Engineering College</td>
+                                            <td>1,245</td>
+                                            <td>+12%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>National Institute of Technology</td>
+                                            <td>987</td>
+                                            <td>+8%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Central University</td>
+                                            <td>845</td>
+                                            <td>+15%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tech Institute of Science</td>
+                                            <td>723</td>
+                                            <td>+5%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Regional Engineering College</td>
+                                            <td>654</td>
+                                            <td>+10%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-all-colleges">View All Colleges</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Companies Tab -->
+            <div class="tab-content" id="companies-tab">
+                <div class="content-grid">
+                    <!-- Top Hiring Companies Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Hiring Companies</h3>
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="companiesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="export-options">
+                                <button class="btn btn-success" id="export-companies-excel"><i class="fas fa-file-excel"></i> Export as Excel</button>
+                                <button class="btn btn-danger" id="export-companies-pdf"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Industry Breakdown Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Industry Breakdown</h3>
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="industryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-industry-trends">View Industry Trends</button>
+                        </div>
+                    </div>
+
+                    <!-- Company Hiring Stats Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Company Hiring Statistics</h3>
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Company</th>
+                                            <th>Jobs Posted</th>
+                                            <th>Hires</th>
+                                            <th>Conversion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>TechNova Solutions</td>
+                                            <td>45</td>
+                                            <td>32</td>
+                                            <td>71%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DataInsight Analytics</td>
+                                            <td>38</td>
+                                            <td>28</td>
+                                            <td>74%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CloudScape Technologies</td>
+                                            <td>32</td>
+                                            <td>24</td>
+                                            <td>75%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>WebCraft Studios</td>
+                                            <td>28</td>
+                                            <td>19</td>
+                                            <td>68%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SecureNet Systems</td>
+                                            <td>25</td>
+                                            <td>18</td>
+                                            <td>72%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-all-companies">View All Companies</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Gap Analysis Tab -->
+            <div class="tab-content" id="skills-tab">
+                <div class="content-grid">
+                    <!-- Skills Gap Overview Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Skills Gap Analysis</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="skillsGapChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="export-options">
+                                <button class="btn btn-success" id="export-skills-excel"><i class="fas fa-file-excel"></i> Export as Excel</button>
+                                <button class="btn btn-danger" id="export-skills-pdf"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Gap Details Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Skills Gap Details</h3>
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="skill-gap-item">
+                                <div class="skill-name">JavaScript</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar">
+                                        <div class="skill-demand" style="width: 85%;"></div>
+                                        <div class="skill-supply" style="width: 65%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-gap-value gap-high">-20%</div>
+                            </div>
+
+                            <div class="skill-gap-item">
+                                <div class="skill-name">Python</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar">
+                                        <div class="skill-demand" style="width: 78%;"></div>
+                                        <div class="skill-supply" style="width: 70%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-gap-value gap-medium">-8%</div>
+                            </div>
+
+                            <div class="skill-gap-item">
+                                <div class="skill-name">Cloud Computing</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar">
+                                        <div class="skill-demand" style="width: 72%;"></div>
+                                        <div class="skill-supply" style="width: 45%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-gap-value gap-high">-27%</div>
+                            </div>
+
+                            <div class="skill-gap-item">
+                                <div class="skill-name">Data Analysis</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar">
+                                        <div class="skill-demand" style="width: 68%;"></div>
+                                        <div class="skill-supply" style="width: 62%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-gap-value gap-medium">-6%</div>
+                            </div>
+
+                            <div class="skill-gap-item">
+                                <div class="skill-name">UI/UX Design</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar">
+                                        <div class="skill-demand" style="width: 55%;"></div>
+                                        <div class="skill-supply" style="width: 52%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-gap-value gap-low">-3%</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="generate-detailed-report">Generate Detailed Report</button>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Actions Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recommended Actions</h3>
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="skill-item">
+                                <div class="skill-name">JavaScript</div>
+                                <div class="skill-level">Add advanced JS modules</div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">Cloud Computing</div>
+                                <div class="skill-level">Partner with cloud certification providers</div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">Data Analysis</div>
+                                <div class="skill-level">Introduce real-world data projects</div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">Python</div>
+                                <div class="skill-level">Enhance framework training (Django, Flask)</div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">UI/UX Design</div>
+                                <div class="skill-level">Add design tool workshops</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="implement-recommendations">Implement Recommendations</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Reports Tab -->
+            <div class="tab-content" id="exports-tab">
+                <div class="content-grid">
+                    <!-- Report Generator Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Custom Report Generator</h3>
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Report Type</label>
+                                <select class="form-control" id="report-type">
+                                    <option>Student Registration Report</option>
+                                    <option>Company Activity Report</option>
+                                    <option>Job Market Analysis</option>
+                                    <option>Skills Gap Report</option>
+                                    <option>Placement Statistics</option>
+                                    <option>Comprehensive Platform Report</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date Range</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="date" class="form-control" id="start-date-custom">
+                                    <span style="line-height: 35px;">to</span>
+                                    <input type="date" class="form-control" id="end-date-custom">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Format</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="format-pdf" checked>
+                                        <label for="format-pdf">PDF</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="format-excel">
+                                        <label for="format-excel">Excel</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="format-csv">
+                                        <label for="format-csv">CSV</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Include Data</label>
+                                <div style="display: flex; flex-direction: column; gap: 5px;">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="data-summary" checked>
+                                        <label for="data-summary">Summary Statistics</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="data-charts" checked>
+                                        <label for="data-charts">Charts & Graphs</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="data-raw">
+                                        <label for="data-raw">Raw Data</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="data-recommendations" checked>
+                                        <label for="data-recommendations">Recommendations</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="generate-custom-report"><i class="fas fa-file-export"></i> Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- Report History Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recently Generated Reports</h3>
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Report Name</th>
+                                            <th>Generated On</th>
+                                            <th>Format</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Monthly_Student_Report_Aug_2023.pdf</td>
+                                            <td>Sep 1, 2023</td>
+                                            <td>PDF</td>
+                                            <td>
+                                                <button class="btn btn-view download-report" data-report="Monthly_Student_Report_Aug_2023.pdf" style="padding: 5px 8px;"><i
+                                                        class="fas fa-download"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Company_Activity_Q2_2023.xlsx</td>
+                                            <td>Jul 5, 2023</td>
+                                            <td>Excel</td>
+                                            <td>
+                                                <button class="btn btn-view download-report" data-report="Company_Activity_Q2_2023.xlsx" style="padding: 5px 8px;"><i
+                                                        class="fas fa-download"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Skills_Gap_Analysis_2023.pdf</td>
+                                            <td>Jun 15, 2023</td>
+                                            <td>PDF</td>
+                                            <td>
+                                                <button class="btn btn-view download-report" data-report="Skills_Gap_Analysis_2023.pdf" style="padding: 5px 8px;"><i
+                                                        class="fas fa-download"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Placement_Stats_H1_2023.csv</td>
+                                            <td>Jul 1, 2023</td>
+                                            <td>CSV</td>
+                                            <td>
+                                                <button class="btn btn-view download-report" data-report="Placement_Stats_H1_2023.csv" style="padding: 5px 8px;"><i
+                                                        class="fas fa-download"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-all-reports">View All Reports</button>
+                        </div>
+                    </div>
+
+                    <!-- Automated Reports Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Automated Report Scheduling</h3>
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Report Type</label>
+                                <select class="form-control" id="scheduled-report-type">
+                                    <option>Weekly Student Registration Report</option>
+                                    <option>Monthly Company Activity Report</option>
+                                    <option>Quarterly Skills Gap Analysis</option>
+                                    <option>Custom Report</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Frequency</label>
+                                <select class="form-control" id="report-frequency">
+                                    <option>Daily</option>
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                    <option>Quarterly</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Recipients</label>
+                                <input type="text" class="form-control" id="report-recipients" placeholder="Enter email addresses">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Format</label>
+                                <select class="form-control" id="scheduled-format">
+                                    <option>PDF</option>
+                                    <option>Excel</option>
+                                    <option>Both</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="schedule-enabled">
+                                    <label for="schedule-enabled">Enabled</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="save-schedule"><i class="fas fa-save"></i> Save Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Full Report Export Modal -->
+    <div class="modal" id="full-report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Full Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Report Format</label>
+                    <select class="form-control" id="full-report-format">
+                        <option value="pdf">PDF Document</option>
+                        <option value="excel">Excel Spreadsheet</option>
+                        <option value="both">Both Formats</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Include Data</label>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="full-summary" checked>
+                            <label for="full-summary">Summary Statistics</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="full-charts" checked>
+                            <label for="full-charts">Charts & Graphs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="full-raw">
+                            <label for="full-raw">Raw Data</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="full-recommendations" checked>
+                            <label for="full-recommendations">Recommendations</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date Range</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="date" class="form-control" id="full-start-date">
+                        <span style="line-height: 35px;">to</span>
+                        <input type="date" class="form-control" id="full-end-date">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancel-full-report">Cancel</button>
+                <button class="btn btn-primary" id="confirm-full-report">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Demographics Modal -->
+    <div class="modal" id="demographics-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detailed Demographics</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chart-container">
+                    <canvas id="detailedDemographicsChart"></canvas>
+                </div>
+                <div class="table-container" style="margin-top: 20px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Branch</th>
+                                <th>Students</th>
+                                <th>Percentage</th>
+                                <th>Growth</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Computer Science</td>
+                                <td>5,647</td>
+                                <td>45%</td>
+                                <td>+8%</td>
+                            </tr>
+                            <tr>
+                                <td>Electrical</td>
+                                <td>2,509</td>
+                                <td>20%</td>
+                                <td>+5%</td>
+                            </tr>
+                            <tr>
+                                <td>Mechanical</td>
+                                <td>1,882</td>
+                                <td>15%</td>
+                                <td>+3%</td>
+                            </tr>
+                            <tr>
+                                <td>Civil</td>
+                                <td>1,506</td>
+                                <td>12%</td>
+                                <td>+2%</td>
+                            </tr>
+                            <tr>
+                                <td>Other</td>
+                                <td>1,004</td>
+                                <td>8%</td>
+                                <td>+4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-demographics">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Colleges Modal -->
+    <div class="modal" id="colleges-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Colleges</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>College</th>
+                                <th>Students</th>
+                                <th>Growth</th>
+                                <th>Placement Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>State Engineering College</td>
+                                <td>1,245</td>
+                                <td>+12%</td>
+                                <td>78%</td>
+                            </tr>
+                            <tr>
+                                <td>National Institute of Technology</td>
+                                <td>987</td>
+                                <td>+8%</td>
+                                <td>82%</td>
+                            </tr>
+                            <tr>
+                                <td>Central University</td>
+                                <td>845</td>
+                                <td>+15%</td>
+                                <td>75%</td>
+                            </tr>
+                            <tr>
+                                <td>Tech Institute of Science</td>
+                                <td>723</td>
+                                <td>+5%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td>Regional Engineering College</td>
+                                <td>654</td>
+                                <td>+10%</td>
+                                <td>72%</td>
+                            </tr>
+                            <tr>
+                                <td>Metropolitan University</td>
+                                <td>543</td>
+                                <td>+7%</td>
+                                <td>68%</td>
+                            </tr>
+                            <tr>
+                                <td>Global Tech Institute</td>
+                                <td>498</td>
+                                <td>+9%</td>
+                                <td>80%</td>
+                            </tr>
+                            <tr>
+                                <td>Innovation College of Engineering</td>
+                                <td>432</td>
+                                <td>+6%</td>
+                                <td>74%</td>
+                            </tr>
+                            <tr>
+                                <td>Advanced Science University</td>
+                                <td>398</td>
+                                <td>+11%</td>
+                                <td>76%</td>
+                            </tr>
+                            <tr>
+                                <td>Future Tech College</td>
+                                <td>365</td>
+                                <td>+13%</td>
+                                <td>79%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-colleges">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Industry Trends Modal -->
+    <div class="modal" id="industry-trends-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Industry Trends</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chart-container">
+                    <canvas id="industryTrendsChart"></canvas>
+                </div>
+                <div class="table-container" style="margin-top: 20px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Industry</th>
+                                <th>Job Postings</th>
+                                <th>Growth</th>
+                                <th>Average Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>IT Services</td>
+                                <td>436</td>
+                                <td>+15%</td>
+                                <td>$65,000</td>
+                            </tr>
+                            <tr>
+                                <td>Software Products</td>
+                                <td>311</td>
+                                <td>+22%</td>
+                                <td>$78,000</td>
+                            </tr>
+                            <tr>
+                                <td>E-Commerce</td>
+                                <td>249</td>
+                                <td>+18%</td>
+                                <td>$62,000</td>
+                            </tr>
+                            <tr>
+                                <td>Finance</td>
+                                <td>187</td>
+                                <td>+12%</td>
+                                <td>$71,000</td>
+                            </tr>
+                            <tr>
+                                <td>Other</td>
+                                <td>62</td>
+                                <td>+8%</td>
+                                <td>$58,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-industry-trends">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Companies Modal -->
+    <div class="modal" id="all-companies-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Companies</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Jobs Posted</th>
+                                <th>Hires</th>
+                                <th>Conversion</th>
+                                <th>Industry</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TechNova Solutions</td>
+                                <td>45</td>
+                                <td>32</td>
+                                <td>71%</td>
+                                <td>IT Services</td>
+                            </tr>
+                            <tr>
+                                <td>DataInsight Analytics</td>
+                                <td>38</td>
+                                <td>28</td>
+                                <td>74%</td>
+                                <td>Software Products</td>
+                            </tr>
+                            <tr>
+                                <td>CloudScape Technologies</td>
+                                <td>32</td>
+                                <td>24</td>
+                                <td>75%</td>
+                                <td>IT Services</td>
+                            </tr>
+                            <tr>
+                                <td>WebCraft Studios</td>
+                                <td>28</td>
+                                <td>19</td>
+                                <td>68%</td>
+                                <td>Software Products</td>
+                            </tr>
+                            <tr>
+                                <td>SecureNet Systems</td>
+                                <td>25</td>
+                                <td>18</td>
+                                <td>72%</td>
+                                <td>IT Services</td>
+                            </tr>
+                            <tr>
+                                <td>FinTech Global</td>
+                                <td>22</td>
+                                <td>16</td>
+                                <td>73%</td>
+                                <td>Finance</td>
+                            </tr>
+                            <tr>
+                                <td>MarketPlace Pro</td>
+                                <td>20</td>
+                                <td>14</td>
+                                <td>70%</td>
+                                <td>E-Commerce</td>
+                            </tr>
+                            <tr>
+                                <td>AutoTech Innovations</td>
+                                <td>18</td>
+                                <td>12</td>
+                                <td>67%</td>
+                                <td>Other</td>
+                            </tr>
+                            <tr>
+                                <td>HealthCare Solutions</td>
+                                <td>15</td>
+                                <td>10</td>
+                                <td>67%</td>
+                                <td>Other</td>
+                            </tr>
+                            <tr>
+                                <td>EduTech Pioneers</td>
+                                <td>12</td>
+                                <td>8</td>
+                                <td>67%</td>
+                                <td>Other</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-all-companies">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Skills Report Modal -->
+    <div class="modal" id="detailed-skills-report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generate Detailed Skills Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Report Format</label>
+                    <select class="form-control" id="skills-report-format">
+                        <option value="pdf">PDF Document</option>
+                        <option value="excel">Excel Spreadsheet</option>
+                        <option value="both">Both Formats</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Include Skills</label>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-js" checked>
+                            <label for="skill-js">JavaScript</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-python" checked>
+                            <label for="skill-python">Python</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-cloud" checked>
+                            <label for="skill-cloud">Cloud Computing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-data" checked>
+                            <label for="skill-data">Data Analysis</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-ui" checked>
+                            <label for="skill-ui">UI/UX Design</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill-communication">
+                            <label for="skill-communication">Communication</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Include Analysis</label>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="analysis-gap" checked>
+                            <label for="analysis-gap">Skills Gap Analysis</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="analysis-trends" checked>
+                            <label for="analysis-trends">Trend Analysis</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="analysis-recommendations" checked>
+                            <label for="analysis-recommendations">Recommendations</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancel-skills-report">Cancel</button>
+                <button class="btn btn-primary" id="confirm-skills-report">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implement Recommendations Modal -->
+    <div class="modal" id="implement-recommendations-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Implement Recommendations</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select Recommendations to Implement</label>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="rec-js" checked>
+                            <label for="rec-js">Add advanced JavaScript modules</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="rec-cloud" checked>
+                            <label for="rec-cloud">Partner with cloud certification providers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="rec-data" checked>
+                            <label for="rec-data">Introduce real-world data projects</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="rec-python">
+                            <label for="rec-python">Enhance framework training (Django, Flask)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="rec-ui">
+                            <label for="rec-ui">Add design tool workshops</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Implementation Timeline</label>
+                    <select class="form-control" id="implementation-timeline">
+                        <option>Immediate (1-2 weeks)</option>
+                        <option>Short-term (1 month)</option>
+                        <option>Medium-term (3 months)</option>
+                        <option>Long-term (6 months)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea class="form-control" id="implementation-notes" rows="3" placeholder="Add any additional implementation details..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancel-implementation">Cancel</button>
+                <button class="btn btn-primary" id="confirm-implementation">Confirm Implementation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Reports Modal -->
+    <div class="modal" id="all-reports-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Generated Reports</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report Name</th>
+                                <th>Generated On</th>
+                                <th>Type</th>
+                                <th>Format</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monthly_Student_Report_Aug_2023.pdf</td>
+                                <td>Sep 1, 2023</td>
+                                <td>Student Registration</td>
+                                <td>PDF</td>
+                                <td>2.4 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Monthly_Student_Report_Aug_2023.pdf" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Company_Activity_Q2_2023.xlsx</td>
+                                <td>Jul 5, 2023</td>
+                                <td>Company Activity</td>
+                                <td>Excel</td>
+                                <td>1.8 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Company_Activity_Q2_2023.xlsx" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Skills_Gap_Analysis_2023.pdf</td>
+                                <td>Jun 15, 2023</td>
+                                <td>Skills Gap</td>
+                                <td>PDF</td>
+                                <td>3.1 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Skills_Gap_Analysis_2023.pdf" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Placement_Stats_H1_2023.csv</td>
+                                <td>Jul 1, 2023</td>
+                                <td>Placement Statistics</td>
+                                <td>CSV</td>
+                                <td>1.2 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Placement_Stats_H1_2023.csv" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Platform_Performance_Q2_2023.pdf</td>
+                                <td>Jul 10, 2023</td>
+                                <td>Platform Performance</td>
+                                <td>PDF</td>
+                                <td>4.2 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Platform_Performance_Q2_2023.pdf" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Job_Market_Analysis_2023.xlsx</td>
+                                <td>May 20, 2023</td>
+                                <td>Job Market</td>
+                                <td>Excel</td>
+                                <td>2.7 MB</td>
+                                <td>
+                                    <button class="btn btn-view download-report" data-report="Job_Market_Analysis_2023.xlsx" style="padding: 5px 8px;"><i
+                                            class="fas fa-download"></i></button>
+                                    <button class="btn btn-danger" style="padding: 5px 8px;"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-all-reports">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Date range selector
+        document.getElementById('time-range').addEventListener('change', function () {
+            const customRange = document.getElementById('custom-range');
+            if (this.value === 'custom') {
+                customRange.style.display = 'flex';
+            } else {
+                customRange.style.display = 'none';
+            }
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modals when clicking the close button
+        document.querySelectorAll('.close-modal').forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+            });
+        });
+
+        // Close modals when clicking outside the modal content
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Button event listeners
+        document.getElementById('export-full-report-btn').addEventListener('click', function() {
+            openModal('full-report-modal');
+        });
+
+        document.getElementById('confirm-full-report').addEventListener('click', function() {
+            const format = document.getElementById('full-report-format').value;
+            swal(`Full report exported successfully as ${format.toUpperCase()}!`);
+            closeModal('full-report-modal');
+        });
+
+        document.getElementById('cancel-full-report').addEventListener('click', function() {
+            closeModal('full-report-modal');
+        });
+
+        document.getElementById('view-detailed-demographics').addEventListener('click', function() {
+            openModal('demographics-modal');
+        });
+
+        document.getElementById('close-demographics').addEventListener('click', function() {
+            closeModal('demographics-modal');
+        });
+
+        document.getElementById('view-all-colleges').addEventListener('click', function() {
+            openModal('colleges-modal');
+        });
+
+        document.getElementById('close-colleges').addEventListener('click', function() {
+            closeModal('colleges-modal');
+        });
+
+        document.getElementById('view-industry-trends').addEventListener('click', function() {
+            openModal('industry-trends-modal');
+        });
+
+        document.getElementById('close-industry-trends').addEventListener('click', function() {
+            closeModal('industry-trends-modal');
+        });
+
+        document.getElementById('view-all-companies').addEventListener('click', function() {
+            openModal('all-companies-modal');
+        });
+
+        document.getElementById('close-all-companies').addEventListener('click', function() {
+            closeModal('all-companies-modal');
+        });
+
+        document.getElementById('generate-detailed-report').addEventListener('click', function() {
+            openModal('detailed-skills-report-modal');
+        });
+
+        document.getElementById('confirm-skills-report').addEventListener('click', function() {
+            const format = document.getElementById('skills-report-format').value;
+            swal(`Detailed skills report generated successfully as ${format.toUpperCase()}!`);
+            closeModal('detailed-skills-report-modal');
+        });
+
+        document.getElementById('cancel-skills-report').addEventListener('click', function() {
+            closeModal('detailed-skills-report-modal');
+        });
+
+        document.getElementById('implement-recommendations').addEventListener('click', function() {
+            openModal('implement-recommendations-modal');
+        });
+
+        document.getElementById('confirm-implementation').addEventListener('click', function() {
+            const timeline = document.getElementById('implementation-timeline').value;
+            swal(`Recommendations implementation scheduled for ${timeline}!`);
+            closeModal('implement-recommendations-modal');
+        });
+
+        document.getElementById('cancel-implementation').addEventListener('click', function() {
+            closeModal('implement-recommendations-modal');
+        });
+
+        document.getElementById('view-all-reports').addEventListener('click', function() {
+            openModal('all-reports-modal');
+        });
+
+        document.getElementById('close-all-reports').addEventListener('click', function() {
+            closeModal('all-reports-modal');
+        });
+
+        // Export buttons functionality
+        document.querySelectorAll('.btn-success, .btn-danger').forEach(button => {
+            button.addEventListener('click', function () {
+                const format = this.textContent.includes('Excel') ? 'Excel' : 'PDF';
+                const chartType = this.closest('.content-card').querySelector('h3').textContent;
+                swal(`${chartType} exported successfully as ${format}!`);
+            });
+        });
+
+        // Download report buttons
+        document.querySelectorAll('.download-report').forEach(button => {
+            button.addEventListener('click', function() {
+                const reportName = this.getAttribute('data-report');
+                swal(`Downloading ${reportName}...`);
+            });
+        });
+
+        // Generate custom report
+        document.getElementById('generate-custom-report').addEventListener('click', function() {
+            const reportType = document.getElementById('report-type').value;
+            swal(`Custom ${reportType} generated successfully!`);
+        });
+
+        // Save schedule
+        document.getElementById('save-schedule').addEventListener('click', function() {
+            swal('Report schedule saved successfully!');
+        });
+
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function () {
+            // Registration Trends Chart
+            const registrationCtx = document.getElementById('registrationChart').getContext('2d');
+            const registrationChart = new Chart(registrationCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                    datasets: [{
+                        label: 'Student Registrations',
+                        data: [850, 920, 878, 1085, 1140, 1260, 1320, 1420],
+                        borderColor: '#4b6cb7',
+                        backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Monthly Student Registration Trend'
+                        }
+                    }
+                }
+            });
+
+            // Demographic Chart
+            const demographicCtx = document.getElementById('demographicChart').getContext('2d');
+            const demographicChart = new Chart(demographicCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Computer Science', 'Electrical', 'Mechanical', 'Civil', 'Other'],
+                    datasets: [{
+                        data: [45, 20, 15, 12, 8],
+                        backgroundColor: [
+                            '#4b6cb7',
+                            '#38a169',
+                            '#dd6b20',
+                            '#e53e3e',
+                            '#805ad5'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Registrations by Engineering Branch'
+                        }
+                    }
+                }
+            });
+
+            // Detailed Demographics Chart
+            const detailedDemographicsCtx = document.getElementById('detailedDemographicsChart').getContext('2d');
+            const detailedDemographicsChart = new Chart(detailedDemographicsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Computer Science', 'Electrical', 'Mechanical', 'Civil', 'Other'],
+                    datasets: [{
+                        label: 'Number of Students',
+                        data: [5647, 2509, 1882, 1506, 1004],
+                        backgroundColor: '#4b6cb7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Detailed Student Demographics by Branch'
+                        }
+                    }
+                }
+            });
+
+            // Top Companies Chart
+            const companiesCtx = document.getElementById('companiesChart').getContext('2d');
+            const companiesChart = new Chart(companiesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['TechNova', 'DataInsight', 'CloudScape', 'WebCraft', 'SecureNet'],
+                    datasets: [{
+                        label: 'Number of Hires',
+                        data: [32, 28, 24, 19, 18],
+                        backgroundColor: '#4b6cb7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Top Companies by Number of Hires'
+                        }
+                    }
+                }
+            });
+
+            // Industry Breakdown Chart
+            const industryCtx = document.getElementById('industryChart').getContext('2d');
+            const industryChart = new Chart(industryCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['IT Services', 'Software Products', 'E-Commerce', 'Finance', 'Other'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#4b6cb7',
+                            '#38a169',
+                            '#dd6b20',
+                            '#e53e3e',
+                            '#805ad5'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Jobs by Industry'
+                        }
+                    }
+                }
+            });
+
+            // Industry Trends Chart
+            const industryTrendsCtx = document.getElementById('industryTrendsChart').getContext('2d');
+            const industryTrendsChart = new Chart(industryTrendsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                    datasets: [
+                        {
+                            label: 'IT Services',
+                            data: [35, 38, 42, 45, 48, 50, 52, 55],
+                            borderColor: '#4b6cb7',
+                            backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Software Products',
+                            data: [20, 22, 25, 28, 30, 32, 34, 36],
+                            borderColor: '#38a169',
+                            backgroundColor: 'rgba(56, 161, 105, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'E-Commerce',
+                            data: [15, 16, 18, 20, 22, 24, 26, 28],
+                            borderColor: '#dd6b20',
+                            backgroundColor: 'rgba(221, 107, 32, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Industry Growth Trends'
+                        }
+                    }
+                }
+            });
+
+            // Skills Gap Chart
+            const skillsGapCtx = document.getElementById('skillsGapChart').getContext('2d');
+            const skillsGapChart = new Chart(skillsGapCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['JavaScript', 'Python', 'Cloud', 'Data Analysis', 'UI/UX', 'Communication'],
+                    datasets: [
+                        {
+                            label: 'Industry Demand',
+                            data: [85, 78, 72, 68, 55, 80],
+                            backgroundColor: 'rgba(75, 108, 183, 0.2)',
+                            borderColor: '#4b6cb7',
+                            pointBackgroundColor: '#4b6cb7'
+                        },
+                        {
+                            label: 'Student Skills',
+                            data: [65, 70, 45, 62, 52, 75],
+                            backgroundColor: 'rgba(56, 161, 105, 0.2)',
+                            borderColor: '#38a169',
+                            pointBackgroundColor: '#38a169'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Skills Gap Analysis'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

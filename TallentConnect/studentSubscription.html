@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Subscriptions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .plan {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .plan:hover { transform: translateY(-5px); }
+    .plan h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #2a9d8f;
+    }
+    ul { list-style: none; padding: 0; }
+    li { margin: 8px 0; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2a9d8f;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover { background: #21867a; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center; color:#333; margin-top:30px;">Choose Your Subscription Plan</h1>
+  <div class="container">
+    <!-- Starter Plan -->
+    <div class="plan">
+      <h2>Starter Plan</h2>
+      <p class="price">Free / ₹499</p>
+      <ul>
+        <li>✔ Access to basic career roadmaps</li>
+        <li>✔ Weekly trending job updates</li>
+        <li>✔ Resume & profile builder</li>
+        <li>✔ Limited coding challenges</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+
+    <!-- Pro Plan -->
+    <div class="plan">
+      <h2>Pro Plan</h2>
+      <p class="price">₹1,499 / month</p>
+      <ul>
+        <li>✔ Everything in Starter</li>
+        <li>✔ Access to real-world projects</li>
+        <li>✔ Mock interviews with experts</li>
+        <li>✔ Job & Internship referrals</li>
+        <li>✔ Access to interview Q&A database</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+
+    <!-- Elite Plan -->
+    <div class="plan">
+      <h2>Elite Plan</h2>
+      <p class="price">₹3,499 / month</p>
+      <ul>
+        <li>✔ Everything in Pro</li>
+        <li>✔ 1-on-1 mentorship with industry leaders</li>
+        <li>✔ Exclusive hackathons & competitions</li>
+        <li>✔ Career consultation sessions</li>
+        <li>✔ Priority access to hiring drives</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        alert("Plan selected! Payment integration coming soon.");
+      });
+    });
+  </script>
+</body>
+</html>

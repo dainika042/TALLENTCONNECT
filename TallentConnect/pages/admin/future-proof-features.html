@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect Admin - Future-Proof Features</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .institute-item, .language-item, .payment-item, .api-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .institute-item:last-child, .language-item:last-child, .payment-item:last-child, .api-item:last-child {
+            border-bottom: none;
+        }
+        
+        .institute-name, .language-name, .payment-name, .api-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .institute-details, .language-details, .payment-details, .api-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .institute-details i, .language-details i, .payment-details i, .api-details i {
+            margin-right: 5px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-active {
+            background-color: #e6f7ee;
+            color: #28a745;
+        }
+        
+        .status-pending {
+            background-color: #fff4e5;
+            color: #f90;
+        }
+        
+        .status-inactive {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .status-premium {
+            background-color: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-edit {
+            background: #fff4e5;
+            color: #f90;
+        }
+        
+        .btn-edit:hover {
+            background: #ffe6cc;
+        }
+        
+        .btn-delete {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-delete:hover {
+            background: #f1b0b7;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Progress bar for language translation */
+        .translation-progress {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .translation-progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+        }
+        
+        /* Pricing table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .pricing-table th, .pricing-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .pricing-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .pricing-table tr:hover {
+            background-color: #f1f5f9;
+        }
+        
+        /* API status indicators */
+        .api-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .api-status-active {
+            background-color: #38a169;
+        }
+        
+        .api-status-inactive {
+            background-color: #e53e3e;
+        }
+        
+        .api-status-pending {
+            background-color: #f90;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+                position: absolute;
+                height: calc(100vh - 70px);
+                z-index: 99;
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .sidebar-menu {
+                display: block;
+            }
+            
+            .sidebar-menu li {
+                padding: 15px 25px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                padding: 12px 15px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            
+            .tab.active {
+                border-bottom: 2px solid #4b6cb7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li class="active"><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Future-Proof Features</h1>
+                <button class="btn btn-primary" id="systemSettingsBtn"><i class="fas fa-cog"></i> System Settings</button>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Platform Expansion & Integration</h2>
+                    <p>Manage multi-institute support, language options, payment systems, and API integrations.</p>
+                </div>
+                <button class="btn" id="helpCenterBtn"><i class="fas fa-question-circle"></i> Help Center</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Connected Institutes</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">+3 in last 30 days</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Languages</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Supported languages</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Premium Employers</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">48</div>
+                    <div class="stat-label">Active paid accounts</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>API Integrations</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Active integrations</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for Future-Proof Features -->
+            <div class="tabs">
+                <div class="tab active" data-tab="institutes">Multi-Institute Management</div>
+                <div class="tab" data-tab="languages">Multi-Language Support</div>
+                <div class="tab" data-tab="payments">Payment Integration</div>
+                <div class="tab" data-tab="api">API Integration</div>
+            </div>
+            
+            <!-- Multi-Institute Management Tab -->
+            <div class="tab-content active" id="institutes-tab">
+                <div class="content-grid">
+                    <!-- Institute Management Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Institute Management</h3>
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Search Institutes</label>
+                                <input type="text" class="form-control" placeholder="Search by name, location...">
+                            </div>
+                            
+                            <div class="institute-item">
+                                <div class="institute-name">
+                                    State Engineering College
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <div class="institute-details"><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</div>
+                                <div class="institute-details"><i class="fas fa-users"></i> 1,245 students | 28 companies</div>
+                                <div class="institute-details"><i class="fas fa-user-tie"></i> Admin: Dr. Rajesh Sharma</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-institute-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-institute-btn"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-delete delete-institute-btn"><i class="fas fa-times"></i> Remove</button>
+                                </div>
+                            </div>
+                            
+                            <div class="institute-item">
+                                <div class="institute-name">
+                                    National Institute of Technology
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <div class="institute-details"><i class="fas fa-map-marker-alt"></i> Delhi, NCR</div>
+                                <div class="institute-details"><i class="fas fa-users"></i> 2,100 students | 45 companies</div>
+                                <div class="institute-details"><i class="fas fa-user-tie"></i> Admin: Prof. Meena Kapoor</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-institute-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-institute-btn"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-delete delete-institute-btn"><i class="fas fa-times"></i> Remove</button>
+                                </div>
+                            </div>
+                            
+                            <div class="institute-item">
+                                <div class="institute-name">
+                                    Regional Technical College
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                                <div class="institute-details"><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka</div>
+                                <div class="institute-details"><i class="fas fa-users"></i> 845 students | 15 companies</div>
+                                <div class="institute-details"><i class="fas fa-user-tie"></i> Admin: Mr. Suresh Kumar</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-institute-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-institute-btn"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-success approve-institute-btn"><i class="fas fa-check"></i> Approve</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="addInstituteBtn"><i class="fas fa-plus"></i> Add New Institute</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Institute Statistics Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Institute Statistics</h3>
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="institute-item">
+                                <div class="institute-name">Top Institutes by Placement Rate</div>
+                                <div class="institute-details"><i class="fas fa-trophy"></i> National Institute of Technology: 82%</div>
+                                <div class="institute-details"><i class="fas fa-trophy"></i> State Engineering College: 78%</div>
+                                <div class="institute-details"><i class="fas fa-trophy"></i> Central Technical University: 75%</div>
+                            </div>
+                            
+                            <div class="institute-item">
+                                <div class="institute-name">Regional Distribution</div>
+                                <div class="institute-details"><i class="fas fa-map-pin"></i> North India: 8 institutes</div>
+                                <div class="institute-details"><i class="fas fa-map-pin"></i> South India: 10 institutes</div>
+                                <div class="institute-details"><i class="fas fa-map-pin"></i> East India: 3 institutes</div>
+                                <div class="institute-details"><i class="fas fa-map-pin"></i> West India: 3 institutes</div>
+                            </div>
+                            
+                            <div class="institute-item">
+                                <div class="institute-name">Growth Trends</div>
+                                <div class="institute-details"><i class="fas fa-chart-line"></i> 35% increase in institutes in last year</div>
+                                <div class="institute-details"><i class="fas fa-users"></i> 62% increase in student registrations</div>
+                                <div class="institute-details"><i class="fas fa-building"></i> 48% increase in company partnerships</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="viewInstituteReportBtn">View Full Report</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Institute Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Add New Institute</h3>
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Institute Name</label>
+                                <input type="text" class="form-control" placeholder="Enter institute name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Institute Type</label>
+                                <select class="form-control">
+                                    <option>Engineering College</option>
+                                    <option>University</option>
+                                    <option>Polytechnic</option>
+                                    <option>ITI</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" class="form-control" placeholder="City">
+                                </div>
+                                <div class="form-group">
+                                    <label>State</label>
+                                    <select class="form-control">
+                                        <option>Maharashtra</option>
+                                        <option>Karnataka</option>
+                                        <option>Tamil Nadu</option>
+                                        <option>Delhi</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Admin Contact</label>
+                                <input type="email" class="form-control" placeholder="Admin email address">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Expected Students</label>
+                                <input type="number" class="form-control" placeholder="Number of students">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Additional Notes</label>
+                                <textarea class="form-control" rows="3" placeholder="Any additional information"></textarea>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Application Submitted')">Submit for Approval</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Multi-Language Support Tab -->
+            <div class="tab-content" id="languages-tab">
+                <div class="content-grid">
+                    <!-- Language Management Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Language Support</h3>
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="language-item">
+                                <div class="language-name">
+                                    English
+                                    <span class="status-badge status-active">Primary</span>
+                                </div>
+                                <div class="language-details"><i class="fas fa-check-circle"></i> 100% translated</div>
+                                <div class="language-details"><i class="fas fa-users"></i> Default language for all users</div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">
+                                    Hindi
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <div class="language-details"><i class="fas fa-check-circle"></i> 92% translated</div>
+                                <div class="translation-progress">
+                                    <div class="translation-progress-fill" style="width: 92%;"></div>
+                                </div>
+                                <div class="language-details"><i class="fas fa-users"></i> 1,245 users selected</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-edit edit-translation-btn"><i class="fas fa-edit"></i> Edit Translations</button>
+                                </div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">
+                                    Tamil
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <div class="language-details"><i class="fas fa-check-circle"></i> 85% translated</div>
+                                <div class="translation-progress">
+                                    <div class="translation-progress-fill" style="width: 85%;"></div>
+                                </div>
+                                <div class="language-details"><i class="fas fa-users"></i> 845 users selected</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-edit edit-translation-btn"><i class="fas fa-edit"></i> Edit Translations</button>
+                                </div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">
+                                    Telugu
+                                    <span class="status-badge status-pending">In Progress</span>
+                                </div>
+                                <div class="language-details"><i class="fas fa-sync-alt"></i> 65% translated</div>
+                                <div class="translation-progress">
+                                    <div class="translation-progress-fill" style="width: 65%;"></div>
+                                </div>
+                                <div class="language-details"><i class="fas fa-clock"></i> ETA: 2 weeks</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-edit edit-translation-btn"><i class="fas fa-edit"></i> Edit Translations</button>
+                                </div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">
+                                    Bengali
+                                    <span class="status-badge status-pending">Planning</span>
+                                </div>
+                                <div class="language-details"><i class="fas fa-clock"></i> Not yet started</div>
+                                <div class="language-details"><i class="fas fa-users"></i> Requested by 324 users</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary start-translation-btn"><i class="fas fa-play"></i> Start Translation</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="addLanguageBtn"><i class="fas fa-plus"></i> Add New Language</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Language Statistics Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Language Usage Statistics</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="language-item">
+                                <div class="language-name">Language Preference Distribution</div>
+                                <div class="language-details"><i class="fas fa-circle" style="color: #4b6cb7;"></i> English: 65% of users</div>
+                                <div class="language-details"><i class="fas fa-circle" style="color: #38a169;"></i> Hindi: 20% of users</div>
+                                <div class="language-details"><i class="fas fa-circle" style="color: #dd6b20;"></i> Tamil: 8% of users</div>
+                                <div class="language-details"><i class="fas fa-circle" style="color: #e53e3e;"></i> Telugu: 5% of users</div>
+                                <div class="language-details"><i class="fas fa-circle" style="color: #805ad5;"></i> Other: 2% of users</div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">Regional Preferences</div>
+                                <div class="language-details"><i class="fas fa-map-marker-alt"></i> North India: 75% Hindi, 25% English</div>
+                                <div class="language-details"><i class="fas fa-map-marker-alt"></i> South India: 45% English, 40% Regional, 15% Hindi</div>
+                                <div class="language-details"><i class="fas fa-map-marker-alt"></i> East India: 60% English, 30% Bengali, 10% Hindi</div>
+                                <div class="language-details"><i class="fas fa-map-marker-alt"></i> West India: 70% English, 20% Marathi, 10% Hindi</div>
+                            </div>
+                            
+                            <div class="language-item">
+                                <div class="language-name">Translation Progress</div>
+                                <div class="language-details"><i class="fas fa-target"></i> Goal: 95% translation for all active languages</div>
+                                <div class="language-details"><i class="fas fa-calendar"></i> Next language to be added: Marathi</div>
+                                <div class="language-details"><i class="fas fa-clock"></i> Estimated completion: November 2023</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="viewLanguageReportBtn">View Detailed Report</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Language Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Add New Language</h3>
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Language Name</label>
+                                <input type="text" class="form-control" placeholder="Enter language name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Native Name</label>
+                                <input type="text" class="form-control" placeholder="Enter native name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Language Code</label>
+                                <input type="text" class="form-control" placeholder="e.g., hi, ta, te">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Region</label>
+                                <select class="form-control">
+                                    <option>North India</option>
+                                    <option>South India</option>
+                                    <option>East India</option>
+                                    <option>West India</option>
+                                    <option>Central India</option>
+                                    <option>Northeast India</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Estimated User Base</label>
+                                <input type="number" class="form-control" placeholder="Estimated number of users">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select class="form-control">
+                                    <option>High</option>
+                                    <option>Medium</option>
+                                    <option>Low</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Translation Resources</label>
+                                <textarea class="form-control" rows="3" placeholder="Translator contacts, references, etc."></textarea>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon...')">Start Language Integration</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Integration Tab -->
+            <div class="tab-content" id="payments-tab">
+                <div class="content-grid">
+                    <!-- Premium Employers Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Premium Employers</h3>
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Search Employers</label>
+                                <input type="text" class="form-control" placeholder="Search by company name, plan...">
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">
+                                    TechNova Solutions
+                                    <span class="status-badge status-premium">Enterprise</span>
+                                </div>
+                                <div class="payment-details"><i class="fas fa-credit-card"></i> Plan: Annual | $999/year</div>
+                                <div class="payment-details"><i class="fas fa-calendar"></i> Renewal: Jan 15, 2024</div>
+                                <div class="payment-details"><i class="fas fa-briefcase"></i> 45 job posts this year</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-employer-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-plan-btn"><i class="fas fa-edit"></i> Edit Plan</button>
+                                    <button class="btn btn-success send-invoice-btn"><i class="fas fa-envelope"></i> Send Invoice</button>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">
+                                    DataInsight Analytics
+                                    <span class="status-badge status-premium">Professional</span>
+                                </div>
+                                <div class="payment-details"><i class="fas fa-credit-card"></i> Plan: Quarterly | $299/quarter</div>
+                                <div class="payment-details"><i class="fas fa-calendar"></i> Renewal: Oct 30, 2023</div>
+                                <div class="payment-details"><i class="fas fa-briefcase"></i> 28 job posts this year</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-employer-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-plan-btn"><i class="fas fa-edit"></i> Edit Plan</button>
+                                    <button class="btn btn-success send-invoice-btn"><i class="fas fa-envelope"></i> Send Invoice</button>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">
+                                    CloudScape Technologies
+                                    <span class="status-badge status-premium">Starter</span>
+                                </div>
+                                <div class="payment-details"><i class="fas fa-credit-card"></i> Plan: Monthly | $99/month</div>
+                                <div class="payment-details"><i class="fas fa-calendar"></i> Renewal: Sep 30, 2023</div>
+                                <div class="payment-details"><i class="fas fa-briefcase"></i> 12 job posts this year</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-employer-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-edit edit-plan-btn"><i class="fas fa-edit"></i> Edit Plan</button>
+                                    <button class="btn btn-success send-invoice-btn"><i class="fas fa-envelope"></i> Send Invoice</button>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">
+                                    WebCraft Studios
+                                    <span class="status-badge status-inactive">Trial Expired</span>
+                                </div>
+                                <div class="payment-details"><i class="fas fa-clock"></i> Trial ended: Aug 15, 2023</div>
+                                <div class="payment-details"><i class="fas fa-briefcase"></i> 5 job posts during trial</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-employer-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-primary send-offer-btn"><i class="fas fa-envelope"></i> Send Offer</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="addEmployerPlanBtn"><i class="fas fa-plus"></i> Add New Employer Plan</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Plans Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Subscription Plans</h3>
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="card-body">
+                            <table class="pricing-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plan</th>
+                                        <th>Price</th>
+                                        <th>Features</th>
+                                        <th>Active Users</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Starter</td>
+                                        <td>$99/month</td>
+                                        <td>5 job posts, basic analytics</td>
+                                        <td>18</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Professional</td>
+                                        <td>$299/quarter</td>
+                                        <td>20 job posts, advanced analytics, featured listings</td>
+                                        <td>24</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Enterprise</td>
+                                        <td>$999/year</td>
+                                        <td>Unlimited job posts, premium support, AI matching, custom branding</td>
+                                        <td>6</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Institutional</td>
+                                        <td>Custom pricing</td>
+                                        <td>Multiple recruiters, API access, dedicated manager</td>
+                                        <td>3</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-edit" id="editPlansBtn"><i class="fas fa-edit"></i> Edit Plans</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Analytics Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Revenue Analytics</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-item">
+                                <div class="payment-name">Monthly Recurring Revenue</div>
+                                <div class="payment-details"><i class="fas fa-dollar-sign"></i> <strong>$3,845</strong> MRR</div>
+                                <div class="payment-details"><i class="fas fa-arrow-up"></i> 12% growth from last month</div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">Plan Distribution</div>
+                                <div class="payment-details"><i class="fas fa-circle" style="color: #4b6cb7;"></i> Professional: 48% of revenue</div>
+                                <div class="payment-details"><i class="fas fa-circle" style="color: #38a169;"></i> Enterprise: 32% of revenue</div>
+                                <div class="payment-details"><i class="fas fa-circle" style="color: #dd6b20;"></i> Starter: 15% of revenue</div>
+                                <div class="payment-details"><i class="fas fa-circle" style="color: #e53e3e;"></i> Institutional: 5% of revenue</div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">Upcoming Renewals</div>
+                                <div class="payment-details"><i class="fas fa-calendar"></i> 12 subscriptions renewing in next 30 days</div>
+                                <div class="payment-details"><i class="fas fa-dollar-sign"></i> Estimated revenue: $4,200</div>
+                            </div>
+                            
+                            <div class="payment-item">
+                                <div class="payment-name">Churn Rate</div>
+                                <div class="payment-details"><i class="fas fa-chart-line"></i> 3.2% monthly churn rate</div>
+                                <div class="payment-details"><i class="fas fa-lightbulb"></i> Below industry average of 5%</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="viewFinancialReportBtn">View Financial Reports</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- API Integration Tab -->
+            <div class="tab-content" id="api-tab">
+                <div class="content-grid">
+                    <!-- API Management Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>API Integrations</h3>
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="api-item">
+                                <div class="api-name">
+                                    <span class="api-status api-status-active"></span>
+                                    LinkedIn Integration
+                                </div>
+                                <div class="api-details"><i class="fas fa-check-circle"></i> Profile importing, job posting</div>
+                                <div class="api-details"><i class="fas fa-calendar"></i> Last updated: Sep 5, 2023</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view configure-api-btn"><i class="fas fa-cog"></i> Configure</button>
+                                    <button class="btn btn-edit refresh-api-btn"><i class="fas fa-sync"></i> Refresh</button>
+                                </div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">
+                                    <span class="api-status api-status-active"></span>
+                                    Naukri.com Integration
+                                </div>
+                                <div class="api-details"><i class="fas fa-check-circle"></i> Job syndication, candidate matching</div>
+                                <div class="api-details"><i class="fas fa-calendar"></i> Last updated: Aug 28, 2023</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view configure-api-btn"><i class="fas fa-cog"></i> Configure</button>
+                                    <button class="btn btn-edit refresh-api-btn"><i class="fas fa-sync"></i> Refresh</button>
+                                </div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">
+                                    <span class="api-status api-status-active"></span>
+                                    Government Job Portal API
+                                </div>
+                                <div class="api-details"><i class="fas fa-check-circle"></i> Public sector job listings</div>
+                                <div class="api-details"><i class="fas fa-calendar"></i> Last updated: Sep 1, 2023</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view configure-api-btn"><i class="fas fa-cog"></i> Configure</button>
+                                    <button class="btn btn-edit refresh-api-btn"><i class="fas fa-sync"></i> Refresh</button>
+                                </div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">
+                                    <span class="api-status api-status-pending"></span>
+                                    Indeed Integration
+                                </div>
+                                <div class="api-details"><i class="fas fa-clock"></i> In development - ETA: Oct 2023</div>
+                                <div class="api-details"><i class="fas fa-tasks"></i> 65% complete</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view api-details-btn"><i class="fas fa-info-circle"></i> Details</button>
+                                </div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">
+                                    <span class="api-status api-status-inactive"></span>
+                                    Monster.com Integration
+                                </div>
+                                <div class="api-details"><i class="fas fa-times-circle"></i> Discontinued - API deprecated</div>
+                                <div class="api-details"><i class="fas fa-calendar"></i> Deactivated: Jun 15, 2023</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view archive-api-btn"><i class="fas fa-archive"></i> Archive</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="addApiBtn"><i class="fas fa-plus"></i> Add New API</button>
+                        </div>
+                    </div>
+                    
+                    <!-- API Analytics Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>API Usage Analytics</h3>
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="api-item">
+                                <div class="api-name">API Request Volume</div>
+                                <div class="api-details"><i class="fas fa-bolt"></i> 12.5K requests in last 24 hours</div>
+                                <div class="api-details"><i class="fas fa-arrow-up"></i> 8% increase from previous day</div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">Most Active Integrations</div>
+                                <div class="api-details"><i class="fas fa-circle" style="color: #4b6cb7;"></i> LinkedIn: 45% of requests</div>
+                                <div class="api-details"><i class="fas fa-circle" style="color: #38a169;"></i> Naukri.com: 32% of requests</div>
+                                <div class="api-details"><i class="fas fa-circle" style="color: #dd6b20;"></i> Government Portal: 18% of requests</div>
+                                <div class="api-details"><i class="fas fa-circle" style="color: #e53e3e;"></i> Other: 5% of requests</div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">Error Rates</div>
+                                <div class="api-details"><i class="fas fa-bug"></i> 1.2% overall error rate</div>
+                                <div class="api-details"><i class="fas fa-check-circle"></i> Within acceptable thresholds</div>
+                            </div>
+                            
+                            <div class="api-item">
+                                <div class="api-name">Data Synced</div>
+                                <div class="api-details"><i class="fas fa-database"></i> 2.4MB data transferred in last 24 hours</div>
+                                <div class="api-details"><i class="fas fa-user"></i> 345 profiles imported via APIs</div>
+                                <div class="api-details"><i class="fas fa-briefcase"></i> 128 jobs syndicated to external platforms</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="viewApiDocsBtn">View API Documentation</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Add API Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Add New API Integration</h3>
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>API Name</label>
+                                <input type="text" class="form-control" placeholder="Enter API name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>API Provider</label>
+                                <input type="text" class="form-control" placeholder="Enter provider name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>API Type</label>
+                                <select class="form-control">
+                                    <option>Job Board</option>
+                                    <option>Social Media</option>
+                                    <option>Government Portal</option>
+                                    <option>HR System</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Authentication Method</label>
+                                <select class="form-control">
+                                    <option>OAuth 2.0</option>
+                                    <option>API Key</option>
+                                    <option>Basic Auth</option>
+                                    <option>Custom</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>API Endpoint</label>
+                                <input type="text" class="form-control" placeholder="Enter API base URL">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>API Documentation URL</label>
+                                <input type="url" class="form-control" placeholder="Enter documentation URL">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Additional Notes</label>
+                                <textarea class="form-control" rows="3" placeholder="Any additional information"></textarea>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon...')">Test Connection</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Settings Modal -->
+    <div class="modal" id="systemSettingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>System Settings</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Platform Name</label>
+                    <input type="text" class="form-control" value="TalentConnect" placeholder="Platform Name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Default Language</label>
+                    <select class="form-control">
+                        <option>English</option>
+                        <option>Hindi</option>
+                        <option>Tamil</option>
+                        <option>Telugu</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Default Timezone</label>
+                    <select class="form-control">
+                        <option>IST - Indian Standard Time</option>
+                        <option>UTC - Coordinated Universal Time</option>
+                        <option>EST - Eastern Standard Time</option>
+                        <option>PST - Pacific Standard Time</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Notifications</label>
+                    <div>
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <label for="emailNotifications">Enable email notifications</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Auto-approve Institutes</label>
+                    <div>
+                        <input type="checkbox" id="autoApproveInstitutes">
+                        <label for="autoApproveInstitutes">Automatically approve new institute registrations</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Data Retention Period (months)</label>
+                    <input type="number" class="form-control" value="24" min="1" max="60">
+                </div>
+                
+                <div class="form-group">
+                    <label>Backup Frequency</label>
+                    <select class="form-control">
+                        <option>Daily</option>
+                        <option>Weekly</option>
+                        <option>Monthly</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Save Changes</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Center Modal -->
+    <div class="modal" id="helpCenterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Help Center</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <h4>Frequently Asked Questions</h4>
+                    <ul>
+                        <li><a href="#">How to add a new institute?</a></li>
+                        <li><a href="#">How to configure payment plans?</a></li>
+                        <li><a href="#">How to integrate with external APIs?</a></li>
+                        <li><a href="#">How to manage language translations?</a></li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Documentation</h4>
+                    <ul>
+                        <li><a href="#">Admin User Guide</a></li>
+                        <li><a href="#">API Integration Guide</a></li>
+                        <li><a href="#">Payment System Documentation</a></li>
+                        <li><a href="#">Multi-language Support Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Contact Support</h4>
+                    <p>If you need further assistance, please contact our support team:</p>
+                    <p><i class="fas fa-envelope"></i> support@talentconnect.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Submit a Ticket</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Institute Modal -->
+    <div class="modal" id="addInstituteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Institute</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Institute Name</label>
+                    <input type="text" class="form-control" placeholder="Enter institute name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Institute Type</label>
+                    <select class="form-control">
+                        <option>Engineering College</option>
+                        <option>University</option>
+                        <option>Polytechnic</option>
+                        <option>ITI</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" class="form-control" placeholder="City">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <select class="form-control">
+                            <option>Maharashtra</option>
+                            <option>Karnataka</option>
+                            <option>Tamil Nadu</option>
+                            <option>Delhi</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Admin Contact</label>
+                    <input type="email" class="form-control" placeholder="Admin email address">
+                </div>
+                
+                <div class="form-group">
+                    <label>Expected Students</label>
+                    <input type="number" class="form-control" placeholder="Number of students">
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea class="form-control" rows="3" placeholder="Any additional information"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Submit for Approval</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Institute Report Modal -->
+    <div class="modal" id="viewInstituteReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Institute Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="institute-item">
+                    <div class="institute-name">Institute Growth Over Time</div>
+                    <div class="institute-details">Chart showing institute registrations over the past 12 months</div>
+                </div>
+                
+                <div class="institute-item">
+                    <div class="institute-name">Regional Distribution</div>
+                    <div class="institute-details">Map showing institute locations across India</div>
+                </div>
+                
+                <div class="institute-item">
+                    <div class="institute-name">Performance Metrics</div>
+                    <div class="institute-details">Placement rates, student engagement, and company partnerships by institute</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Export Report</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Language Modal -->
+    <div class="modal" id="addLanguageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Language</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Language Name</label>
+                    <input type="text" class="form-control" placeholder="Enter language name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Native Name</label>
+                    <input type="text" class="form-control" placeholder="Enter native name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Language Code</label>
+                    <input type="text" class="form-control" placeholder="e.g., hi, ta, te">
+                </div>
+                
+                <div class="form-group">
+                    <label>Region</label>
+                    <select class="form-control">
+                        <option>North India</option>
+                        <option>South India</option>
+                        <option>East India</option>
+                        <option>West India</option>
+                        <option>Central India</option>
+                        <option>Northeast India</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Estimated User Base</label>
+                    <input type="number" class="form-control" placeholder="Estimated number of users">
+                </div>
+                
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select class="form-control">
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Translation Resources</label>
+                    <textarea class="form-control" rows="3" placeholder="Translator contacts, references, etc."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Start Language Integration</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Language Report Modal -->
+    <div class="modal" id="viewLanguageReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Language Usage Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="language-item">
+                    <div class="language-name">Language Preference Over Time</div>
+                    <div class="language-details">Chart showing language preferences over the past 6 months</div>
+                </div>
+                
+                <div class="language-item">
+                    <div class="language-name">Regional Language Distribution</div>
+                    <div class="language-details">Map showing language preferences by region</div>
+                </div>
+                
+                <div class="language-item">
+                    <div class="language-name">Translation Progress</div>
+                    <div class="language-details">Detailed breakdown of translation completion for each language</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Export Report</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employer Plan Modal -->
+    <div class="modal" id="addEmployerPlanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Employer Plan</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Plan Name</label>
+                    <input type="text" class="form-control" placeholder="Enter plan name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Plan Type</label>
+                    <select class="form-control">
+                        <option>Starter</option>
+                        <option>Professional</option>
+                        <option>Enterprise</option>
+                        <option>Institutional</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Billing Cycle</label>
+                    <select class="form-control">
+                        <option>Monthly</option>
+                        <option>Quarterly</option>
+                        <option>Annual</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" class="form-control" placeholder="Enter price">
+                </div>
+                
+                <div class="form-group">
+                    <label>Job Post Limit</label>
+                    <input type="number" class="form-control" placeholder="Number of job posts allowed">
+                </div>
+                
+                <div class="form-group">
+                    <label>Features</label>
+                    <textarea class="form-control" rows="3" placeholder="List of features included"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Create Plan</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Plans Modal -->
+    <div class="modal" id="editPlansModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Subscription Plans</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Starter Plan Price</label>
+                    <input type="number" class="form-control" value="99">
+                </div>
+                
+                <div class="form-group">
+                    <label>Professional Plan Price</label>
+                    <input type="number" class="form-control" value="299">
+                </div>
+                
+                <div class="form-group">
+                    <label>Enterprise Plan Price</label>
+                    <input type="number" class="form-control" value="999">
+                </div>
+                
+                <div class="form-group">
+                    <label>Institutional Plan Pricing</label>
+                    <select class="form-control">
+                        <option>Custom Pricing</option>
+                        <option>Fixed Pricing</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Plan Features</label>
+                    <div>
+                        <input type="checkbox" id="aiMatching" checked>
+                        <label for="aiMatching">AI Candidate Matching</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="advancedAnalytics" checked>
+                        <label for="advancedAnalytics">Advanced Analytics</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="customBranding">
+                        <label for="customBranding">Custom Branding</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Save Changes</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Financial Report Modal -->
+    <div class="modal" id="viewFinancialReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Financial Reports</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-item">
+                    <div class="payment-name">Revenue Overview</div>
+                    <div class="payment-details">Chart showing revenue growth over time</div>
+                </div>
+                
+                <div class="payment-item">
+                    <div class="payment-name">Plan Performance</div>
+                    <div class="payment-details">Breakdown of revenue by subscription plan</div>
+                </div>
+                
+                <div class="payment-item">
+                    <div class="payment-name">Churn Analysis</div>
+                    <div class="payment-details">Detailed analysis of customer churn and retention</div>
+                </div>
+                
+                <div class="payment-item">
+                    <div class="payment-name">Forecasting</div>
+                    <div class="payment-details">Revenue projections for the next 6 months</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Export Report</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add API Modal -->
+    <div class="modal" id="addApiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New API Integration</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>API Name</label>
+                    <input type="text" class="form-control" placeholder="Enter API name">
+                </div>
+                
+                <div class="form-group">
+                    <label>API Provider</label>
+                    <input type="text" class="form-control" placeholder="Enter provider name">
+                </div>
+                
+                <div class="form-group">
+                    <label>API Type</label>
+                    <select class="form-control">
+                        <option>Job Board</option>
+                        <option>Social Media</option>
+                        <option>Government Portal</option>
+                        <option>HR System</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Authentication Method</label>
+                    <select class="form-control">
+                        <option>OAuth 2.0</option>
+                        <option>API Key</option>
+                        <option>Basic Auth</option>
+                        <option>Custom</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>API Endpoint</label>
+                    <input type="text" class="form-control" placeholder="Enter API base URL">
+                </div>
+                
+                <div class="form-group">
+                    <label>API Documentation URL</label>
+                    <input type="url" class="form-control" placeholder="Enter documentation URL">
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea class="form-control" rows="3" placeholder="Any additional information"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Test Connection</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View API Documentation Modal -->
+    <div class="modal" id="viewApiDocsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>API Documentation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="api-item">
+                    <div class="api-name">API Overview</div>
+                    <div class="api-details">Complete documentation for all available APIs</div>
+                </div>
+                
+                <div class="api-item">
+                    <div class="api-name">Authentication</div>
+                    <div class="api-details">How to authenticate with our APIs</div>
+                </div>
+                
+                <div class="api-item">
+                    <div class="api-name">Endpoints</div>
+                    <div class="api-details">Detailed information about all API endpoints</div>
+                </div>
+                
+                <div class="api-item">
+                    <div class="api-name">Rate Limits</div>
+                    <div class="api-details">Information about API rate limits and quotas</div>
+                </div>
+                
+                <div class="api-item">
+                    <div class="api-name">Code Examples</div>
+                    <div class="api-details">Sample code in multiple programming languages</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Download Documentation</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Function to open modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // Function to close modal
+        function closeModal(modal) {
+            modal.style.display = 'none';
+        }
+        
+        // Close modal when clicking on close button
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                closeModal(modal);
+            });
+        });
+        
+        // Close modal when clicking outside of modal content
+        modals.forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(this);
+                }
+            });
+        });
+        
+        // Mobile menu functionality
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const sidebar = document.querySelector('.sidebar');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+        
+        // Button actions with modals
+        document.getElementById('systemSettingsBtn').addEventListener('click', () => openModal('systemSettingsModal'));
+        document.getElementById('helpCenterBtn').addEventListener('click', () => openModal('helpCenterModal'));
+        document.getElementById('addInstituteBtn').addEventListener('click', () => openModal('addInstituteModal'));
+        document.getElementById('viewInstituteReportBtn').addEventListener('click', () => openModal('viewInstituteReportModal'));
+        document.getElementById('addLanguageBtn').addEventListener('click', () => openModal('addLanguageModal'));
+        document.getElementById('viewLanguageReportBtn').addEventListener('click', () => openModal('viewLanguageReportModal'));
+        document.getElementById('addEmployerPlanBtn').addEventListener('click', () => openModal('addEmployerPlanModal'));
+        document.getElementById('editPlansBtn').addEventListener('click', () => openModal('editPlansModal'));
+        document.getElementById('viewFinancialReportBtn').addEventListener('click', () => openModal('viewFinancialReportModal'));
+        document.getElementById('addApiBtn').addEventListener('click', () => openModal('addApiModal'));
+        document.getElementById('viewApiDocsBtn').addEventListener('click', () => openModal('viewApiDocsModal'));
+        
+        // Institute management buttons
+        document.querySelectorAll('.view-institute-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('View Institute', 'Viewing institute details...'));
+        });
+        
+        document.querySelectorAll('.edit-institute-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Edit Institute', 'Opening institute edit form...'));
+        });
+        
+        document.querySelectorAll('.delete-institute-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                swal({
+                    title: 'Are you sure?',
+                    text: 'This action cannot be undone.',
+                    icon: 'warning',
+                    buttons: true,
+                    dangerMode: true,
+                }).then((willDelete) => {
+                    if (willDelete) {
+                        swal('Institute has been removed!', {
+                            icon: 'success',
+                        });
+                    }
+                });
+            });
+        });
+        
+        document.querySelectorAll('.approve-institute-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Institute Approved', 'The institute has been approved successfully!', 'success'));
+        });
+        
+        // Language management buttons
+        document.querySelectorAll('.edit-translation-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Edit Translations', 'Opening translation editor...'));
+        });
+        
+        document.querySelectorAll('.start-translation-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Translation Started', 'Translation process has been initiated!', 'success'));
+        });
+        
+        // Payment management buttons
+        document.querySelectorAll('.view-employer-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('View Employer', 'Viewing employer details...'));
+        });
+        
+        document.querySelectorAll('.edit-plan-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Edit Plan', 'Opening plan edit form...'));
+        });
+        
+        document.querySelectorAll('.send-invoice-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Invoice Sent', 'Invoice has been sent successfully!', 'success'));
+        });
+        
+        document.querySelectorAll('.send-offer-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Offer Sent', 'Special offer has been sent!', 'success'));
+        });
+        
+        // API management buttons
+        document.querySelectorAll('.configure-api-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('Configure API', 'Opening API configuration...'));
+        });
+        
+        document.querySelectorAll('.refresh-api-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('API Refreshed', 'API data has been refreshed!', 'success'));
+        });
+        
+        document.querySelectorAll('.api-details-btn').forEach(btn => {
+            btn.addEventListener('click', () => swal('API Details', 'Showing API integration details...'));
+        });
+        
+        document.querySelectorAll('.archive-api-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                swal({
+                    title: 'Archive API?',
+                    text: 'This will archive the API integration.',
+                    icon: 'warning',
+                    buttons: true,
+                    dangerMode: true,
+                }).then((willArchive) => {
+                    if (willArchive) {
+                        swal('API Archived', 'The API integration has been archived!', 'success');
+                    }
+                });
+            });
+        });
+        
+        // Form submissions
+        document.querySelectorAll('.modal-footer .btn-primary').forEach(btn => {
+            if (!btn.classList.contains('close-modal')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const modal = this.closest('.modal');
+                    swal('Success', 'Changes saved successfully!', 'success').then(() => {
+                        closeModal(modal);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

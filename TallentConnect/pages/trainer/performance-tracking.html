@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Performance Tracking</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        .performance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .date-filter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .date-filter select {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .metric-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        
+        .trend-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        
+        .trend-up {
+            color: #38a169;
+        }
+        
+        .trend-down {
+            color: #e53e3e;
+        }
+        
+        .trend-neutral {
+            color: #d69e2e;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 400px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chart-actions button {
+            padding: 6px 12px;
+            background: #f5f7fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .chart-actions button.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .student-performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .student-performance-table th {
+            background: #f7fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .student-performance-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .student-performance-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .student-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .student-info img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .progress-cell {
+            min-width: 150px;
+        }
+        
+        .skill-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-value {
+            min-width: 40px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .view-report-btn {
+            padding: 6px 12px;
+            background: #e6eeff;
+            color: #4b6cb7;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: auto;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .detail-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .detail-chart {
+            height: 300px;
+            background: #f7fafc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #718096;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .card-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .detail-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .performance-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-performance-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>TalentConnect Trainer</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="User">
+            <span>Sarah Johnson</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/trainer/trainer-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/trainer/student-analytics.html"><i class="fas fa-user-graduate"></i> Student Analytics</a></li>
+                <li><a href="/pages/trainer/session-management.html"><i class="fas fa-calendar-alt"></i> Session Management</a></li>
+                <li><a href="/pages/trainer/assignments.html"><i class="fas fa-clipboard-check"></i> Assignments</a></li>
+                <li><a href="/pages/trainer/mock-interviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a></li>
+                <li class="active"><a href="/pages//trainer/performance-tracking.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Payments</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Ask a Question</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/trainer/logout.html" ><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="performance-header">
+                <h1>Performance Tracking</h1>
+                <div class="date-filter">
+                    <span>Time Period:</span>
+                    <select id="time-period">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last Quarter</option>
+                        <option value="180">Last 6 Months</option>
+                        <option value="365">Last Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Overview Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Overall Performance Score</div>
+                    <div class="stat-value">76.8%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 76.8%;"></div>
+                    </div>
+                    <div class="trend-indicator trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>2.4% improvement from last month</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-title">Skill Mastery Rate</div>
+                    <div class="stat-value">68.3%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68.3%;"></div>
+                    </div>
+                    <div class="trend-indicator trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>3.1% improvement from last month</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-title">Assignment Completion</div>
+                    <div class="stat-value">82.5%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 82.5%;"></div>
+                    </div>
+                    <div class="trend-indicator trend-neutral">
+                        <i class="fas fa-minus"></i>
+                        <span>0.8% change from last month</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Trends Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Performance Trends</h3>
+                    <div class="chart-actions">
+                        <button class="active">Overall</button>
+                        <button>Technical</button>
+                        <button>Communication</button>
+                        <button>Problem Solving</button>
+                    </div>
+                </div>
+                <div style="height: 320px; display: flex; align-items: center; justify-content: center; color: #718096; background: #f7fafc; border-radius: 8px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Performance Trends Chart Visualization</p>
+                        <p>Line chart showing performance metrics over time</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Distribution Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Skill Distribution</h3>
+                    <div class="chart-actions">
+                        <button class="active">Current</button>
+                        <button>Comparison</button>
+                    </div>
+                </div>
+                <div style="height: 320px; display: flex; align-items: center; justify-content: center; color: #718096; background: #f7fafc; border-radius: 8px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-pie" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Skill Distribution Radar Chart</p>
+                        <p>Radar chart showing different skill competencies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Student Performance Table -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>Individual Student Performance</h3>
+                    <i class="fas fa-sort"></i>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <table class="student-performance-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Overall Score</th>
+                                <th>Technical Skills</th>
+                                <th>Communication</th>
+                                <th>Progress Trend</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                                        Michael Chen
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 82%;"></div>
+                                        </div>
+                                        <div class="progress-value">82%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 88%;"></div>
+                                        </div>
+                                        <div class="progress-value">88%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 76%;"></div>
+                                        </div>
+                                        <div class="progress-value">76%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>12%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="view-report-btn" data-student="Michael Chen">View Report</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                                        Emily Rodriguez
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 65%;"></div>
+                                        </div>
+                                        <div class="progress-value">65%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 72%;"></div>
+                                        </div>
+                                        <div class="progress-value">72%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 58%;"></div>
+                                        </div>
+                                        <div class="progress-value">58%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="trend-indicator trend-down">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span>3%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="view-report-btn" data-student="Emily Rodriguez">View Report</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                        David Wilson
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 78%;"></div>
+                                        </div>
+                                        <div class="progress-value">78%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%;"></div>
+                                        </div>
+                                        <div class="progress-value">75%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 81%;"></div>
+                                        </div>
+                                        <div class="progress-value">81%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>8%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="view-report-btn" data-student="David Wilson">View Report</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                        Sophia Martinez
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 91%;"></div>
+                                        </div>
+                                        <div class="progress-value">91%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 94%;"></div>
+                                        </div>
+                                        <div class="progress-value">94%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="skill-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 88%;"></div>
+                                        </div>
+                                        <div class="progress-value">88%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>5%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="view-report-btn" data-student="Sophia Martinez">View Report</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-view" id="export-data-btn">Export Data</button>
+                    <button class="btn btn-primary" id="add-assessment-btn">Add Assessment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div class="modal" id="student-detail-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-student-name">Student Performance Report</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Overall Score</div>
+                    <div class="stat-value">85%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-title">Rank in Class</div>
+                    <div class="stat-value">4/24</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 83%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-title">Improvement Rate</div>
+                    <div class="stat-value">12%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-charts">
+                <div class="detail-chart">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-bar" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Skill Breakdown Chart</p>
+                    </div>
+                </div>
+                <div class="detail-chart">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Progress Over Time Chart</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 25px;">
+                <h3>Assessment History</h3>
+                <table class="student-performance-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Assessment</th>
+                            <th>Score</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10/15/2023</td>
+                            <td>Technical Interview</td>
+                            <td>88%</td>
+                            <td>Technical</td>
+                            <td>
+                                <button class="btn btn-view edit-assessment-btn">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10/10/2023</td>
+                            <td>Communication Exercise</td>
+                            <td>76%</td>
+                            <td>Communication</td>
+                            <td>
+                                <button class="btn btn-view edit-assessment-btn">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10/05/2023</td>
+                            <td>Problem Solving Test</td>
+                            <td>92%</td>
+                            <td>Analytical</td>
+                            <td>
+                                <button class="btn btn-view edit-assessment-btn">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 25px;">
+                <h3>Recommended Actions</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Focus on improving communication skills through practice sessions</li>
+                    <li>Consider advanced technical challenges to further develop strengths</li>
+                    <li>Schedule mock interview with industry professional</li>
+                </ul>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-view" id="generate-report-btn">Generate Report</button>
+                <button class="btn btn-primary" id="schedule-followup-btn">Schedule Follow-up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Data Modal -->
+    <div class="modal" id="export-data-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Export Performance Data</h2>
+            
+            <div class="form-group">
+                <label for="export-format">Export Format</label>
+                <select id="export-format" class="form-control">
+                    <option value="csv">CSV</option>
+                    <option value="excel">Excel</option>
+                    <option value="pdf">PDF</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="export-data-range">Data Range</label>
+                <select id="export-data-range" class="form-control">
+                    <option value="current-view">Current View</option>
+                    <option value="last-30-days">Last 30 Days</option>
+                    <option value="last-quarter">Last Quarter</option>
+                    <option value="last-year">Last Year</option>
+                    <option value="all-time">All Time</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="export-include">Include</label>
+                <div>
+                    <input type="checkbox" id="include-overall" checked>
+                    <label for="include-overall">Overall Performance</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="include-technical" checked>
+                    <label for="include-technical">Technical Skills</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="include-communication" checked>
+                    <label for="include-communication">Communication Skills</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="include-problem-solving" checked>
+                    <label for="include-problem-solving">Problem Solving</label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-view" id="cancel-export-btn">Cancel</button>
+                <button class="btn btn-primary" id="confirm-export-btn">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Assessment Modal -->
+    <div class="modal" id="add-assessment-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Assessment</h2>
+            
+            <div class="form-group">
+                <label for="assessment-student">Student</label>
+                <select id="assessment-student" class="form-control">
+                    <option value="">Select Student</option>
+                    <option value="michael-chen">Michael Chen</option>
+                    <option value="emily-rodriguez">Emily Rodriguez</option>
+                    <option value="david-wilson">David Wilson</option>
+                    <option value="sophia-martinez">Sophia Martinez</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="assessment-type">Assessment Type</label>
+                <select id="assessment-type" class="form-control">
+                    <option value="">Select Type</option>
+                    <option value="technical">Technical Assessment</option>
+                    <option value="communication">Communication Exercise</option>
+                    <option value="problem-solving">Problem Solving Test</option>
+                    <option value="mock-interview">Mock Interview</option>
+                    <option value="assignment">Assignment</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="assessment-date">Assessment Date</label>
+                    <input type="date" id="assessment-date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="assessment-score">Score (%)</label>
+                    <input type="number" id="assessment-score" class="form-control" min="0" max="100">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="assessment-notes">Notes</label>
+                <textarea id="assessment-notes" class="form-control" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Skills Assessed</label>
+                <div>
+                    <input type="checkbox" id="skill-technical">
+                    <label for="skill-technical">Technical Skills</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-communication">
+                    <label for="skill-communication">Communication</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-problem-solving">
+                    <label for="skill-problem-solving">Problem Solving</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-teamwork">
+                    <label for="skill-teamwork">Teamwork</label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-view" id="cancel-assessment-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-assessment-btn">Save Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div class="modal" id="generate-report-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Generate Performance Report</h2>
+            
+            <div class="form-group">
+                <label for="report-student">Student</label>
+                <select id="report-student" class="form-control">
+                    <option value="michael-chen">Michael Chen</option>
+                    <option value="emily-rodriguez">Emily Rodriguez</option>
+                    <option value="david-wilson">David Wilson</option>
+                    <option value="sophia-martinez">Sophia Martinez</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="report-period">Report Period</label>
+                <select id="report-period" class="form-control">
+                    <option value="last-7-days">Last 7 Days</option>
+                    <option value="last-30-days">Last 30 Days</option>
+                    <option value="last-quarter">Last Quarter</option>
+                    <option value="last-year">Last Year</option>
+                    <option value="all-time">All Time</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="report-format">Report Format</label>
+                <select id="report-format" class="form-control">
+                    <option value="pdf">PDF</option>
+                    <option value="word">Word Document</option>
+                    <option value="html">HTML</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="report-sections">Include Sections</label>
+                <div>
+                    <input type="checkbox" id="section-overview" checked>
+                    <label for="section-overview">Performance Overview</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="section-skills" checked>
+                    <label for="section-skills">Skill Breakdown</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="section-progress" checked>
+                    <label for="section-progress">Progress Over Time</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="section-assessments" checked>
+                    <label for="section-assessments">Assessment History</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="section-recommendations" checked>
+                    <label for="section-recommendations">Recommendations</label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-view" id="cancel-report-btn">Cancel</button>
+                <button class="btn btn-primary" id="generate-report-confirm-btn">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Follow-up Modal -->
+    <div class="modal" id="schedule-followup-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Schedule Follow-up Session</h2>
+            
+            <div class="form-group">
+                <label for="followup-student">Student</label>
+                <select id="followup-student" class="form-control">
+                    <option value="michael-chen">Michael Chen</option>
+                    <option value="emily-rodriguez">Emily Rodriguez</option>
+                    <option value="david-wilson">David Wilson</option>
+                    <option value="sophia-martinez">Sophia Martinez</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="followup-date">Date</label>
+                <input type="date" id="followup-date" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="followup-time">Time</label>
+                <input type="time" id="followup-time" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="followup-duration">Duration (minutes)</label>
+                <select id="followup-duration" class="form-control">
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">60 minutes</option>
+                    <option value="90">90 minutes</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="followup-type">Session Type</label>
+                <select id="followup-type" class="form-control">
+                    <option value="performance-review">Performance Review</option>
+                    <option value="skill-development">Skill Development</option>
+                    <option value="career-guidance">Career Guidance</option>
+                    <option value="mock-interview">Mock Interview</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="followup-notes">Notes</label>
+                <textarea id="followup-notes" class="form-control" rows="4"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-view" id="cancel-followup-btn">Cancel</button>
+                <button class="btn btn-primary" id="confirm-followup-btn">Schedule Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const buttonText = this.textContent;
+                if (!this.id) {
+                    swal(`Action: ${buttonText}`);
+                }
+            });
+        });
+        
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Performance tracking specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Time period filter
+            const timePeriodFilter = document.getElementById('time-period');
+            timePeriodFilter.addEventListener('change', function() {
+                swal(`Loading data for ${this.options[this.selectedIndex].text}`);
+                // In a real application, this would fetch new data based on the selected time period
+            });
+            
+            // Chart type buttons
+            const chartButtons = document.querySelectorAll('.chart-actions button');
+            chartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    chartButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    // In a real application, this would change the chart display
+                });
+            });
+            
+            // Student detail modal
+            const modal = document.getElementById('student-detail-modal');
+            const viewButtons = document.querySelectorAll('.view-report-btn');
+            const closeModal = document.querySelectorAll('.close-modal');
+            const modalStudentName = document.getElementById('modal-student-name');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const studentName = this.getAttribute('data-student');
+                    modalStudentName.textContent = `${studentName} - Performance Report`;
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            closeModal.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                });
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            });
+            
+            // Export Data Modal
+            const exportDataBtn = document.getElementById('export-data-btn');
+            const exportDataModal = document.getElementById('export-data-modal');
+            const cancelExportBtn = document.getElementById('cancel-export-btn');
+            const confirmExportBtn = document.getElementById('confirm-export-btn');
+            
+            exportDataBtn.addEventListener('click', function() {
+                exportDataModal.style.display = 'flex';
+            });
+            
+            cancelExportBtn.addEventListener('click', function() {
+                exportDataModal.style.display = 'none';
+            });
+            
+            confirmExportBtn.addEventListener('click', function() {
+                const format = document.getElementById('export-format').value;
+                const range = document.getElementById('export-data-range').value;
+                swal(`Exporting data as ${format.toUpperCase()} for ${range.replace('-', ' ')}`);
+                exportDataModal.style.display = 'none';
+            });
+            
+            // Add Assessment Modal
+            const addAssessmentBtn = document.getElementById('add-assessment-btn');
+            const addAssessmentModal = document.getElementById('add-assessment-modal');
+            const cancelAssessmentBtn = document.getElementById('cancel-assessment-btn');
+            const saveAssessmentBtn = document.getElementById('save-assessment-btn');
+            
+            addAssessmentBtn.addEventListener('click', function() {
+                addAssessmentModal.style.display = 'flex';
+            });
+            
+            cancelAssessmentBtn.addEventListener('click', function() {
+                addAssessmentModal.style.display = 'none';
+            });
+            
+            saveAssessmentBtn.addEventListener('click', function() {
+                const student = document.getElementById('assessment-student').value;
+                const type = document.getElementById('assessment-type').value;
+                const date = document.getElementById('assessment-date').value;
+                const score = document.getElementById('assessment-score').value;
+                
+                if (!student || !type || !date || !score) {
+                    swal('Please fill in all required fields');
+                    return;
+                }
+                
+                swal(`Assessment saved for ${student}`);
+                addAssessmentModal.style.display = 'none';
+            });
+            
+            // Generate Report Modal
+            const generateReportBtn = document.getElementById('generate-report-btn');
+            const generateReportModal = document.getElementById('generate-report-modal');
+            const cancelReportBtn = document.getElementById('cancel-report-btn');
+            const generateReportConfirmBtn = document.getElementById('generate-report-confirm-btn');
+            
+            generateReportBtn.addEventListener('click', function() {
+                generateReportModal.style.display = 'flex';
+            });
+            
+            cancelReportBtn.addEventListener('click', function() {
+                generateReportModal.style.display = 'none';
+            });
+            
+            generateReportConfirmBtn.addEventListener('click', function() {
+                const student = document.getElementById('report-student').value;
+                const period = document.getElementById('report-period').value;
+                const format = document.getElementById('report-format').value;
+                
+                swal(`Generating ${format.toUpperCase()} report for ${student} for ${period.replace('-', ' ')}`);
+                generateReportModal.style.display = 'none';
+            });
+            
+            // Schedule Follow-up Modal
+            const scheduleFollowupBtn = document.getElementById('schedule-followup-btn');
+            const scheduleFollowupModal = document.getElementById('schedule-followup-modal');
+            const cancelFollowupBtn = document.getElementById('cancel-followup-btn');
+            const confirmFollowupBtn = document.getElementById('confirm-followup-btn');
+            
+            scheduleFollowupBtn.addEventListener('click', function() {
+                scheduleFollowupModal.style.display = 'flex';
+            });
+            
+            cancelFollowupBtn.addEventListener('click', function() {
+                scheduleFollowupModal.style.display = 'none';
+            });
+            
+            confirmFollowupBtn.addEventListener('click', function() {
+                const student = document.getElementById('followup-student').value;
+                const date = document.getElementById('followup-date').value;
+                const time = document.getElementById('followup-time').value;
+                const type = document.getElementById('followup-type').value;
+                
+                if (!date || !time) {
+                    swal('Please select date and time');
+                    return;
+                }
+                
+                swal(`Follow-up session scheduled for ${student} on ${date} at ${time}`);
+                scheduleFollowupModal.style.display = 'none';
+            });
+            
+            // Edit Assessment buttons in student detail modal
+            const editAssessmentBtns = document.querySelectorAll('.edit-assessment-btn');
+            editAssessmentBtns.forEach(button => {
+                button.addEventListener('click', function() {
+                    swal('Edit Assessment functionality would open here');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

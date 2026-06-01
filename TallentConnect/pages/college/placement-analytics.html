@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Analytics - TalentConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* actionable Insights all btn modals --------------------------  */
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #2d3748;
+        }
+
+        .close {
+            color: #a0aec0;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #4a5568;
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+        }
+
+        /* Report Styles */
+        .report-summary h4,
+        .analysis-summary h4,
+        .analysis-content h4 {
+            margin: 15px 0 10px;
+            color: #2d3748;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .stat-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .stat-value.negative {
+            color: #e53e3e;
+        }
+
+        .gap-visualization {
+            margin: 20px 0;
+        }
+
+        .gap-item {
+            margin-bottom: 15px;
+        }
+
+        .gap-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .gap-bar {
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gap-fill {
+            height: 100%;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+
+        .gap-fill.demand {
+            background: #4b6cb7;
+        }
+
+        .gap-fill.preparedness {
+            background: #38a169;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .company-list {
+            margin: 15px 0;
+        }
+
+        /* Responsive Modal Styles */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+
+            .report-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions,
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* ---------------------------------------------------------------- */
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-dropdown {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        .student-item,
+        .session-item,
+        .feedback-item,
+        .company-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-item:last-child,
+        .session-item:last-child,
+        .feedback-item:last-child,
+        .company-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name,
+        .session-title,
+        .feedback-student,
+        .company-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-details,
+        .session-details,
+        .feedback-details,
+        .company-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .session-details,
+        .feedback-details,
+        .company-details {
+            justify-content: flex-start;
+        }
+
+        .session-details i,
+        .feedback-details i,
+        .company-details i {
+            margin-right: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+
+        .status-pending {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-inactive {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+
+        /* Analytics Specific Styles */
+        .analytics-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .analytics-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .analytics-tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .analytics-content {
+            display: none;
+        }
+
+        .analytics-content.active {
+            display: block;
+        }
+
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .comparison-header h3 {
+            font-size: 18px;
+        }
+
+        .insight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            border-left: 4px solid #4b6cb7;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .insight-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+            margin-right: 10px;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .insight-content {
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .insight-action {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Data Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: #f7fafc;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .comparison-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>TalentConnect College Portal</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Dr. Robert Miller</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i> Student
+                        Management</a></li>
+                <li><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i> Company
+                        Partnerships</a></li>
+                <li><a href="/pages/college/request-internhsip.html"><i class="fas fa-chalkboard-teacher"></i> Request
+                        Internship</a></li>
+                <li class="active"><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i>
+                        Placement Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i>Request Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Placement Analytics</h1>
+                <div class="search-filter">
+                    <select class="filter-dropdown">
+                        <option>2022-2023</option>
+                        <option>2021-2022</option>
+                        <option>2020-2021</option>
+                    </select>
+                    <select class="filter-dropdown">
+                        <option>All Programs</option>
+                        <option>Computer Science</option>
+                        <option>Electrical Engineering</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Business Administration</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Placement Performance Dashboard</h2>
+                    <p>Track and analyze student placement trends, identify areas for improvement, and optimize your
+                        placement strategy.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Placement Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">87.5%</div>
+                    <div class="stat-label">+5.2% from last year</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 87.5%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Average Package</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">$62,450</div>
+                    <div class="stat-label">+8.3% from last year</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Highest Package</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">$142,000</div>
+                    <div class="stat-label">Amazon - SDE Role</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Companies Participated</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">64</div>
+                    <div class="stat-label">+12 from last year</div>
+                </div>
+            </div>
+
+            <!-- Analytics Tabs -->
+            <div class="analytics-tabs">
+                <div class="analytics-tab active" data-tab="overview">Overview</div>
+                <div class="analytics-tab" data-tab="program">Program Analysis</div>
+                <div class="analytics-tab" data-tab="company">Company Analysis</div>
+                <div class="analytics-tab" data-tab="trends">Trend Analysis</div>
+                <div class="analytics-tab" data-tab="insights">Actionable Insights</div>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="analytics-content active" id="overview-tab">
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Placement Rate by Program</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="programPlacementChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Average Salary by Program</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="salaryByProgramChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Hiring Companies</h3>
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">TechInnovate Solutions</div>
+                                <div class="company-details">
+                                    <span>24 hires | Avg: $72,500</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">DataCore Systems</div>
+                                <div class="company-details">
+                                    <span>18 hires | Avg: $68,200</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">CloudDynamics</div>
+                                <div class="company-details">
+                                    <span>15 hires | Avg: $74,800</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Global Finance Corp</div>
+                                <div class="company-details">
+                                    <span>12 hires | Avg: $65,300</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Placement Progress</h3>
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">Computer Science</div>
+                                <div class="student-details">
+                                    <span>142/160 placed</span>
+                                    <span class="status-badge status-active">88.8%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88.8%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">Electrical Engineering</div>
+                                <div class="student-details">
+                                    <span>98/120 placed</span>
+                                    <span class="status-badge status-active">81.7%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 81.7%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">Mechanical Engineering</div>
+                                <div class="student-details">
+                                    <span>85/110 placed</span>
+                                    <span class="status-badge status-pending">77.3%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 77.3%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Skill Demand Analysis</h3>
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">Python Programming</div>
+                                <div class="student-details">
+                                    <span>Required in 68% of roles</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">Data Analysis</div>
+                                <div class="student-details">
+                                    <span>Required in 52% of roles</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 52%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">Cloud Computing</div>
+                                <div class="student-details">
+                                    <span>Required in 45% of roles</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">UI/UX Design</div>
+                                <div class="student-details">
+                                    <span>Required in 32% of roles</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 32%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program Analysis Tab -->
+            <div class="analytics-content" id="program-tab">
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Program-wise Placement Rate</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="programWiseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Program-wise Average Salary</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="programSalaryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Total Students</th>
+                            <th>Placed</th>
+                            <th>Placement Rate</th>
+                            <th>Average Salary</th>
+                            <th>Highest Salary</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Computer Science</td>
+                            <td>160</td>
+                            <td>142</td>
+                            <td>88.8%</td>
+                            <td>$72,500</td>
+                            <td>$142,000</td>
+                            <td><span class="status-badge status-active">+5.2%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Electrical Engineering</td>
+                            <td>120</td>
+                            <td>98</td>
+                            <td>81.7%</td>
+                            <td>$68,200</td>
+                            <td>$118,000</td>
+                            <td><span class="status-badge status-active">+3.8%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mechanical Engineering</td>
+                            <td>110</td>
+                            <td>85</td>
+                            <td>77.3%</td>
+                            <td>$65,800</td>
+                            <td>$98,000</td>
+                            <td><span class="status-badge status-pending">+1.5%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Business Administration</td>
+                            <td>90</td>
+                            <td>72</td>
+                            <td>80.0%</td>
+                            <td>$61,200</td>
+                            <td>$105,000</td>
+                            <td><span class="status-badge status-active">+4.2%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Company Analysis Tab -->
+            <div class="analytics-content" id="company-tab">
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Top Companies by Hires</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="companyHiresChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Average Salary by Company Type</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="companyTypeSalaryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Company Engagement Score</h3>
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">TechInnovate Solutions</div>
+                                <div class="company-details">
+                                    <span>Engagement: 92% | Visits: 4</span>
+                                    <span class="status-badge status-active">High</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">DataCore Systems</div>
+                                <div class="company-details">
+                                    <span>Engagement: 85% | Visits: 3</span>
+                                    <span class="status-badge status-active">High</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">CloudDynamics</div>
+                                <div class="company-details">
+                                    <span>Engagement: 78% | Visits: 2</span>
+                                    <span class="status-badge status-pending">Medium</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Global Finance Corp</div>
+                                <div class="company-details">
+                                    <span>Engagement: 65% | Visits: 1</span>
+                                    <span class="status-badge status-pending">Medium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>New Company Partnerships</h3>
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">QuantumLeap Tech</div>
+                                <div class="company-details">
+                                    <span>First visit: Oct 2022 | Hires: 8</span>
+                                    <span class="status-badge status-active">New</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Nexus Robotics</div>
+                                <div class="company-details">
+                                    <span>First visit: Nov 2022 | Hires: 5</span>
+                                    <span class="status-badge status-active">New</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">GreenEnergy Solutions</div>
+                                <div class="company-details">
+                                    <span>First visit: Jan 2023 | Hires: 3</span>
+                                    <span class="status-badge status-active">New</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">FinTech Innovations</div>
+                                <div class="company-details">
+                                    <span>First visit: Feb 2023 | Hires: 6</span>
+                                    <span class="status-badge status-active">New</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Company Feedback Summary</h3>
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">TechInnovate Solutions</div>
+                                <div class="company-details">
+                                    <span>Rating: 4.8/5 | "Excellent candidates"</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">DataCore Systems</div>
+                                <div class="company-details">
+                                    <span>Rating: 4.5/5 | "Strong technical skills"</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">CloudDynamics</div>
+                                <div class="company-details">
+                                    <span>Rating: 4.2/5 | "Good communication skills"</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Global Finance Corp</div>
+                                <div class="company-details">
+                                    <span>Rating: 3.9/5 | "Need more finance knowledge"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Industry</th>
+                            <th>Hires This Year</th>
+                            <th>Avg Salary Offered</th>
+                            <th>Visit Frequency</th>
+                            <th>Engagement Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TechInnovate Solutions</td>
+                            <td>Technology</td>
+                            <td>24</td>
+                            <td>$72,500</td>
+                            <td>Quarterly</td>
+                            <td>92%</td>
+                        </tr>
+                        <tr>
+                            <td>DataCore Systems</td>
+                            <td>Technology</td>
+                            <td>18</td>
+                            <td>$68,200</td>
+                            <td>Quarterly</td>
+                            <td>85%</td>
+                        </tr>
+                        <tr>
+                            <td>CloudDynamics</td>
+                            <td>Technology</td>
+                            <td>15</td>
+                            <td>$74,800</td>
+                            <td>Biannual</td>
+                            <td>78%</td>
+                        </tr>
+                        <tr>
+                            <td>Global Finance Corp</td>
+                            <td>Finance</td>
+                            <td>12</td>
+                            <td>$65,300</td>
+                            <td>Annual</td>
+                            <td>65%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Trend Analysis Tab -->
+            <div class="analytics-content" id="trends-tab">
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Placement Rate Trend (Last 5 Years)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="placementTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>Average Salary Trend (Last 5 Years)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="salaryTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Emerging Roles</h3>
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">AI/ML Engineer</div>
+                                <div class="company-details">
+                                    <span>Growth: +42% | Avg Salary: $95,000</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Data Scientist</div>
+                                <div class="company-details">
+                                    <span>Growth: +35% | Avg Salary: $92,000</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Cloud Architect</div>
+                                <div class="company-details">
+                                    <span>Growth: +28% | Avg Salary: $105,000</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Cybersecurity Analyst</div>
+                                <div class="company-details">
+                                    <span>Growth: +31% | Avg Salary: $88,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Industry Growth Trends</h3>
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">Technology</div>
+                                <div class="company-details">
+                                    <span>Hiring Growth: +18% | Dominant: 42%</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Finance</div>
+                                <div class="company-details">
+                                    <span>Hiring Growth: +12% | Share: 24%</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Healthcare</div>
+                                <div class="company-details">
+                                    <span>Hiring Growth: +22% | Share: 15%</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Manufacturing</div>
+                                <div class="company-details">
+                                    <span>Hiring Growth: +8% | Share: 12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Seasonal Hiring Patterns</h3>
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">Q1 (Jan-Mar)</div>
+                                <div class="company-details">
+                                    <span>Peak hiring: 35% of annual placements</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Q2 (Apr-Jun)</div>
+                                <div class="company-details">
+                                    <span>Steady hiring: 28% of annual placements</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Q3 (Jul-Sep)</div>
+                                <div class="company-details">
+                                    <span>Moderate hiring: 22% of annual placements</span>
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">Q4 (Oct-Dec)</div>
+                                <div class="company-details">
+                                    <span>Lowest hiring: 15% of annual placements</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="insight-title">Trend Analysis Summary</div>
+                    </div>
+                    <div class="insight-content">
+                        <p>Placement rates have shown consistent growth over the past 5 years, with an average annual
+                            increase of 4.2%. The technology sector continues to dominate hiring, but healthcare is
+                            emerging as a fast-growing sector with 22% year-over-year growth. Seasonal analysis
+                            indicates that Q1 remains the peak hiring period, accounting for 35% of annual placements.
+                        </p>
+                    </div>
+                    <div class="insight-action">
+                        <button class="btn btn-primary" onclick="alert('Downloading Reports...')">Download Trend
+                            Report</button>
+                        <!--                         <button class="btn btn-view">View Detailed Analysis</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actionable Insights Tab -->
+            <div class="analytics-content" id="insights-tab">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="insight-title">Mechanical Engineering Placement Challenge</div>
+                    </div>
+                    <div class="insight-content">
+                        <p>Mechanical Engineering has the lowest placement rate at 77.3%, which is 10.2% below the
+                            college average. Primary issues include lack of industry connections and outdated curriculum
+                            in emerging areas like robotics and automation.</p>
+                    </div>
+                    <!-- In the first insight card -->
+                    <div class="insight-action">
+                        <button class="btn btn-primary" onclick="openInterventionModal()">Develop Intervention
+                            Plan</button>
+                        <button class="btn btn-view" onclick="openReportModal()">View Detailed Report</button>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="insight-title">High Demand for Cloud Computing Skills</div>
+                    </div>
+                    <div class="insight-content">
+                        <p>45% of roles require cloud computing skills, but only 28% of students have received training
+                            in this area. Consider integrating AWS/Azure certification programs into the curriculum.</p>
+                    </div>
+
+                    <!-- In the second insight card -->
+                    <div class="insight-action">
+                        <button class="btn btn-primary" onclick="openCurriculumModal()">Plan Curriculum Update</button>
+                        <button class="btn btn-view" onclick="openSkillGapModal()">See Skill Gap Analysis</button>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="insight-title">Opportunity in FinTech Sector</div>
+                    </div>
+                    <div class="insight-content">
+                        <p>FinTech companies have increased campus hiring by 32% this year, but we've only engaged with
+                            4 of the top 10 FinTech firms. Potential to increase average package by targeting this
+                            sector.</p>
+                    </div>
+
+                    <div class="insight-action">
+                        <button class="btn btn-primary" onclick="openFintechModal()">Develop FinTech
+                            Partnerships</button>
+                        <button class="btn btn-view" onclick="openCompanyAnalysisModal()">View Company Analysis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Intervention Plan -->
+    <div id="interventionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Develop Intervention Plan - Mechanical Engineering</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="interventionForm">
+                    <div class="form-group">
+                        <label for="planName">Plan Name</label>
+                        <input type="text" id="planName" name="planName" required
+                            placeholder="e.g., ME Industry Connect Initiative">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planDescription">Plan Description</label>
+                        <textarea id="planDescription" name="planDescription" rows="4" required
+                            placeholder="Describe the intervention plan..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetArea">Target Area</label>
+                        <select id="targetArea" name="targetArea" required>
+                            <option value="">Select target area</option>
+                            <option value="industry-connections">Industry Connections</option>
+                            <option value="curriculum-update">Curriculum Update</option>
+                            <option value="skill-development">Skill Development</option>
+                            <option value="placement-preparation">Placement Preparation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">Timeline (weeks)</label>
+                        <input type="number" id="timeline" name="timeline" min="1" max="52" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget ($)</label>
+                        <input type="number" id="budget" name="budget" min="0" step="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="successMetrics">Success Metrics</label>
+                        <textarea id="successMetrics" name="successMetrics" rows="3"
+                            placeholder="How will you measure success?"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" onclick="alert('PLAN SAVED')">Save Plan</button>
+                        <button type="button" class="btn btn-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Detailed Report -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mechanical Engineering Placement Report</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="report-summary">
+                    <h4>Summary</h4>
+                    <p>Mechanical Engineering has the lowest placement rate at 77.3%, which is 10.2% below the college
+                        average.</p>
+
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Placement Rate</span>
+                            <span class="stat-value">77.3%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">College Average</span>
+                            <span class="stat-value">87.5%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Gap</span>
+                            <span class="stat-value negative">-10.2%</span>
+                        </div>
+                    </div>
+
+                    <h4>Key Issues Identified</h4>
+                    <ul>
+                        <li>Lack of industry connections in emerging areas</li>
+                        <li>Outdated curriculum in robotics and automation</li>
+                        <li>Limited internship opportunities</li>
+                        <li>Insufficient placement preparation</li>
+                    </ul>
+
+                    <h4>Recommendations</h4>
+                    <ol>
+                        <li>Establish industry advisory board</li>
+                        <li>Update curriculum to include emerging technologies</li>
+                        <li>Increase internship partnerships</li>
+                        <li>Enhance placement training programs</li>
+                    </ol>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="downloadReport('mechanical-engineering')">Download Full
+                        Report</button>
+                    <button class="btn btn-view" onclick="printReport()">Print Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Curriculum Update -->
+    <div id="curriculumModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Plan Curriculum Update - Cloud Computing</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="curriculumForm">
+                    <div class="form-group">
+                        <label for="courseName">Course/Module Name</label>
+                        <input type="text" id="courseName" name="courseName" required
+                            placeholder="e.g., Cloud Computing Fundamentals">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programs">Target Programs</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="program" value="cs"> Computer Science</label>
+                            <label><input type="checkbox" name="program" value="ee"> Electrical Engineering</label>
+                            <label><input type="checkbox" name="program" value="me"> Mechanical Engineering</label>
+                            <label><input type="checkbox" name="program" value="ba"> Business Administration</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certification">Include Certification</label>
+                        <select id="certification" name="certification">
+                            <option value="">No certification</option>
+                            <option value="aws">AWS Cloud Practitioner</option>
+                            <option value="azure">Azure Fundamentals</option>
+                            <option value="gcp">Google Cloud Digital Leader</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="implementation">Implementation Timeline</label>
+                        <select id="implementation" name="implementation" required>
+                            <option value="">Select timeline</option>
+                            <option value="next-semester">Next Semester</option>
+                            <option value="next-academic-year">Next Academic Year</option>
+                            <option value="pilot-program">Pilot Program (Selected students)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resources">Required Resources</label>
+                        <textarea id="resources" name="resources" rows="3"
+                            placeholder="List required resources (faculty, labs, software)..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" onclick="alert('PLAN SAVED')">Submit Proposal</button>
+                        <button type="button" class="btn btn-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Skill Gap Analysis -->
+    <div id="skillGapModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Skill Gap Analysis - Cloud Computing</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="analysis-summary">
+                    <h4>Current Situation</h4>
+                    <p>45% of roles require cloud computing skills, but only 28% of students have received training in
+                        this area.</p>
+
+                    <div class="gap-visualization">
+                        <div class="gap-item">
+                            <span class="gap-label">Industry Demand</span>
+                            <div class="gap-bar">
+                                <div class="gap-fill demand" style="width: 45%">45%</div>
+                            </div>
+                        </div>
+                        <div class="gap-item">
+                            <span class="gap-label">Student Preparedness</span>
+                            <div class="gap-bar">
+                                <div class="gap-fill preparedness" style="width: 28%">28%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Skill Gap: 17%</h4>
+
+                    <h4>Recommended Actions</h4>
+                    <ul>
+                        <li>Integrate cloud computing modules in core curriculum</li>
+                        <li>Offer elective courses on AWS/Azure/GCP</li>
+                        <li>Organize workshops and hackathons</li>
+                        <li>Partner with cloud providers for training</li>
+                        <li>Provide certification opportunities</li>
+                    </ul>
+
+                    <h4>Expected Impact</h4>
+                    <p>Closing this skill gap could increase placement rates by 8-12% and average salaries by 10-15% for
+                        affected programs.</p>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="downloadReport('skill-gap-cloud')">Download Full
+                        Analysis</button>
+                    <button class="btn btn-view" onclick="generateActionPlan()">Generate Action Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for FinTech Partnerships -->
+    <div id="fintechModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Develop FinTech Partnerships</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="fintechForm">
+                    <div class="form-group">
+                        <label for="partnershipType">Partnership Type</label>
+                        <select id="partnershipType" name="partnershipType" required>
+                            <option value="">Select type</option>
+                            <option value="recruitment">Campus Recruitment</option>
+                            <option value="internship">Internship Program</option>
+                            <option value="research">Research Collaboration</option>
+                            <option value="sponsorship">Event Sponsorship</option>
+                            <option value="advisory">Industry Advisory</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetCompanies">Target Companies</label>
+                        <textarea id="targetCompanies" name="targetCompanies" rows="3" required
+                            placeholder="List target FinTech companies..."></textarea>
+                        <small>Separate company names with commas</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactPerson">Primary Contact</label>
+                        <input type="text" id="contactPerson" name="contactPerson" placeholder="Name of contact person">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="outreachStrategy">Outreach Strategy</label>
+                        <select id="outreachStrategy" name="outreachStrategy" required>
+                            <option value="">Select strategy</option>
+                            <option value="direct-contact">Direct Contact</option>
+                            <option value="alumni-network">Alumni Network</option>
+                            <option value="industry-events">Industry Events</option>
+                            <option value="partnership-portal">Partnership Portal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedOutcome">Expected Outcome</label>
+                        <textarea id="expectedOutcome" name="expectedOutcome" rows="3"
+                            placeholder="Describe expected benefits..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" onclick="alert('Partnership Added...')">Initiate Partnership</button>
+                        <button type="button" class="btn btn-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Company Analysis -->
+    <div id="companyAnalysisModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>FinTech Company Analysis</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="analysis-content">
+                    <h4>Top FinTech Companies Not Yet Engaged</h4>
+
+                    <div class="company-list">
+                        <div class="company-item">
+                            <div class="company-name">PayTech Solutions</div>
+                            <div class="company-details">
+                                <span>Size: 500-1000 employees | Hiring: 50+ positions/year</span>
+                                <span class="status-badge status-pending">Not Engaged</span>
+                            </div>
+                        </div>
+
+                        <div class="company-item">
+                            <div class="company-name">BlockChain Innovations</div>
+                            <div class="company-details">
+                                <span>Size: 200-500 employees | Hiring: 30+ positions/year</span>
+                                <span class="status-badge status-pending">Not Engaged</span>
+                            </div>
+                        </div>
+
+                        <div class="company-item">
+                            <div class="company-name">Digital Wealth Inc</div>
+                            <div class="company-details">
+                                <span>Size: 1000-5000 employees | Hiring: 100+ positions/year</span>
+                                <span class="status-badge status-pending">Not Engaged</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Engagement Opportunities</h4>
+                    <ul>
+                        <li>FinTech companies have increased campus hiring by 32% this year</li>
+                        <li>Average salary in FinTech sector is 15% higher than overall average</li>
+                        <li>Only 4 of top 10 FinTech firms currently engaged with campus</li>
+                        <li>Potential to increase average package by targeting this sector</li>
+                    </ul>
+
+                    <h4>Recommended Approach</h4>
+                    <p>Focus on companies with similar technology stacks to existing partners. Leverage alumni working
+                        in target companies for introductions. Highlight relevant student projects and skills.</p>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="downloadReport('fintech-analysis')">Download Full
+                        Analysis</button>
+                    <button class="btn btn-view" onclick="scheduleOutreach()">Schedule Outreach</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                alert(`Action: ${buttonText}`);
+            });
+        });
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Analytics tabs functionality
+        const analyticsTabs = document.querySelectorAll('.analytics-tab');
+        const analyticsContents = document.querySelectorAll('.analytics-content');
+
+        analyticsTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                analyticsTabs.forEach(t => t.classList.remove('active'));
+                analyticsContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Charts
+        document.addEventListener('DOMContentLoaded', function () {
+            // Program Placement Chart
+            const programPlacementCtx = document.getElementById('programPlacementChart').getContext('2d');
+            new Chart(programPlacementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Computer Science', 'Electrical Eng', 'Mechanical Eng', 'Business Admin'],
+                    datasets: [{
+                        label: 'Placement Rate (%)',
+                        data: [88.8, 81.7, 77.3, 80.0],
+                        backgroundColor: ['#4b6cb7', '#38a169', '#d69e2e', '#e53e3e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Salary by Program Chart
+            const salaryByProgramCtx = document.getElementById('salaryByProgramChart').getContext('2d');
+            new Chart(salaryByProgramCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Computer Science', 'Electrical Eng', 'Mechanical Eng', 'Business Admin'],
+                    datasets: [{
+                        label: 'Average Salary ($)',
+                        data: [72500, 68200, 65800, 61200],
+                        backgroundColor: '#4b6cb7',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Program-wise Chart
+            const programWiseCtx = document.getElementById('programWiseChart').getContext('2d');
+            new Chart(programWiseCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Computer Science', 'Electrical Eng', 'Mechanical Eng', 'Business Admin', 'Others'],
+                    datasets: [{
+                        data: [35, 24, 21, 18, 2],
+                        backgroundColor: ['#4b6cb7', '#38a169', '#d69e2e', '#e53e3e', '#a0aec0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+
+            // Program Salary Chart
+            const programSalaryCtx = document.getElementById('programSalaryChart').getContext('2d');
+            new Chart(programSalaryCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Placement Rate', 'Avg Salary', 'Highest Salary', 'Company Participation', 'Student Preparedness'],
+                    datasets: [
+                        {
+                            label: 'Computer Science',
+                            data: [88, 85, 100, 90, 82],
+                            backgroundColor: 'rgba(75, 108, 183, 0.2)',
+                            borderColor: '#4b6cb7',
+                            pointBackgroundColor: '#4b6cb7'
+                        },
+                        {
+                            label: 'Mechanical Eng',
+                            data: [77, 70, 65, 60, 68],
+                            backgroundColor: 'rgba(214, 158, 46, 0.2)',
+                            borderColor: '#d69e2e',
+                            pointBackgroundColor: '#d69e2e'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Company Hires Chart
+            const companyHiresCtx = document.getElementById('companyHiresChart').getContext('2d');
+            new Chart(companyHiresCtx, {
+                type: 'horizontalBar',
+                data: {
+                    labels: ['TechInnovate', 'DataCore', 'CloudDynamics', 'Global Finance', 'QuantumLeap'],
+                    datasets: [{
+                        label: 'Number of Hires',
+                        data: [24, 18, 15, 12, 8],
+                        backgroundColor: ['#4b6cb7', '#38a169', '#d69e2e', '#e53e3e', '#a0aec0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Company Type Salary Chart
+            const companyTypeSalaryCtx = document.getElementById('companyTypeSalaryChart').getContext('2d');
+            new Chart(companyTypeSalaryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Technology', 'Finance', 'Healthcare', 'Manufacturing', 'Consulting'],
+                    datasets: [{
+                        label: 'Average Salary ($)',
+                        data: [78500, 68200, 71200, 65400, 74200],
+                        backgroundColor: '#4b6cb7',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Placement Trend Chart
+            const placementTrendCtx = document.getElementById('placementTrendChart').getContext('2d');
+            new Chart(placementTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2018-19', '2019-20', '2020-21', '2021-22', '2022-23'],
+                    datasets: [{
+                        label: 'Placement Rate (%)',
+                        data: [72.5, 76.8, 79.2, 82.3, 87.5],
+                        borderColor: '#4b6cb7',
+                        backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Salary Trend Chart
+            const salaryTrendCtx = document.getElementById('salaryTrendChart').getContext('2d');
+            new Chart(salaryTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2018-19', '2019-20', '2020-21', '2021-22', '2022-23'],
+                    datasets: [{
+                        label: 'Average Salary ($)',
+                        data: [52500, 56200, 58400, 60500, 62450],
+                        borderColor: '#38a169',
+                        backgroundColor: 'rgba(56, 161, 105, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+    </script> -->
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            // Skip buttons that already have specific onclick handlers
+            if (!button.hasAttribute('onclick')) {
+                button.addEventListener('click', function () {
+                    const buttonText = this.textContent;
+                    alert(`Action: ${buttonText}`);
+                });
+            }
+        });
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Analytics tabs functionality
+        const analyticsTabs = document.querySelectorAll('.analytics-tab');
+        const analyticsContents = document.querySelectorAll('.analytics-content');
+
+        analyticsTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                analyticsTabs.forEach(t => t.classList.remove('active'));
+                analyticsContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close, .btn-cancel');
+
+        // Open modal functions
+        function openInterventionModal() {
+            document.getElementById('interventionModal').style.display = 'block';
+        }
+
+        function openReportModal() {
+            document.getElementById('reportModal').style.display = 'block';
+        }
+
+        function openCurriculumModal() {
+            document.getElementById('curriculumModal').style.display = 'block';
+        }
+
+        function openSkillGapModal() {
+            document.getElementById('skillGapModal').style.display = 'block';
+        }
+
+        function openFintechModal() {
+            document.getElementById('fintechModal').style.display = 'block';
+        }
+
+        function openCompanyAnalysisModal() {
+            document.getElementById('companyAnalysisModal').style.display = 'block';
+        }
+
+        // Close modal when clicking X or cancel button
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            });
+        });
+
+        // Close modal when clicking outside modal content
+        window.addEventListener('click', function (event) {
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Form submission handlers
+        document.getElementById('interventionForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Intervention plan submitted successfully!');
+            document.getElementById('interventionModal').style.display = 'none';
+            this.reset();
+        });
+
+        document.getElementById('curriculumForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Curriculum update proposal submitted successfully!');
+            document.getElementById('curriculumModal').style.display = 'none';
+            this.reset();
+        });
+
+        document.getElementById('fintechForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('FinTech partnership initiative submitted successfully!');
+            document.getElementById('fintechModal').style.display = 'none';
+            this.reset();
+        });
+
+        // Helper functions for modal actions
+        function downloadReport(reportType) {
+            alert(`Downloading ${reportType} report...`);
+        }
+
+        function printReport() {
+            alert('Printing report...');
+        }
+
+        function generateActionPlan() {
+            alert('Generating action plan...');
+        }
+
+        function scheduleOutreach() {
+            alert('Scheduling outreach activities...');
+        }
+
+        // Charts initialization (your existing chart code)
+        document.addEventListener('DOMContentLoaded', function () {
+            // Your existing chart initialization code here
+            // Program Placement Chart
+            const programPlacementCtx = document.getElementById('programPlacementChart').getContext('2d');
+            new Chart(programPlacementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Computer Science', 'Electrical Eng', 'Mechanical Eng', 'Business Admin'],
+                    datasets: [{
+                        label: 'Placement Rate (%)',
+                        data: [88.8, 81.7, 77.3, 80.0],
+                        backgroundColor: ['#4b6cb7', '#38a169', '#d69e2e', '#e53e3e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // ... rest of your chart code
+        });
+    </script>
+</body>
+
+</html>

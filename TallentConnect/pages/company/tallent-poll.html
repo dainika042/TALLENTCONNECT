@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Talent Pool</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .filter-button i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .stat-icon.green {
+            background: #e6fff4;
+            color: #0ca678;
+        }
+
+        .stat-icon.orange {
+            background: #fff3bf;
+            color: #e67700;
+        }
+
+        .stat-icon.purple {
+            background: #f3e8ff;
+            color: #9c36b5;
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+
+        .stat-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Department Filters */
+        .department-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .dept-filter {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dept-filter:hover {
+            border-color: #4b6cb7;
+        }
+
+        .dept-filter.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .dept-filter i {
+            margin-right: 8px;
+        }
+
+        /* Advanced Filters */
+        .advanced-filters {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-title i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 14px;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Candidate Grid */
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .candidate-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .candidate-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .candidate-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .candidate-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .skill {
+            background: #f0f4ff;
+            color: #4b6cb7;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 18px;
+            color: #4b6cb7;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-download {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-download i {
+            margin-right: 5px;
+        }
+
+        .btn-download:hover {
+            background: #3a559d;
+        }
+
+        /* Mobile Candidate Cards */
+        .mobile-candidate-cards {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .mobile-candidate-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .mobile-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .mobile-candidate-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .mobile-candidate-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .mobile-candidate-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .mobile-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .mobile-card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mobile-card-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Talent Pool Actions */
+        .pool-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-primary i {
+            margin-right: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4b6cb7;
+            color: #4b6cb7;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+
+        .btn-outline i {
+            margin-right: 8px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2d3748;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .close-modal:hover {
+            color: #4b6cb7;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Profile Modal */
+        .profile-modal .modal-content {
+            max-width: 800px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #718096;
+            margin-bottom: 10px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #718096;
+        }
+
+        /* Export Modal */
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .export-option {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .export-option:hover {
+            border-color: #4b6cb7;
+            background: #f0f4ff;
+        }
+
+        .export-option.selected {
+            border-color: #4b6cb7;
+            background: #e6eeff;
+        }
+
+        .export-option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .candidate-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-filter {
+                width: 100%;
+            }
+
+            .department-filters {
+                gap: 10px;
+            }
+
+            .dept-filter {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .candidate-grid {
+                display: none;
+            }
+
+            .mobile-candidate-cards {
+                display: grid;
+            }
+
+            .pool-actions {
+                flex-direction: column;
+            }
+
+            .pool-actions .btn {
+                justify-content: center;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .user-info span {
+                display: none;
+            }
+
+            .mobile-card-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/company/dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="/pages/company/tallent-poll.html"><i class="fas fa-database"></i> Talent
+                        Pool</a></li>
+                <li><a href="/pages/company/placement-drives.html"><i class="fas fa-briefcase"></i> Placement Drives</a>
+                </li>
+                <li><a href="/pages/company/skill-demand-hiring.html"><i class="fas fa-chart-line"></i> Skill Demand
+                        Hiring</a></li>
+                <li><a href="/pages/company/saved-candidate.html"><i class="fas fa-heart"></i> Saved Candidates</a></li>
+                <li><a href="/pages/company/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/company/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/company/help-n-support.html"><i class="fas fa-question-circle"></i> Help &
+                        Support</a></li>
+                <li><a href="/pages/company/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>My Talent Pool</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search in talent pool...">
+                    </div>
+                    <button class="filter-button">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCandidates">47</h3>
+                        <p>Total Candidates</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="itCandidates">12</h3>
+                        <p>IT & Tech</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="shortlistedCandidates">8</h3>
+                        <p>Shortlisted</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="contactedCandidates">5</h3>
+                        <p>Contacted</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Talent Pool Actions -->
+            <div class="pool-actions">
+                <button class="btn-primary" id="addCandidatesBtn">
+                    <i class="fas fa-plus"></i> Add Candidates
+                </button>
+                <button class="btn-outline" id="exportBtn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+
+            <!-- Department Filters -->
+            <div class="department-filters">
+                <div class="dept-filter active" data-department="all">
+                    <i class="fas fa-users"></i> All Departments
+                </div>
+                <div class="dept-filter" data-department="it">
+                    <i class="fas fa-laptop-code"></i> IT & Development
+                </div>
+                <div class="dept-filter" data-department="marketing">
+                    <i class="fas fa-chart-line"></i> Marketing & Sales
+                </div>
+                <div class="dept-filter" data-department="design">
+                    <i class="fas fa-paint-brush"></i> Design & Creative
+                </div>
+                <div class="dept-filter" data-department="finance">
+                    <i class="fas fa-calculator"></i> Finance & Business
+                </div>
+                <div class="dept-filter" data-department="other">
+                    <i class="fas fa-ellipsis-h"></i> Other
+                </div>
+            </div>
+
+            <!-- Advanced Filters -->
+            <div class="advanced-filters">
+                <div class="filter-title"><i class="fas fa-sliders-h"></i> Advanced Filters</div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Department</label>
+                        <select id="departmentFilter">
+                            <option value="all">All Departments</option>
+                            <option value="it">IT & Development</option>
+                            <option value="marketing">Marketing & Sales</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="finance">Finance & Business</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="new">New</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="hired">Hired</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Experience</label>
+                        <select id="experienceFilter">
+                            <option value="all">Any Experience</option>
+                            <option value="entry">Entry Level (0-2 yrs)</option>
+                            <option value="mid">Mid Level (2-5 yrs)</option>
+                            <option value="senior">Senior Level (5+ yrs)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Education</label>
+                        <select id="educationFilter">
+                            <option value="all">Any Education</option>
+                            <option value="highschool">High School</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Candidate Grid -->
+            <div class="candidate-grid" id="candidateGrid">
+                <!-- Candidates will be dynamically inserted here -->
+            </div>
+
+            <!-- Mobile Candidate Cards -->
+            <div class="mobile-candidate-cards" id="mobileCandidateCards">
+                <!-- Candidates will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Candidate Modal -->
+    <div class="modal" id="addCandidateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Candidate to Talent Pool</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCandidateForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="text" id="position" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="it">IT & Development</option>
+                            <option value="marketing">Marketing & Sales</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="finance">Finance & Business</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Experience Level</label>
+                        <select id="experience" required>
+                            <option value="">Select Experience</option>
+                            <option value="entry">Entry Level (0-2 yrs)</option>
+                            <option value="mid">Mid Level (2-5 yrs)</option>
+                            <option value="senior">Senior Level (5+ yrs)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Education</label>
+                        <select id="education" required>
+                            <option value="">Select Education</option>
+                            <option value="highschool">High School</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Skills (comma separated)</label>
+                        <input type="text" id="skills" placeholder="e.g. JavaScript, React, Node.js" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelAddCandidate">Cancel</button>
+                <button class="btn-primary" id="saveCandidate">Save Candidate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Talent Pool</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Export Format</label>
+                    <div class="export-options">
+                        <div class="export-option selected" data-format="csv">
+                            <i class="fas fa-file-csv"></i>
+                            <div>CSV</div>
+                        </div>
+                        <div class="export-option" data-format="excel">
+                            <i class="fas fa-file-excel"></i>
+                            <div>Excel</div>
+                        </div>
+                        <div class="export-option" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>PDF</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exportColumns">Columns to Include</label>
+                    <select id="exportColumns" multiple>
+                        <option value="name" selected>Name</option>
+                        <option value="position" selected>Position</option>
+                        <option value="department" selected>Department</option>
+                        <option value="experience" selected>Experience</option>
+                        <option value="education" selected>Education</option>
+                        <option value="skills" selected>Skills</option>
+                        <option value="status" selected>Status</option>
+                    </select>
+                </div>
+                <!-- <div class="form-group">
+                    <label for="exportFilter">Apply Current Filters</label>
+                    <input type="checkbox" id="exportFilter" checked>
+                </div> -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelExport">Cancel</button>
+                <button class="btn-primary" id="confirmExport">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal profile-modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Candidate Profile</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header">
+                    <img src="" alt="Candidate" class="profile-img" id="profileImg">
+                    <div class="profile-info">
+                        <h2 id="profileName"></h2>
+                        <p id="profilePosition"></p>
+                        <div class="skills" id="profileSkills"></div>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Department</div>
+                        <div class="detail-value" id="profileDepartment"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Experience</div>
+                        <div class="detail-value" id="profileExperience"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Education</div>
+                        <div class="detail-value" id="profileEducation"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value" id="profileStatus"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">GPA</div>
+                        <div class="detail-value" id="profileGPA"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Projects</div>
+                        <div class="detail-value" id="profileProjects"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Internships</div>
+                        <div class="detail-value" id="profileInternships"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Contact</div>
+                        <div class="detail-value" id="profileContact"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profileNotes">Notes</label>
+                    <textarea id="profileNotes"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="closeProfile">Close</button>
+                <button class="btn-primary" id="saveProfileNotes">Save Notes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample candidate data
+        const candidates = [
+            {
+                id: 1,
+                name: "Sarah Johnson",
+                position: "Full Stack Developer",
+                department: "it",
+                experience: "mid",
+                education: "bachelor",
+                skills: ["JavaScript", "React", "Node.js", "MongoDB"],
+                gpa: 3.8,
+                projects: 12,
+                internships: 2,
+                status: "new",
+                contact: "sarah.j@example.com",
+                notes: "",
+                img: "https://xsgames.co/randomusers/avatar.php?g=female&1"
+            },
+            {
+                id: 2,
+                name: "Michael Chen",
+                position: "Data Scientist",
+                department: "it",
+                experience: "mid",
+                education: "master",
+                skills: ["Python", "Machine Learning", "SQL", "TensorFlow"],
+                gpa: 3.9,
+                projects: 8,
+                internships: 1,
+                status: "shortlisted",
+                contact: "michael.c@example.com",
+                notes: "Strong ML background",
+                img: "https://xsgames.co/randomusers/avatar.php?g=male&2"
+            },
+            {
+                id: 3,
+                name: "Emily Rodriguez",
+                position: "Marketing Specialist",
+                department: "marketing",
+                experience: "mid",
+                education: "bachelor",
+                skills: ["SEO", "Content Marketing", "Social Media", "Analytics"],
+                gpa: 3.7,
+                projects: 15,
+                internships: 3,
+                status: "contacted",
+                contact: "emily.r@example.com",
+                notes: "Great portfolio",
+                img: "https://xsgames.co/randomusers/avatar.php?g=female&3"
+            },
+            {
+                id: 4,
+                name: "David Wilson",
+                position: "UI/UX Designer",
+                department: "design",
+                experience: "senior",
+                education: "bachelor",
+                skills: ["Figma", "Adobe XD", "User Research", "Prototyping"],
+                gpa: 3.6,
+                projects: 20,
+                internships: 4,
+                status: "new",
+                contact: "david.w@example.com",
+                notes: "",
+                img: "https://xsgames.co/randomusers/avatar.php?g=male&4"
+            },
+            {
+                id: 5,
+                name: "Lisa Thompson",
+                position: "Financial Analyst",
+                department: "finance",
+                experience: "senior",
+                education: "master",
+                skills: ["Financial Modeling", "Excel", "Data Analysis", "Reporting"],
+                gpa: 3.9,
+                projects: 10,
+                internships: 2,
+                status: "shortlisted",
+                contact: "lisa.t@example.com",
+                notes: "CPA certified",
+                img: "https://xsgames.co/randomusers/avatar.php?g=female&5"
+            },
+            {
+                id: 6,
+                name: "Robert Garcia",
+                position: "DevOps Engineer",
+                department: "it",
+                experience: "senior",
+                education: "bachelor",
+                skills: ["AWS", "Docker", "Kubernetes", "CI/CD"],
+                gpa: 3.5,
+                projects: 18,
+                internships: 3,
+                status: "new",
+                contact: "robert.g@example.com",
+                notes: "",
+                img: "https://xsgames.co/randomusers/avatar.php?g=male&6"
+            }
+        ];
+
+        // DOM Elements
+        const candidateGrid = document.getElementById('candidateGrid');
+        const mobileCandidateCards = document.getElementById('mobileCandidateCards');
+        const deptFilters = document.querySelectorAll('.dept-filter');
+        const departmentFilter = document.getElementById('departmentFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const experienceFilter = document.getElementById('experienceFilter');
+        const educationFilter = document.getElementById('educationFilter');
+        const searchBox = document.querySelector('.search-box input');
+        const filterButton = document.querySelector('.filter-button');
+        const addCandidatesBtn = document.getElementById('addCandidatesBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const addCandidateModal = document.getElementById('addCandidateModal');
+        const exportModal = document.getElementById('exportModal');
+        const profileModal = document.getElementById('profileModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const cancelAddCandidate = document.getElementById('cancelAddCandidate');
+        const saveCandidate = document.getElementById('saveCandidate');
+        const cancelExport = document.getElementById('cancelExport');
+        const confirmExport = document.getElementById('confirmExport');
+        const closeProfile = document.getElementById('closeProfile');
+        const saveProfileNotes = document.getElementById('saveProfileNotes');
+        const exportOptions = document.querySelectorAll('.export-option');
+        const addCandidateForm = document.getElementById('addCandidateForm');
+
+        // Stats elements
+        const totalCandidatesEl = document.getElementById('totalCandidates');
+        const itCandidatesEl = document.getElementById('itCandidates');
+        const shortlistedCandidatesEl = document.getElementById('shortlistedCandidates');
+        const contactedCandidatesEl = document.getElementById('contactedCandidates');
+
+        // Current filters
+        let currentFilters = {
+            department: 'all',
+            status: 'all',
+            experience: 'all',
+            education: 'all',
+            search: ''
+        };
+
+        // Current profile being viewed
+        let currentProfileId = null;
+
+        // Initialize the page
+        function init() {
+            renderCandidates();
+            updateStats();
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Department filter buttons
+            deptFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    deptFilters.forEach(f => f.classList.remove('active'));
+                    filter.classList.add('active');
+                    currentFilters.department = filter.dataset.department;
+                    renderCandidates();
+                });
+            });
+
+            // Advanced filter dropdowns
+            departmentFilter.addEventListener('change', () => {
+                currentFilters.department = departmentFilter.value;
+                renderCandidates();
+            });
+
+            statusFilter.addEventListener('change', () => {
+                currentFilters.status = statusFilter.value;
+                renderCandidates();
+            });
+
+            experienceFilter.addEventListener('change', () => {
+                currentFilters.experience = experienceFilter.value;
+                renderCandidates();
+            });
+
+            educationFilter.addEventListener('change', () => {
+                currentFilters.education = educationFilter.value;
+                renderCandidates();
+            });
+
+            // Search functionality
+            searchBox.addEventListener('input', () => {
+                currentFilters.search = searchBox.value.toLowerCase();
+                renderCandidates();
+            });
+
+            // Filter button
+            filterButton.addEventListener('click', () => {
+                const filtersSection = document.querySelector('.advanced-filters');
+                filtersSection.style.display = filtersSection.style.display === 'none' ? 'block' : 'none';
+            });
+
+            // Add Candidates button
+            addCandidatesBtn.addEventListener('click', () => {
+                addCandidateModal.style.display = 'flex';
+            });
+
+            // Export button
+            exportBtn.addEventListener('click', () => {
+                exportModal.style.display = 'flex';
+            });
+
+            // Close modal buttons
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    addCandidateModal.style.display = 'none';
+                    exportModal.style.display = 'none';
+                    profileModal.style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside or on close button
+            document.querySelectorAll('.modal').forEach(modal => {
+                const closeBtn = modal.querySelector('.close-modal');
+
+                closeBtn.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+
+                window.addEventListener('click', function (event) {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Cancel buttons
+            cancelAddCandidate.addEventListener('click', () => {
+                addCandidateModal.style.display = 'none';
+            });
+
+            cancelExport.addEventListener('click', () => {
+                exportModal.style.display = 'none';
+            });
+
+            closeProfile.addEventListener('click', () => {
+                profileModal.style.display = 'none';
+            });
+
+            // Save candidate
+            saveCandidate.addEventListener('click', () => {
+                if (addCandidateForm.checkValidity()) {
+                    addNewCandidate();
+                    addCandidateModal.style.display = 'none';
+                    addCandidateForm.reset();
+                } else {
+                    swal('Please fill in all required fields');
+                }
+            });
+
+            // Export options
+            exportOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    exportOptions.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+
+            // Confirm export
+            confirmExport.addEventListener('click', () => {
+                const selectedFormat = document.querySelector('.export-option.selected').dataset.format;
+                swal(`Exporting talent pool data as ${selectedFormat.toUpperCase()}...✅`);
+                exportModal.style.display = 'none';
+            });
+
+            // Save profile notes
+            saveProfileNotes.addEventListener('click', () => {
+                const notes = document.getElementById('profileNotes').value;
+                const candidate = candidates.find(c => c.id === currentProfileId);
+                if (candidate) {
+                    candidate.notes = notes;
+                    swal('Notes saved successfully!');
+                }
+            });
+        }
+
+        // Render candidates based on current filters
+        function renderCandidates() {
+            const filteredCandidates = filterCandidates();
+
+            // Clear existing candidates
+            candidateGrid.innerHTML = '';
+            mobileCandidateCards.innerHTML = '';
+
+            // Render desktop candidates
+            filteredCandidates.forEach(candidate => {
+                candidateGrid.appendChild(createCandidateCard(candidate, 'desktop'));
+            });
+
+            // Render mobile candidates
+            filteredCandidates.forEach(candidate => {
+                mobileCandidateCards.appendChild(createCandidateCard(candidate, 'mobile'));
+            });
+
+            // Update stats
+            updateStats();
+        }
+
+        // Filter candidates based on current filters
+        function filterCandidates() {
+            return candidates.filter(candidate => {
+                // Department filter
+                if (currentFilters.department !== 'all' && candidate.department !== currentFilters.department) {
+                    return false;
+                }
+
+                // Status filter
+                if (currentFilters.status !== 'all' && candidate.status !== currentFilters.status) {
+                    return false;
+                }
+
+                // Experience filter
+                if (currentFilters.experience !== 'all' && candidate.experience !== currentFilters.experience) {
+                    return false;
+                }
+
+                // Education filter
+                if (currentFilters.education !== 'all' && candidate.education !== currentFilters.education) {
+                    return false;
+                }
+
+                // Search filter
+                if (currentFilters.search && !candidate.name.toLowerCase().includes(currentFilters.search) &&
+                    !candidate.position.toLowerCase().includes(currentFilters.search) &&
+                    !candidate.skills.some(skill => skill.toLowerCase().includes(currentFilters.search))) {
+                    return false;
+                }
+
+                return true;
+            });
+        }
+
+        // Create candidate card element
+        function createCandidateCard(candidate, type) {
+            const isDesktop = type === 'desktop';
+            const card = document.createElement('div');
+            card.className = isDesktop ? 'candidate-card' : 'mobile-candidate-card';
+
+            // Status badge
+            const statusClass = {
+                'new': 'blue',
+                'shortlisted': 'green',
+                'contacted': 'orange',
+                'hired': 'purple'
+            }[candidate.status] || 'blue';
+
+            if (isDesktop) {
+                card.innerHTML = `
+                    <div class="card-header">
+                        <img src="${candidate.img}" alt="Candidate" class="candidate-img">
+                        <div class="candidate-info">
+                            <h3>${candidate.name}</h3>
+                            <p>${candidate.position}</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="skills">
+                            ${candidate.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat">
+                                <div class="stat-value">${candidate.gpa}</div>
+                                <div class="stat-label">GPA</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${candidate.projects}</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${candidate.internships}</div>
+                                <div class="stat-label">Internships</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" data-id="${candidate.id}">View Profile</button>
+                        <button class="btn btn-download" data-id="${candidate.id}"><i class="fas fa-download"></i> Download CV</button>
+                    </div>
+                `;
+            } else {
+                card.innerHTML = `
+                    <div class="mobile-card-header">
+                        <img src="${candidate.img}" alt="Candidate" class="mobile-candidate-img">
+                        <div class="mobile-candidate-info">
+                            <h3>${candidate.name}</h3>
+                            <p>${candidate.position}</p>
+                        </div>
+                    </div>
+                    <div class="mobile-skills">
+                        ${candidate.skills.slice(0, 3).map(skill => `<span class="skill">${skill}</span>`).join('')}
+                    </div>
+                    <div class="mobile-card-stats">
+                        <div class="stat">
+                            <div class="stat-value">${candidate.gpa}</div>
+                            <div class="stat-label">GPA</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${candidate.projects}</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${candidate.internships}</div>
+                            <div class="stat-label">Internships</div>
+                        </div>
+                    </div>
+                    <div class="mobile-card-actions">
+                        <button class="btn btn-view" data-id="${candidate.id}">View Profile</button>
+                        <button class="btn btn-download" data-id="${candidate.id}"><i class="fas fa-download"></i> Download CV</button>
+                    </div>
+                `;
+            }
+
+            // Add event listeners to buttons
+            const viewButtons = card.querySelectorAll('.btn-view');
+            const downloadButtons = card.querySelectorAll('.btn-download');
+
+            viewButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    currentProfileId = parseInt(button.dataset.id);
+                    showCandidateProfile(currentProfileId);
+                });
+            });
+
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const candidateId = parseInt(button.dataset.id);
+                    const candidate = candidates.find(c => c.id === candidateId);
+                    swal(`Downloading CV for ${candidate.name}`);
+                });
+            });
+
+            return card;
+        }
+
+        // Show candidate profile in modal
+        function showCandidateProfile(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+
+            // Set profile data
+            document.getElementById('profileImg').src = candidate.img;
+            document.getElementById('profileName').textContent = candidate.name;
+            document.getElementById('profilePosition').textContent = candidate.position;
+            document.getElementById('profileDepartment').textContent = getDepartmentName(candidate.department);
+            document.getElementById('profileExperience').textContent = getExperienceName(candidate.experience);
+            document.getElementById('profileEducation').textContent = getEducationName(candidate.education);
+            document.getElementById('profileStatus').textContent = getStatusName(candidate.status);
+            document.getElementById('profileGPA').textContent = candidate.gpa;
+            document.getElementById('profileProjects').textContent = candidate.projects;
+            document.getElementById('profileInternships').textContent = candidate.internships;
+            document.getElementById('profileContact').textContent = candidate.contact;
+            document.getElementById('profileNotes').value = candidate.notes || '';
+
+            // Set skills
+            const skillsContainer = document.getElementById('profileSkills');
+            skillsContainer.innerHTML = '';
+            candidate.skills.forEach(skill => {
+                const skillEl = document.createElement('span');
+                skillEl.className = 'skill';
+                skillEl.textContent = skill;
+                skillsContainer.appendChild(skillEl);
+            });
+
+            // Show modal
+            profileModal.style.display = 'flex';
+        }
+
+        // Add new candidate
+        function addNewCandidate() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const position = document.getElementById('position').value;
+            const department = document.getElementById('department').value;
+            const experience = document.getElementById('experience').value;
+            const education = document.getElementById('education').value;
+            const skills = document.getElementById('skills').value.split(',').map(s => s.trim());
+            const notes = document.getElementById('notes').value;
+
+            const newCandidate = {
+                id: candidates.length + 1,
+                name: `${firstName} ${lastName}`,
+                position: position,
+                department: department,
+                experience: experience,
+                education: education,
+                skills: skills,
+                gpa: (Math.random() * 0.7 + 3.0).toFixed(1), // Random GPA between 3.0 and 3.7
+                projects: Math.floor(Math.random() * 15) + 5, // Random projects between 5 and 20
+                internships: Math.floor(Math.random() * 4) + 1, // Random internships between 1 and 5
+                status: 'new',
+                contact: email,
+                notes: notes,
+                img: `https://xsgames.co/randomusers/avatar.php?g=${Math.random() > 0.5 ? 'male' : 'female'}&${candidates.length + 1}`
+            };
+
+            candidates.push(newCandidate);
+            renderCandidates();
+            swal(`Added ${newCandidate.name} to your talent pool!`);
+        }
+
+        // Update stats
+        function updateStats() {
+            const filteredCandidates = filterCandidates();
+
+            totalCandidatesEl.textContent = filteredCandidates.length;
+            itCandidatesEl.textContent = filteredCandidates.filter(c => c.department === 'it').length;
+            shortlistedCandidatesEl.textContent = filteredCandidates.filter(c => c.status === 'shortlisted').length;
+            contactedCandidatesEl.textContent = filteredCandidates.filter(c => c.status === 'contacted').length;
+        }
+
+        // Helper functions to get display names
+        function getDepartmentName(department) {
+            const departments = {
+                'it': 'IT & Development',
+                'marketing': 'Marketing & Sales',
+                'design': 'Design & Creative',
+                'finance': 'Finance & Business',
+                'other': 'Other'
+            };
+            return departments[department] || department;
+        }
+
+        function getExperienceName(experience) {
+            const experiences = {
+                'entry': 'Entry Level (0-2 yrs)',
+                'mid': 'Mid Level (2-5 yrs)',
+                'senior': 'Senior Level (5+ yrs)'
+            };
+            return experiences[experience] || experience;
+        }
+
+        function getEducationName(education) {
+            const educations = {
+                'highschool': 'High School',
+                'bachelor': 'Bachelor\'s Degree',
+                'master': 'Master\'s Degree',
+                'phd': 'PhD'
+            };
+            return educations[education] || education;
+        }
+
+        function getStatusName(status) {
+            const statuses = {
+                'new': 'New',
+                'shortlisted': 'Shortlisted',
+                'contacted': 'Contacted',
+                'hired': 'Hired'
+            };
+            return statuses[status] || status;
+        }
+
+        // Initialize the page
+        init();
+    </script>
+</body>
+
+</html>

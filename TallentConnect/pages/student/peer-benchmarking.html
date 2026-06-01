@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Peer Benchmarking</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        /* Benchmarking Components */
+        .benchmarking-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4b6cb7;
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .comparison-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-header h3 {
+            font-size: 18px;
+            color: #4b6cb7;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .peer-list {
+            list-style: none;
+        }
+        
+        .peer-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .peer-item:last-child {
+            border-bottom: none;
+        }
+        
+        .peer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .peer-info {
+            flex: 1;
+        }
+        
+        .peer-name {
+            font-weight: 600;
+        }
+        
+        .peer-title {
+            font-size: 14px;
+            color: #718096;
+        }
+        
+        .peer-score {
+            font-weight: 700;
+            color: #4b6cb7;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+        }
+        
+        .recommendations-list {
+            list-style: none;
+        }
+        
+        .recommendation-item {
+            padding: 15px;
+            border-left: 4px solid #4b6cb7;
+            background: #f0f4ff;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .recommendation-item h4 {
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+        
+        .recommendation-item p {
+            color: #4a5568;
+            font-size: 14px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            color: #4b6cb7;
+            font-size: 22px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #4b6cb7;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .leaderboard-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .leaderboard-table tr:hover {
+            background-color: #f7fafc;
+        }
+        
+        .rank {
+            font-weight: 700;
+            color: #4b6cb7;
+            width: 60px;
+        }
+        
+        .score {
+            font-weight: 600;
+            color: #4b6cb7;
+        }
+        
+        .highlight-row {
+            background-color: #f0f4ff !important;
+            font-weight: 600;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-bar {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/student/studentDashboard.html" ><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/student/coadingChallanges.html" ><i class="fas fa-code"></i> Coding Challenges</a></li>
+                <li><a href="/pages/student/learningModules.html"> <i class="fas fa-graduation-cap"></i> Learning Modules</a></li>
+                <li><a href="/pages/student/mockInterviews.html" ><i class="fas fa-microphone"></i> Mock Interviews</a></li>
+                <li><a href="/pages/student/resume-builders.html" ><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                <li class="active"><a href="/pages/student/peer-benchmarking.html" ><i class="fas fa-chart-bar"></i> Peer Benchmarking</a></li>
+                <li><a href="/pages/student/notifications.html" ><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/student/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/student/logout.html" > <i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Peer Benchmarking</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh Data</button>
+                </div>
+            </div>
+            
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <select class="filter-select">
+                    <option>All Peers</option>
+                    <option>By University</option>
+                    <option>By Location</option>
+                    <option>By Industry</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>All Skills</option>
+                    <option>Technical Skills</option>
+                    <option>Soft Skills</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>Last 30 Days</option>
+                    <option>Last 90 Days</option>
+                    <option>Last 6 Months</option>
+                    <option>All Time</option>
+                </select>
+            </div>
+            
+            <!-- Benchmarking Container -->
+            <div class="benchmarking-container">
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Overall Score</div>
+                        <div class="metric-value">78/100</div>
+                        <div>Top 35% of Peers</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Technical Skills Rank</div>
+                        <div class="metric-value">#42</div>
+                        <div>Top 25% of Peers</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Resume Strength</div>
+                        <div class="metric-value">85%</div>
+                        <div>Top 20% of Peers</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Profile Completeness</div>
+                        <div class="metric-value">92%</div>
+                        <div>Top 15% of Peers</div>
+                    </div>
+                </div>
+                
+                <!-- Skills Comparison -->
+                <div class="comparison-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chart-bar"></i> Skills Comparison</h3>
+                        <button class="btn btn-secondary btn-sm" id="exportDataBtn">Export Data</button>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Peer Ranking -->
+                <div class="comparison-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-trophy"></i> Top Peers Ranking</h3>
+                        <button class="btn btn-secondary btn-sm" id="viewLeaderboardBtn">View Full Leaderboard</button>
+                    </div>
+                    
+                    <ul class="peer-list">
+                        <li class="peer-item">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="Peer" class="peer-avatar">
+                            <div class="peer-info">
+                                <div class="peer-name">Sarah Johnson</div>
+                                <div class="peer-title">Computer Science Student at Stanford</div>
+                            </div>
+                            <div class="peer-score">96/100</div>
+                        </li>
+                        
+                        <li class="peer-item">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="Peer" class="peer-avatar">
+                            <div class="peer-info">
+                                <div class="peer-name">Michael Chen</div>
+                                <div class="peer-title">Software Engineering Intern at Google</div>
+                            </div>
+                            <div class="peer-score">94/100</div>
+                        </li>
+                        
+                        <li class="peer-item">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="Peer" class="peer-avatar">
+                            <div class="peer-info">
+                                <div class="peer-name">Jessica Williams</div>
+                                <div class="peer-title">Data Science Student at MIT</div>
+                            </div>
+                            <div class="peer-score">91/100</div>
+                        </li>
+                        
+                        <li class="peer-item">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="Peer" class="peer-avatar">
+                            <div class="peer-info">
+                                <div class="peer-name">David Kim</div>
+                                <div class="peer-title">Frontend Developer at Facebook</div>
+                            </div>
+                            <div class="peer-score">89/100</div>
+                        </li>
+                        
+                        <li class="peer-item">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="Peer" class="peer-avatar">
+                            <div class="peer-info">
+                                <div class="peer-name">John Smith (You)</div>
+                                <div class="peer-title">Computer Science Student</div>
+                            </div>
+                            <div class="peer-score">78/100</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Improvement Recommendations -->
+                <div class="comparison-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-lightbulb"></i> Improvement Recommendations</h3>
+                    </div>
+                    
+                    <ul class="recommendations-list">
+                        <li class="recommendation-item">
+                            <h4>Learn React Framework</h4>
+                            <p>85% of top-performing peers have advanced React skills. Consider taking the "Advanced React" course in our Learning Modules.</p>
+                        </li>
+                        
+                        <li class="recommendation-item">
+                            <h4>Improve Your Resume Summary</h4>
+                            <p>Your resume summary is 40% shorter than the average of top candidates. Use more action verbs and quantify your achievements.</p>
+                        </li>
+                        
+                        <li class="recommendation-item">
+                            <h4>Add More Projects</h4>
+                            <p>Top candidates average 5 projects on their profile, while you have 3. Consider adding your class projects or personal coding experiments.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Data Modal -->
+    <div class="modal" id="exportDataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-download"></i> Export Benchmarking Data</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="exportForm">
+                    <div class="form-group">
+                        <label for="exportFormat">Export Format</label>
+                        <select class="form-control" id="exportFormat" required>
+                            <option value="">Select Format</option>
+                            <option value="csv">CSV (Comma Separated Values)</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="pdf">PDF Document</option>
+                            <option value="json">JSON Data</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Data to Include</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="includeSkills" checked>
+                                <label for="includeSkills">Skills Comparison</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="includeRankings" checked>
+                                <label for="includeRankings">Peer Rankings</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="includeMetrics" checked>
+                                <label for="includeMetrics">Key Metrics</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="includeRecommendations">
+                                <label for="includeRecommendations">Recommendations</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateFrom">Date From</label>
+                            <input type="date" class="form-control" id="dateFrom">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateTo">Date To</label>
+                            <input type="date" class="form-control" id="dateTo">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email for Export Link (Optional)</label>
+                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelExportBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmExportBtn">Export Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Leaderboard Modal -->
+    <div class="modal" id="leaderboardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Full Peer Leaderboard</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="filter-bar">
+                    <select class="filter-select" id="leaderboardFilter">
+                        <option value="all">All Peers</option>
+                        <option value="university">By University</option>
+                        <option value="location">By Location</option>
+                        <option value="industry">By Industry</option>
+                    </select>
+                    
+                    <select class="filter-select" id="leaderboardSort">
+                        <option value="score">Sort by Score</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="university">Sort by University</option>
+                    </select>
+                </div>
+                
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th class="rank">Rank</th>
+                            <th>Name</th>
+                            <th>University/Company</th>
+                            <th class="score">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Leaderboard data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeLeaderboardBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts and modals
+        document.addEventListener('DOMContentLoaded', function() {
+            // Skills Comparison Chart
+            const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(skillsCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['JavaScript', 'Python', 'React', 'Node.js', 'HTML/CSS', 'Data Structures', 'Communication'],
+                    datasets: [{
+                        label: 'Your Skills',
+                        data: [85, 78, 65, 72, 90, 82, 75],
+                        backgroundColor: 'rgba(75, 108, 183, 0.2)',
+                        borderColor: 'rgba(75, 108, 183, 1)',
+                        pointBackgroundColor: 'rgba(75, 108, 183, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(75, 108, 183, 1)'
+                    }, {
+                        label: 'Top Peers Average',
+                        data: [92, 88, 94, 86, 95, 90, 89],
+                        backgroundColor: 'rgba(56, 161, 105, 0.2)',
+                        borderColor: 'rgba(56, 161, 105, 1)',
+                        pointBackgroundColor: 'rgba(56, 161, 105, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(56, 161, 105, 1)'
+                    }]
+                },
+                options: {
+                    elements: {
+                        line: {
+                            tension: 0.2
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+            
+            // Modal Elements
+            const exportDataModal = document.getElementById('exportDataModal');
+            const leaderboardModal = document.getElementById('leaderboardModal');
+            const exportDataBtn = document.getElementById('exportDataBtn');
+            const viewLeaderboardBtn = document.getElementById('viewLeaderboardBtn');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const closeButtons = document.querySelectorAll('.close-btn');
+            const cancelExportBtn = document.getElementById('cancelExportBtn');
+            const confirmExportBtn = document.getElementById('confirmExportBtn');
+            const closeLeaderboardBtn = document.getElementById('closeLeaderboardBtn');
+            const leaderboardBody = document.getElementById('leaderboardBody');
+            const leaderboardFilter = document.getElementById('leaderboardFilter');
+            const leaderboardSort = document.getElementById('leaderboardSort');
+            
+            // Sample leaderboard data
+            const leaderboardData = [
+                { rank: 1, name: "Sarah Johnson", university: "Stanford University", score: 96, isCurrentUser: false },
+                { rank: 2, name: "Michael Chen", university: "Google", score: 94, isCurrentUser: false },
+                { rank: 3, name: "Jessica Williams", university: "MIT", score: 91, isCurrentUser: false },
+                { rank: 4, name: "David Kim", university: "Facebook", score: 89, isCurrentUser: false },
+                { rank: 5, name: "Alex Rodriguez", university: "Harvard University", score: 87, isCurrentUser: false },
+                { rank: 6, name: "Emily Chen", university: "UC Berkeley", score: 85, isCurrentUser: false },
+                { rank: 7, name: "Robert Wilson", university: "Amazon", score: 84, isCurrentUser: false },
+                { rank: 8, name: "Sophia Martinez", university: "University of Michigan", score: 83, isCurrentUser: false },
+                { rank: 9, name: "Daniel Brown", university: "Microsoft", score: 82, isCurrentUser: false },
+                { rank: 10, name: "Olivia Davis", university: "Cornell University", score: 81, isCurrentUser: false },
+                { rank: 42, name: "John Smith", university: "University of Texas", score: 78, isCurrentUser: true }
+            ];
+            
+            // Populate leaderboard table
+            function populateLeaderboard(data) {
+                leaderboardBody.innerHTML = '';
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    if (item.isCurrentUser) {
+                        row.classList.add('highlight-row');
+                    }
+                    row.innerHTML = `
+                        <td class="rank">${item.rank}</td>
+                        <td>${item.name} ${item.isCurrentUser ? '(You)' : ''}</td>
+                        <td>${item.university}</td>
+                        <td class="score">${item.score}/100</td>
+                    `;
+                    leaderboardBody.appendChild(row);
+                });
+            }
+            
+            // Filter and sort leaderboard
+            function updateLeaderboard() {
+                let filteredData = [...leaderboardData];
+                
+                // Apply filter
+                const filterValue = leaderboardFilter.value;
+                if (filterValue !== 'all') {
+                    // In a real app, this would filter based on the selected criteria
+                    // For demo purposes, we'll just return all data
+                }
+                
+                // Apply sort
+                const sortValue = leaderboardSort.value;
+                if (sortValue === 'name') {
+                    filteredData.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sortValue === 'university') {
+                    filteredData.sort((a, b) => a.university.localeCompare(b.university));
+                } else {
+                    filteredData.sort((a, b) => a.rank - b.rank);
+                }
+                
+                populateLeaderboard(filteredData);
+            }
+            
+            // Event Listeners
+            exportDataBtn.addEventListener('click', function() {
+                exportDataModal.style.display = 'flex';
+            });
+            
+            viewLeaderboardBtn.addEventListener('click', function() {
+                populateLeaderboard(leaderboardData);
+                leaderboardModal.style.display = 'flex';
+            });
+            
+            refreshBtn.addEventListener('click', function() {
+                // Show loading state
+                refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+                refreshBtn.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(function() {
+                    // In a real application, this would fetch the latest data
+                    swal('Benchmarking data has been refreshed!');
+                    
+                    // Reset button state
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh Data';
+                    refreshBtn.disabled = false;
+                }, 1500);
+            });
+            
+            // Close modals
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    exportDataModal.style.display = 'none';
+                    leaderboardModal.style.display = 'none';
+                });
+            });
+            
+            cancelExportBtn.addEventListener('click', function() {
+                exportDataModal.style.display = 'none';
+            });
+            
+            closeLeaderboardBtn.addEventListener('click', function() {
+                leaderboardModal.style.display = 'none';
+            });
+            
+            // Confirm export
+            confirmExportBtn.addEventListener('click', function() {
+                const exportFormat = document.getElementById('exportFormat').value;
+                
+                if (!exportFormat) {
+                    swal('Please select an export format.');
+                    return;
+                }
+                
+                // Show success message
+                swal(`Your data is being exported in ${exportFormat.toUpperCase()} format. You will receive it shortly.`);
+                
+                // Close modal
+                exportDataModal.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('exportForm').reset();
+            });
+            
+            // Leaderboard filter and sort
+            leaderboardFilter.addEventListener('change', updateLeaderboard);
+            leaderboardSort.addEventListener('change', updateLeaderboard);
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === exportDataModal) {
+                    exportDataModal.style.display = 'none';
+                }
+                if (event.target === leaderboardModal) {
+                    leaderboardModal.style.display = 'none';
+                }
+            });
+            
+            // Add interactivity to filter selects
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    // In a real application, this would update the charts and data
+                    console.log(`Filtering data by: ${this.options[this.selectedIndex].text}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

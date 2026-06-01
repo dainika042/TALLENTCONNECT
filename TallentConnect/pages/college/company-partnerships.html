@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Partnerships - TalentConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-dropdown {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .student-item,
+        .session-item,
+        .feedback-item,
+        .company-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-item:last-child,
+        .session-item:last-child,
+        .feedback-item:last-child,
+        .company-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name,
+        .session-title,
+        .feedback-student,
+        .company-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-name img,
+        .feedback-student img,
+        .company-name img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .student-details,
+        .session-details,
+        .feedback-details,
+        .company-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .session-details,
+        .feedback-details,
+        .company-details {
+            justify-content: flex-start;
+        }
+
+        .session-details i,
+        .feedback-details i,
+        .company-details i {
+            margin-right: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+
+        .status-pending {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-inactive {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+
+        /* ======================================================================= */
+        /* Grid view styles for companies */
+
+        /* Companies Grid View */
+        #companiesGrid {
+            display: none;
+            /* Hidden by default, shown via JS */
+            grid-template-columns: repeat(3, 1fr);
+            /* 3 columns */
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .company-grid-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100%;
+            /* Ensure all cards have same height */
+        }
+
+        .company-grid-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .company-grid-card .card-header {
+            padding: 25px 20px 15px;
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            color: white;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .company-grid-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            border: 3px solid white;
+            object-fit: cover;
+            margin: 0 auto 12px;
+            display: block;
+            background: white;
+            padding: 5px;
+        }
+
+        .company-grid-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .company-grid-industry {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .company-grid-card .card-body {
+            padding: 20px;
+            flex: 1;
+            color: #2d3748;
+        }
+
+        .company-grid-info {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .company-grid-info .info-label {
+            color: #718096;
+        }
+
+        .company-grid-info .info-value {
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .company-grid-card .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .company-grid-card .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+        }
+
+        .company-grid-card .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .company-grid-card .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .company-grid-card .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+        }
+
+        .company-grid-card .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .company-grid-card .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .company-grid-card .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .company-grid-card .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        /* Responsive adjustments for grid */
+        @media (max-width: 1200px) {
+            #companiesGrid {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 columns on medium screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            #companiesGrid {
+                grid-template-columns: 1fr;
+                /* 1 column on small screens */
+            }
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .company-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .company-card .card-header {
+            padding: 25px 20px 15px;
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            color: white;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .company-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            border: 3px solid white;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .company-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .company-industry {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .company-card .card-body {
+            padding: 20px;
+            flex: 1;
+            color: #2d3748;
+        }
+
+        .company-info {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .company-info .info-label {
+            color: #718096;
+        }
+
+        .company-info .info-value {
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .company-card .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .company-card .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+        }
+
+        .company-card .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .company-card .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .company-card .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+        }
+
+        .company-card .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .company-card .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .company-card .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .company-card .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        /* Ensure proper display of elements */
+        .companies-table {
+            display: table;
+        }
+
+        .pagination {
+            display: flex;
+        }
+
+        /* Active state for view buttons */
+        .btn.active {
+            box-shadow: 0 0 0 2px #4b6cb7;
+        }
+
+        /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+        /* Company Management Specific Styles */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .companies-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .companies-table th,
+        .companies-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .companies-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .companies-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .companies-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .company-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .company-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .company-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-info .name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .company-info .industry {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-actions .btn {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pagination-btn {
+            padding: 8px 15px;
+            background: #e6eeff;
+            color: #4b6cb7;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+        }
+
+        .pagination-info {
+            color: #718096;
+        }
+
+        /* Partnership Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* All Modal css  */
+        /* Grid view styles for companies */
+        #companiesGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Ensure proper display of elements */
+        .companies-table {
+            display: table;
+        }
+
+        .pagination {
+            display: flex;
+        }
+
+        /* Active state for view buttons */
+        .btn.active {
+            box-shadow: 0 0 0 2px #4b6cb7;
+        }
+
+        /* Style for form eleaments in modals */
+        .modal-body form {
+            padding: 10px 0;
+        }
+
+        .modal-body .info-item {
+            margin-bottom: 20px;
+        }
+
+        .modal-body textarea.filter-dropdown {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-body select[multiple].filter-dropdown {
+            height: 100px;
+            padding: 10px;
+        }
+
+        .company-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .company-detail-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            margin-right: 20px;
+            object-fit: cover;
+        }
+
+        .company-detail-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .company-detail-info p {
+            color: #718096;
+        }
+
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .detail-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .detail-tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .detail-content {
+            display: none;
+        }
+
+        .detail-content.active {
+            display: block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 500;
+        }
+
+        .engagement-metric {
+            margin-bottom: 15px;
+        }
+
+        .metric-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .companies-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .company-detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .company-detail-header img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>TalentConnect College Portal</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Dr. Robert Miller</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i> Student
+                        Management</a></li>
+                <li class="active"><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i>
+                        Company Partnerships</a></li>
+                <li><a href="/pages/college/request-internhsip.html"><i class="fas fa-chalkboard-teacher"></i> Request
+                        Internship</a></li>
+                <li><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i> Placement
+                        Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i>Request Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Company Partnerships</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search companies...">
+                    </div>
+                    <select class="filter-dropdown">
+                        <option>All Industries</option>
+                        <option>Technology</option>
+                        <option>Finance</option>
+                        <option>Healthcare</option>
+                        <option>Manufacturing</option>
+                    </select>
+                    <select class="filter-dropdown">
+                        <option>All Status</option>
+                        <option>Active</option>
+                        <option>Pending</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Industry Partnership Portal</h2>
+                    <p>Manage company relationships, recruitment drives, and collaboration opportunities.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Partners</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">86</div>
+                    <div class="stat-label">Active company partnerships</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Drives</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Ongoing recruitment drives</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Placements This Year</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">342</div>
+                    <div class="stat-label">Students placed through partners</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg. Package</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">$48,500</div>
+                    <div class="stat-label">Average annual compensation</div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="batch-actions">
+                    <button class="btn btn-view no-alert" id="exportDataBtn"><i class="fas fa-download"></i> Export
+                        Data</button>
+                    <button class="btn btn-primary no-alert" id="sendUpdatesBtn"><i class="fas fa-envelope"></i> Send
+                        Updates</button>
+                    <button class="btn btn-schedule no-alert" id="scheduleMeetingBtn"><i class="fas fa-calendar"></i>
+                        Schedule
+                        Meeting</button>
+                </div>
+                <div class="view-options">
+                    <button class="btn btn-view no-alert" id="gridViewBtn"><i class="fas fa-th-large"></i> Grid
+                        View</button>
+                    <button class="btn btn-view no-alert" id="listViewBtn"><i class="fas fa-list"></i> List
+                        View</button>
+                    <button class="btn btn-schedule no-alert" id="addCompanyBtn"><i class="fas fa-plus"></i> Add New
+                        Company</button>
+                </div>
+            </div>
+
+            <!-- Companies Table -->
+            <table class="companies-table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Industry</th>
+                        <th>Partnership Since</th>
+                        <th>Engagement Score</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="company-profile">
+                                <img src="https://logo.clearbit.com/techinnovate.com" alt="Company">
+                                <div class="company-info">
+                                    <span class="name">TechInnovate Solutions</span>
+                                    <span class="industry">Technology / Software</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Technology</td>
+                        <td>Jan 2019</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                            <span>92%</span>
+                        </td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-view view-company no-alert" data-id="1">View</button>
+                                <button class="btn btn-primary edit-company no-alert" data-id="1">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="company-profile">
+                                <img src="https://logo.clearbit.com/datacore.com" alt="Company">
+                                <div class="company-info">
+                                    <span class="name">DataCore Systems</span>
+                                    <span class="industry">Technology / Data Analytics</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Technology</td>
+                        <td>Mar 2020</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                            <span>85%</span>
+                        </td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-view view-company no-alert" data-id="2">View</button>
+                                <button class="btn btn-primary edit-company no-alert" data-id="2">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="company-profile">
+                                <img src="https://logo.clearbit.com/clouddynamics.com" alt="Company">
+                                <div class="company-info">
+                                    <span class="name">CloudDynamics</span>
+                                    <span class="industry">Technology / Cloud Services</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Technology</td>
+                        <td>Aug 2021</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                            <span>78%</span>
+                        </td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-view view-company no-alert" data-id="3">View</button>
+                                <button class="btn btn-primary edit-company no-alert" data-id="3">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="company-profile">
+                                <img src="https://logo.clearbit.com/fintechsolutions.com" alt="Company">
+                                <div class="company-info">
+                                    <span class="name">FinTech Solutions</span>
+                                    <span class="industry">Finance / Technology</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Finance</td>
+                        <td>Jun 2022</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                            <span>65%</span>
+                        </td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-view view-company no-alert" data-id="4">View</button>
+                                <button class="btn btn-primary edit-company no-alert" data-id="4">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="company-profile">
+                                <img src="https://logo.clearbit.com/healthplus.com" alt="Company">
+                                <div class="company-info">
+                                    <span class="name">HealthPlus Medical</span>
+                                    <span class="industry">Healthcare / Medical Devices</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Healthcare</td>
+                        <td>Feb 2018</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <span>45%</span>
+                        </td>
+                        <td><span class="status-badge status-inactive">Inactive</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-view view-company no-alert" data-id="5">View</button>
+                                <button class="btn btn-primary edit-company no-alert" data-id="5">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                <span class="pagination-info">Page 1 of 5</span>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <!-- Companies Grid View -->
+            <div id="companiesGrid">
+                <!-- Company 1 -->
+                <div class="company-grid-card">
+                    <div class="card-header">
+                        <img src="https://logo.clearbit.com/techinnovate.com" alt="TechInnovate Solutions"
+                            class="company-grid-img">
+                        <div class="company-grid-name">TechInnovate Solutions</div>
+                        <div class="company-grid-industry">Technology / Software</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-grid-info">
+                            <span class="info-label">Partnership Since:</span>
+                            <span class="info-value">Jan 2019</span>
+                        </div>
+                        <div class="company-grid-info">
+                            <span class="info-label">Engagement Score:</span>
+                            <span class="info-value">92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%;"></div>
+                        </div>
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view view-company no-alert" data-id="1">View</button>
+                        <button class="btn btn-primary edit-company no-alert" data-id="1">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Company 2 -->
+                <div class="company-grid-card">
+                    <div class="card-header">
+                        <img src="https://logo.clearbit.com/datacore.com" alt="DataCore Systems"
+                            class="company-grid-img">
+                        <div class="company-grid-name">DataCore Systems</div>
+                        <div class="company-grid-industry">Technology / Data Analytics</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-grid-info">
+                            <span class="info-label">Partnership Since:</span>
+                            <span class="info-value">Mar 2020</span>
+                        </div>
+                        <div class="company-grid-info">
+                            <span class="info-label">Engagement Score:</span>
+                            <span class="info-value">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view view-company no-alert" data-id="2">View</button>
+                        <button class="btn btn-primary edit-company no-alert" data-id="2">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Company 3 -->
+                <div class="company-grid-card">
+                    <div class="card-header">
+                        <img src="https://logo.clearbit.com/clouddynamics.com" alt="CloudDynamics"
+                            class="company-grid-img">
+                        <div class="company-grid-name">CloudDynamics</div>
+                        <div class="company-grid-industry">Technology / Cloud Services</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-grid-info">
+                            <span class="info-label">Partnership Since:</span>
+                            <span class="info-value">Aug 2021</span>
+                        </div>
+                        <div class="company-grid-info">
+                            <span class="info-label">Engagement Score:</span>
+                            <span class="info-value">78%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%;"></div>
+                        </div>
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view view-company no-alert" data-id="3">View</button>
+                        <button class="btn btn-primary edit-company no-alert" data-id="3">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Company 4 -->
+                <div class="company-grid-card">
+                    <div class="card-header">
+                        <img src="https://logo.clearbit.com/fintechsolutions.com" alt="FinTech Solutions"
+                            class="company-grid-img">
+                        <div class="company-grid-name">FinTech Solutions</div>
+                        <div class="company-grid-industry">Finance / Technology</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-grid-info">
+                            <span class="info-label">Partnership Since:</span>
+                            <span class="info-value">Jun 2022</span>
+                        </div>
+                        <div class="company-grid-info">
+                            <span class="info-label">Engagement Score:</span>
+                            <span class="info-value">65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <span class="status-badge status-pending">Pending</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view view-company no-alert" data-id="4">View</button>
+                        <button class="btn btn-primary edit-company no-alert" data-id="4">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Company 5 -->
+                <div class="company-grid-card">
+                    <div class="card-header">
+                        <img src="https://logo.clearbit.com/healthplus.com" alt="HealthPlus Medical"
+                            class="company-grid-img">
+                        <div class="company-grid-name">HealthPlus Medical</div>
+                        <div class="company-grid-industry">Healthcare / Medical Devices</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-grid-info">
+                            <span class="info-label">Partnership Since:</span>
+                            <span class="info-value">Feb 2018</span>
+                        </div>
+                        <div class="company-grid-info">
+                            <span class="info-label">Engagement Score:</span>
+                            <span class="info-value">45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%;"></div>
+                        </div>
+                        <span class="status-badge status-inactive">Inactive</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view view-company no-alert" data-id="5">View</button>
+                        <button class="btn btn-primary edit-company no-alert" data-id="5">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Recent Partnership Requests -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>New Partnership Requests</h3>
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="company-item">
+                            <div class="company-name">
+                                <img src="https://logo.clearbit.com/aiinnovators.com" alt="Company">
+                                AI Innovators
+                            </div>
+                            <div class="company-details">
+                                <i class="fas fa-briefcase"></i> 5 openings | Artificial Intelligence
+                                <span class="status-badge status-pending">Review</span>
+                            </div>
+                        </div>
+                        <div class="company-item">
+                            <div class="company-name">
+                                <img src="https://logo.clearbit.com/greentech.com" alt="Company">
+                                GreenTech Industries
+                            </div>
+                            <div class="company-details">
+                                <i class="fas fa-briefcase"></i> 7 openings | Sustainable Technology
+                                <span class="status-badge status-pending">Review</span>
+                            </div>
+                        </div>
+                        <div class="company-item">
+                            <div class="company-name">
+                                <img src="https://logo.clearbit.com/cybershield.com" alt="Company">
+                                CyberShield Security
+                            </div>
+                            <div class="company-details">
+                                <i class="fas fa-briefcase"></i> 9 openings | Cybersecurity
+                                <span class="status-badge status-pending">Review</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view no-alert" id="viewRequestsBtn">View All Requests</button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Recruitment Drives -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Upcoming Recruitment Drives</h3>
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="session-item">
+                            <div class="session-title">TechInnovate Solutions</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> Oct 20, 2023 | 15 openings
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">DataCore Systems</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> Oct 25, 2023 | 8 openings
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">CloudDynamics</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> Nov 2, 2023 | 12 openings
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary no-alert" id="scheduleDriveBtn">Schedule New Drive</button>
+                    </div>
+                </div>
+
+                <!-- Top Hiring Companies -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Top Hiring Companies</h3>
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                TechInnovate Solutions
+                            </div>
+                            <div class="student-details">
+                                <span>42 placements | Avg: $52,000</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                DataCore Systems
+                            </div>
+                            <div class="student-details">
+                                <span>38 placements | Avg: $48,500</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                CloudDynamics
+                            </div>
+                            <div class="student-details">
+                                <span>35 placements | Avg: $50,200</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                SoftWorks Inc
+                            </div>
+                            <div class="student-details">
+                                <span>28 placements | Avg: $46,800</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view no-alert" id="fullReportBtn">Full Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Detail Modal -->
+    <div class="modal-overlay" id="companyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Company Partnership Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="company-detail-header">
+                    <img src="https://logo.clearbit.com/techinnovate.com" alt="Company" id="modal-company-img">
+                    <div class="company-detail-info">
+                        <h2 id="modal-company-name">TechInnovate Solutions</h2>
+                        <p id="modal-company-industry">Technology / Software | Partnership Since: Jan 2019</p>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <div class="detail-tab active" data-tab="overview">Overview</div>
+                    <div class="detail-tab" data-tab="engagement">Engagement</div>
+                    <div class="detail-tab" data-tab="recruitment">Recruitment</div>
+                    <div class="detail-tab" data-tab="contacts">Key Contacts</div>
+                </div>
+
+                <div class="detail-content active" id="overview-tab">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Industry</div>
+                            <div class="info-value">Technology / Software Development</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Company Size</div>
+                            <div class="info-value">1,000-5,000 employees</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Partnership Since</div>
+                            <div class="info-value">January 2019</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Partnership Level</div>
+                            <div class="info-value">Strategic Partner</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Website</div>
+                            <div class="info-value">www.techinnovate.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">HQ Location</div>
+                            <div class="info-value">San Francisco, CA</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 20px;">Partnership Overview</h3>
+                    <p>TechInnovate Solutions has been a strategic partner since 2019, participating in annual
+                        recruitment drives, sponsoring hackathons, and providing internship opportunities to our
+                        students.</p>
+                </div>
+
+                <div class="detail-content" id="engagement-tab">
+                    <h3>Engagement Metrics</h3>
+                    <div class="engagement-metric">
+                        <div class="metric-name">
+                            <span>Overall Engagement Score</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <div class="engagement-metric">
+                        <div class="metric-name">
+                            <span>Recruitment Participation</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="engagement-metric">
+                        <div class="metric-name">
+                            <span>Event Participation</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="engagement-metric">
+                        <div class="metric-name">
+                            <span>Feedback Score</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="recruitment-tab">
+                    <h3>Recruitment History</h3>
+                    <p>Detailed recruitment statistics and history would be displayed here.</p>
+                </div>
+
+                <div class="detail-content" id="contacts-tab">
+                    <h3>Key Contacts</h3>
+                    <p>Information about key company representatives and their contact details would be displayed here.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Data Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Company Data</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="exportForm">
+                    <div class="info-item">
+                        <label class="info-label">Format</label>
+                        <select class="filter-dropdown" name="format">
+                            <option>CSV</option>
+                            <option>Excel</option>
+                            <option>PDF</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Date Range</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" class="filter-dropdown" name="startDate">
+                            <span>to</span>
+                            <input type="date" class="filter-dropdown" name="endDate">
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Include</label>
+                        <div>
+                            <input type="checkbox" id="includeContact" name="includeContact" checked>
+                            <label for="includeContact">Contact Information</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="includeHistory" name="includeHistory" checked>
+                            <label for="includeHistory">Recruitment History</label>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Export</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Updates Modal -->
+    <div class="modal-overlay" id="updatesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Send Updates to Companies</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="updatesForm">
+                    <div class="info-item">
+                        <label class="info-label">Recipients</label>
+                        <select class="filter-dropdown" name="recipients" multiple style="height: 100px;">
+                            <option value="all" selected>All Companies</option>
+                            <option value="active">Active Partners Only</option>
+                            <option value="tech">Technology Industry</option>
+                            <option value="finance">Finance Industry</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Subject</label>
+                        <input type="text" class="filter-dropdown" name="subject" placeholder="Update subject">
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Message</label>
+                        <textarea class="filter-dropdown" name="message" rows="5"
+                            placeholder="Your message here..."></textarea>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Send Updates</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Meeting Modal -->
+    <div class="modal-overlay" id="meetingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Schedule a Meeting</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="meetingForm">
+                    <div class="info-item">
+                        <label class="info-label">Company</label>
+                        <select class="filter-dropdown" name="company">
+                            <option value="">Select a company</option>
+                            <option value="1">TechInnovate Solutions</option>
+                            <option value="2">DataCore Systems</option>
+                            <option value="3">CloudDynamics</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Meeting Title</label>
+                        <input type="text" class="filter-dropdown" name="title" placeholder="Meeting purpose">
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Date & Time</label>
+                        <input type="datetime-local" class="filter-dropdown" name="datetime">
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Duration</label>
+                        <select class="filter-dropdown" name="duration">
+                            <option>30 minutes</option>
+                            <option>60 minutes</option>
+                            <option>90 minutes</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Description</label>
+                        <textarea class="filter-dropdown" name="description" rows="3"
+                            placeholder="Meeting details..."></textarea>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Schedule Meeting</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Company Modal -->
+    <div class="modal-overlay" id="addCompanyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Company</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCompanyForm">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label class="info-label">Company Name</label>
+                            <input type="text" class="filter-dropdown" name="companyName" required>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Industry</label>
+                            <select class="filter-dropdown" name="industry" required>
+                                <option value="">Select industry</option>
+                                <option>Technology</option>
+                                <option>Finance</option>
+                                <option>Healthcare</option>
+                                <option>Manufacturing</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Website</label>
+                            <input type="url" class="filter-dropdown" name="website">
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Company Size</label>
+                            <select class="filter-dropdown" name="size">
+                                <option value="">Select size</option>
+                                <option>1-50 employees</option>
+                                <option>51-200 employees</option>
+                                <option>201-500 employees</option>
+                                <option>501-1000 employees</option>
+                                <option>1000+ employees</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Partnership Date</label>
+                            <input type="date" class="filter-dropdown" name="partnershipDate">
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Status</label>
+                            <select class="filter-dropdown" name="status">
+                                <option>Active</option>
+                                <option>Pending</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 20px;">Primary Contact</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label class="info-label">Contact Name</label>
+                            <input type="text" class="filter-dropdown" name="contactName">
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Position</label>
+                            <input type="text" class="filter-dropdown" name="contactPosition">
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Email</label>
+                            <input type="email" class="filter-dropdown" name="contactEmail">
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Phone</label>
+                            <input type="tel" class="filter-dropdown" name="contactPhone">
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Add Company</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Company Modal -->
+    <div class="modal-overlay" id="editCompanyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Company Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Content will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- View All Requests Modal -->
+    <div class="modal-overlay" id="requestsModal">
+        <div class="modal" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3>All Partnership Requests</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table class="companies-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Industry</th>
+                            <th>Date Received</th>
+                            <th>Openings</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="company-profile">
+                                    <img src="https://logo.clearbit.com/aiinnovators.com" alt="Company">
+                                    <div class="company-info">
+                                        <span class="name">AI Innovators</span>
+                                        <span class="industry">Artificial Intelligence</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Technology</td>
+                            <td>Oct 10, 2023</td>
+                            <td>5</td>
+                            <td><span class="status-badge status-pending">Review</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view">Approve</button>
+                                    <button class="btn btn-primary">Details</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- More rows would go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule New Drive Modal -->
+    <div class="modal-overlay" id="scheduleDriveModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Schedule New Recruitment Drive</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="driveForm">
+                    <div class="info-item">
+                        <label class="info-label">Company</label>
+                        <select class="filter-dropdown" name="company" required>
+                            <option value="">Select a company</option>
+                            <option value="1">TechInnovate Solutions</option>
+                            <option value="2">DataCore Systems</option>
+                            <option value="3">CloudDynamics</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Drive Date</label>
+                        <input type="date" class="filter-dropdown" name="driveDate" required>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Number of Openings</label>
+                        <input type="number" class="filter-dropdown" name="openings" min="1" required>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Positions</label>
+                        <input type="text" class="filter-dropdown" name="positions"
+                            placeholder="Software Engineer, Data Analyst, etc.">
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Eligibility Criteria</label>
+                        <textarea class="filter-dropdown" name="criteria" rows="3"
+                            placeholder="Minimum GPA, required skills, etc."></textarea>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Schedule Drive</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Reports Modal -->
+    <div class="modal-overlay" id="reportsModal">
+        <div class="modal" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3>Placement Analytics Report</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="action-bar">
+                    <div class="batch-actions">
+                        <select class="filter-dropdown">
+                            <option>Current Year</option>
+                            <option>2022</option>
+                            <option>2021</option>
+                            <option>2020</option>
+                        </select>
+                        <button class="btn btn-view" onclick="alert('Downloading Reports....')"><i class="fas fa-download"></i> Download Report</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Placements</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">342</div>
+                        <div class="stat-label">Students placed this year</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Placement Rate</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">78%</div>
+                        <div class="stat-label">Of eligible students</div>
+                    </div>
+                </div>
+
+                <h3>Top Hiring Companies</h3>
+                <table class="companies-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Placements</th>
+                            <th>Average Package</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="company-profile">
+                                    <img src="https://logo.clearbit.com/techinnovate.com" alt="Company">
+                                    <div class="company-info">
+                                        <span class="name">TechInnovate Solutions</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>42</td>
+                            <td>$52,000</td>
+                            <td>+15% from last year</td>
+                        </tr>
+                        <!-- More rows would go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+    // Fixed JavaScript implementation
+    document.addEventListener('DOMContentLoaded', function () {
+        // Get all modal elements
+        const modals = {
+            company: document.getElementById('companyModal'),
+            export: document.getElementById('exportModal'),
+            updates: document.getElementById('updatesModal'),
+            meeting: document.getElementById('meetingModal'),
+            addCompany: document.getElementById('addCompanyModal'),
+            editCompany: document.getElementById('editCompanyModal'),
+            requests: document.getElementById('requestsModal'),
+            scheduleDrive: document.getElementById('scheduleDriveModal'),
+            reports: document.getElementById('reportsModal')
+        };
+
+        // Get all button elements
+        const buttons = {
+            export: document.getElementById('exportDataBtn'),
+            updates: document.getElementById('sendUpdatesBtn'),
+            meeting: document.getElementById('scheduleMeetingBtn'),
+            addCompany: document.getElementById('addCompanyBtn'),
+            viewRequests: document.getElementById('viewRequestsBtn'),
+            scheduleDrive: document.getElementById('scheduleDriveBtn'),
+            fullReport: document.getElementById('fullReportBtn'),
+            gridView: document.getElementById('gridViewBtn'),
+            listView: document.getElementById('listViewBtn')
+        };
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Company detail modal functionality
+        const viewButtons = document.querySelectorAll('.view-company');
+        
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const companyId = this.getAttribute('data-id');
+                // In a real application, we would fetch company data based on ID
+                openModal(modals.company);
+            });
+        });
+
+        // Add event listeners to open modals
+        if (buttons.export) buttons.export.addEventListener('click', () => openModal(modals.export));
+        if (buttons.updates) buttons.updates.addEventListener('click', () => openModal(modals.updates));
+        if (buttons.meeting) buttons.meeting.addEventListener('click', () => openModal(modals.meeting));
+        if (buttons.addCompany) buttons.addCompany.addEventListener('click', () => openModal(modals.addCompany));
+        if (buttons.viewRequests) buttons.viewRequests.addEventListener('click', () => openModal(modals.requests));
+        if (buttons.scheduleDrive) buttons.scheduleDrive.addEventListener('click', () => openModal(modals.scheduleDrive));
+        if (buttons.fullReport) buttons.fullReport.addEventListener('click', () => openModal(modals.reports));
+
+        // Grid/List view toggle
+        if (buttons.gridView) buttons.gridView.addEventListener('click', () => toggleView('grid'));
+        if (buttons.listView) buttons.listView.addEventListener('click', () => toggleView('list'));
+
+        // Edit company buttons
+        document.querySelectorAll('.edit-company').forEach(button => {
+            button.addEventListener('click', function () {
+                const companyId = this.getAttribute('data-id');
+                openEditModal(companyId);
+            });
+        });
+
+        // Close modals when clicking on close button
+        document.querySelectorAll('.modal-close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', closeAllModals);
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function (e) {
+                if (e.target === this) closeAllModals();
+            });
+        });
+
+        // Form submissions
+        const exportForm = document.getElementById('exportForm');
+        const updatesForm = document.getElementById('updatesForm');
+        const meetingForm = document.getElementById('meetingForm');
+        const addCompanyForm = document.getElementById('addCompanyForm');
+        const driveForm = document.getElementById('driveForm');
+        
+        if (exportForm) exportForm.addEventListener('submit', handleExport);
+        if (updatesForm) updatesForm.addEventListener('submit', handleUpdates);
+        if (meetingForm) meetingForm.addEventListener('submit', handleMeeting);
+        if (addCompanyForm) addCompanyForm.addEventListener('submit', handleAddCompany);
+        if (driveForm) driveForm.addEventListener('submit', handleDrive);
+
+        // Tab functionality within company modal
+        const detailTabs = document.querySelectorAll('.detail-tab');
+        const detailContents = document.querySelectorAll('.detail-content');
+
+        detailTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                detailTabs.forEach(t => t.classList.remove('active'));
+                detailContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        function openModal(modal) {
+            closeAllModals();
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeAllModals() {
+            Object.values(modals).forEach(modal => {
+                if (modal) modal.style.display = 'none';
+            });
+        }
+
+        function toggleView(viewType) {
+            const contentGrid = document.querySelector('.content-grid');
+            const companiesTable = document.querySelector('.companies-table');
+
+            if (!buttons.gridView || !buttons.listView) return;
+
+            if (viewType === 'grid') {
+                if (contentGrid) contentGrid.style.display = 'grid';
+                if (companiesTable) companiesTable.style.display = 'none';
+                buttons.gridView.classList.add('active');
+                buttons.listView.classList.remove('active');
+            } else {
+                if (contentGrid) contentGrid.style.display = 'none';
+                if (companiesTable) companiesTable.style.display = 'table';
+                buttons.listView.classList.add('active');
+                buttons.gridView.classList.remove('active');
+            }
+        }
+
+        function openEditModal(companyId) {
+            const modal = modals.editCompany;
+            if (!modal) return;
+            
+            const modalBody = modal.querySelector('.modal-body');
+            modalBody.innerHTML = `
+                <h3>Loading company data...</h3>
+                <p>In a real application, this would load data for company ID: ${companyId}</p>
+            `;
+
+            openModal(modal);
+
+            // Simulate API call delay
+            setTimeout(() => {
+                modalBody.innerHTML = `
+                    <form id="editCompanyForm">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label class="info-label">Company Name</label>
+                                <input type="text" class="filter-dropdown" name="companyName" value="TechInnovate Solutions" required>
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Industry</label>
+                                <select class="filter-dropdown" name="industry" required>
+                                    <option selected>Technology</option>
+                                    <option>Finance</option>
+                                    <option>Healthcare</option>
+                                    <option>Manufacturing</option>
+                                </select>
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Website</label>
+                                <input type="url" class="filter-dropdown" name="website" value="https://techinnovate.com">
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Partnership Since</label>
+                                <input type="date" class="filter-dropdown" name="partnershipDate" value="2019-01-15">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                `;
+
+                const editForm = document.getElementById('editCompanyForm');
+                if (editForm) {
+                    editForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        alert('Company details updated successfully!');
+                        closeAllModals();
+                    });
+                }
+            }, 500);
+        }
+
+        // Form handlers
+        function handleExport(e) {
+            e.preventDefault();
+            alert('Export process started!');
+            closeAllModals();
+        }
+
+        function handleUpdates(e) {
+            e.preventDefault();
+            alert('Updates sent successfully!');
+            closeAllModals();
+        }
+
+        function handleMeeting(e) {
+            e.preventDefault();
+            alert('Meeting scheduled successfully!');
+            closeAllModals();
+        }
+
+        function handleAddCompany(e) {
+            e.preventDefault();
+            alert('New company added successfully!');
+            closeAllModals();
+        }
+
+        function handleDrive(e) {
+            e.preventDefault();
+            alert('Recruitment drive scheduled successfully!');
+            closeAllModals();
+        }
+    });
+</script> -->
+    <script>
+        // Fixed JavaScript implementation
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get all modal elements
+            const modals = {
+                company: document.getElementById('companyModal'),
+                export: document.getElementById('exportModal'),
+                updates: document.getElementById('updatesModal'),
+                meeting: document.getElementById('meetingModal'),
+                addCompany: document.getElementById('addCompanyModal'),
+                editCompany: document.getElementById('editCompanyModal'),
+                requests: document.getElementById('requestsModal'),
+                scheduleDrive: document.getElementById('scheduleDriveModal'),
+                reports: document.getElementById('reportsModal')
+            };
+
+            // Get all button elements
+            const buttons = {
+                export: document.getElementById('exportDataBtn'),
+                updates: document.getElementById('sendUpdatesBtn'),
+                meeting: document.getElementById('scheduleMeetingBtn'),
+                addCompany: document.getElementById('addCompanyBtn'),
+                viewRequests: document.getElementById('viewRequestsBtn'),
+                scheduleDrive: document.getElementById('scheduleDriveBtn'),
+                fullReport: document.getElementById('fullReportBtn'),
+                gridView: document.getElementById('gridViewBtn'),
+                listView: document.getElementById('listViewBtn')
+            };
+
+            // Get the companies grid and table elements
+            const companiesGrid = document.getElementById('companiesGrid');
+            const companiesTable = document.querySelector('.companies-table');
+            const contentGrid = document.querySelector('.content-grid');
+
+            // Toggle active class for sidebar menu items
+            const menuItems = document.querySelectorAll('.sidebar-menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Company detail modal functionality
+            const viewButtons = document.querySelectorAll('.view-company');
+
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const companyId = this.getAttribute('data-id');
+                    // In a real application, we would fetch company data based on ID
+                    openModal(modals.company);
+                });
+            });
+
+            // Add event listeners to open modals
+            if (buttons.export) buttons.export.addEventListener('click', () => openModal(modals.export));
+            if (buttons.updates) buttons.updates.addEventListener('click', () => openModal(modals.updates));
+            if (buttons.meeting) buttons.meeting.addEventListener('click', () => openModal(modals.meeting));
+            if (buttons.addCompany) buttons.addCompany.addEventListener('click', () => openModal(modals.addCompany));
+            if (buttons.viewRequests) buttons.viewRequests.addEventListener('click', () => openModal(modals.requests));
+            if (buttons.scheduleDrive) buttons.scheduleDrive.addEventListener('click', () => openModal(modals.scheduleDrive));
+            if (buttons.fullReport) buttons.fullReport.addEventListener('click', () => openModal(modals.reports));
+
+            // Grid/List view toggle
+            if (buttons.gridView) buttons.gridView.addEventListener('click', () => toggleView('grid'));
+            if (buttons.listView) buttons.listView.addEventListener('click', () => toggleView('list'));
+
+            // Edit company buttons
+            document.querySelectorAll('.edit-company').forEach(button => {
+                button.addEventListener('click', function () {
+                    const companyId = this.getAttribute('data-id');
+                    openEditModal(companyId);
+                });
+            });
+
+            // Close modals when clicking on close button
+            document.querySelectorAll('.modal-close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', closeAllModals);
+            });
+
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function (e) {
+                    if (e.target === this) closeAllModals();
+                });
+            });
+
+            // Form submissions
+            const exportForm = document.getElementById('exportForm');
+            const updatesForm = document.getElementById('updatesForm');
+            const meetingForm = document.getElementById('meetingForm');
+            const addCompanyForm = document.getElementById('addCompanyForm');
+            const driveForm = document.getElementById('driveForm');
+
+            if (exportForm) exportForm.addEventListener('submit', handleExport);
+            if (updatesForm) updatesForm.addEventListener('submit', handleUpdates);
+            if (meetingForm) meetingForm.addEventListener('submit', handleMeeting);
+            if (addCompanyForm) addCompanyForm.addEventListener('submit', handleAddCompany);
+            if (driveForm) driveForm.addEventListener('submit', handleDrive);
+
+            // Tab functionality within company modal
+            const detailTabs = document.querySelectorAll('.detail-tab');
+            const detailContents = document.querySelectorAll('.detail-content');
+
+            if (detailTabs.length > 0) {
+                detailTabs.forEach(tab => {
+                    tab.addEventListener('click', function () {
+                        const tabId = this.getAttribute('data-tab');
+
+                        // Remove active class from all tabs and contents
+                        detailTabs.forEach(t => t.classList.remove('active'));
+                        detailContents.forEach(c => c.classList.remove('active'));
+
+                        // Add active class to current tab and content
+                        this.classList.add('active');
+                        document.getElementById(`${tabId}-tab`).classList.add('active');
+                    });
+                });
+            }
+
+            function openModal(modal) {
+                closeAllModals();
+                if (modal) modal.style.display = 'flex';
+            }
+
+            function closeAllModals() {
+                Object.values(modals).forEach(modal => {
+                    if (modal) modal.style.display = 'none';
+                });
+            }
+
+            function toggleView(viewType) {
+                if (!buttons.gridView || !buttons.listView) return;
+
+                if (viewType === 'grid') {
+                    // Show companies grid, hide table and content grid
+                    if (companiesGrid) companiesGrid.style.display = 'grid';
+                    if (companiesTable) companiesTable.style.display = 'none';
+                    // if (contentGrid) contentGrid.style.display = 'none';
+
+                    buttons.gridView.classList.add('active');
+                    buttons.listView.classList.remove('active');
+                } else {
+                    // Show companies table, hide grid and content grid
+                    if (companiesGrid) companiesGrid.style.display = 'none';
+                    if (companiesTable) companiesTable.style.display = 'table';
+                    // if (contentGrid) contentGrid.style.display = 'none';
+
+                    buttons.listView.classList.add('active');
+                    buttons.gridView.classList.remove('active');
+                }
+            }
+
+            function openEditModal(companyId) {
+                const modal = modals.editCompany;
+                if (!modal) return;
+
+                const modalBody = modal.querySelector('.modal-body');
+                modalBody.innerHTML = `
+                <h3>Loading company data...</h3>
+                <p>In a real application, this would load data for company ID: ${companyId}</p>
+            `;
+
+                openModal(modal);
+
+                // Simulate API call delay
+                setTimeout(() => {
+                    modalBody.innerHTML = `
+                    <form id="editCompanyForm">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label class="info-label">Company Name</label>
+                                <input type="text" class="filter-dropdown" name="companyName" value="TechInnovate Solutions" required>
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Industry</label>
+                                <select class="filter-dropdown" name="industry" required>
+                                    <option selected>Technology</option>
+                                    <option>Finance</option>
+                                    <option>Healthcare</option>
+                                    <option>Manufacturing</option>
+                                </select>
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Website</label>
+                                <input type="url" class="filter-dropdown" name="website" value="https://techinnovate.com">
+                            </div>
+                            <div class="info-item">
+                                <label class="info-label">Partnership Since</label>
+                                <input type="date" class="filter-dropdown" name="partnershipDate" value="2019-01-15">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                `;
+
+                    const editForm = document.getElementById('editCompanyForm');
+                    if (editForm) {
+                        editForm.addEventListener('submit', function (e) {
+                            e.preventDefault();
+                            alert('Company details updated successfully!');
+                            closeAllModals();
+                        });
+                    }
+                }, 500);
+            }
+
+            // Form handlers
+            function handleExport(e) {
+                e.preventDefault();
+                alert('Export process started!');
+                closeAllModals();
+            }
+
+            function handleUpdates(e) {
+                e.preventDefault();
+                alert('Updates sent successfully!');
+                closeAllModals();
+            }
+
+            function handleMeeting(e) {
+                e.preventDefault();
+                alert('Meeting scheduled successfully!');
+                closeAllModals();
+            }
+
+            function handleAddCompany(e) {
+                e.preventDefault();
+                alert('New company added successfully!');
+                closeAllModals();
+            }
+
+            function handleDrive(e) {
+                e.preventDefault();
+                alert('Recruitment drive scheduled successfully!');
+                closeAllModals();
+            }
+
+            // Initialize the view to list view by default
+            toggleView('list');
+        });
+    </script>
+</body>
+
+</html>

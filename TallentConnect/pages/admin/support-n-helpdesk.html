@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Support & Helpdesk</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .ticket-item, .dispute-item, .chat-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ticket-item:last-child, .dispute-item:last-child, .chat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .ticket-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ticket-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .ticket-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticket-details i {
+            margin-right: 5px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #ed8c00;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .badge-warning {
+            background: #fff8e1;
+            color: #ffa000;
+        }
+        
+        .badge-danger {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .badge-info {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+        
+        /* Support Specific Styles */
+        .support-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .support-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-header h3 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header h3 i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .chat-container {
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+        
+        .message-bubble {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .message-incoming {
+            align-items: flex-start;
+        }
+        
+        .message-incoming .message-bubble {
+            background: #e6eeff;
+            color: #2d3748;
+            border-top-left-radius: 4px;
+        }
+        
+        .message-outgoing {
+            align-items: flex-end;
+        }
+        
+        .message-outgoing .message-bubble {
+            background: #4b6cb7;
+            color: white;
+            border-top-right-radius: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .priority-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        
+        .priority-high {
+            background: #f44336;
+        }
+        
+        .priority-medium {
+            background: #ff9800;
+        }
+        
+        .priority-low {
+            background: #4caf50;
+        }
+        
+        .dispute-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-open {
+            background: #fff8e1;
+            color: #ffa000;
+        }
+        
+        .status-in-progress {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+        
+        .status-resolved {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .status-closed {
+            background: #f5f5f5;
+            color: #9e9e9e;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+            color: #2d3748;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .agent-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        
+        .agent-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .agent-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .agent-item:last-child {
+            border-bottom: none;
+        }
+        
+        .agent-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .agent-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .agent-name {
+            font-weight: 600;
+        }
+        
+        .agent-status {
+            font-size: 12px;
+            color: #718096;
+        }
+        
+        .status-online {
+            color: #4caf50;
+        }
+        
+        .status-offline {
+            color: #f44336;
+        }
+        
+        .status-away {
+            color: #ff9800;
+        }
+        
+        .knowledge-article {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .knowledge-article:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .article-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .article-meta {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .article-content {
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        /* Performance Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .metric-change {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .positive {
+            color: #4caf50;
+        }
+        
+        .negative {
+            color: #f44336;
+        }
+        
+        .chart-container {
+            height: 200px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .content-grid, .support-panel {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .chat-input {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 15px;
+            }
+            
+            .welcome-banner, .stat-card, .support-section {
+                padding: 15px;
+            }
+            
+            .card-header, .modal-header {
+                padding: 15px;
+            }
+            
+            .card-body, .modal-body {
+                padding: 15px;
+            }
+            
+            .modal-footer {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-headset"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Support Agent</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li class="active"><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Support & Helpdesk</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="newTicketBtn"><i class="fas fa-plus"></i> New Ticket</button>
+                </div>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Support Center Dashboard</h2>
+                    <p>Manage support tickets, live chats, and resolve disputes efficiently.</p>
+                </div>
+                <button class="btn" id="viewMetricsBtn">View Performance Metrics</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Open Tickets</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">+5 since yesterday</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Chats</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Live conversations</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Response Time</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">16m</div>
+                    <div class="stat-label">Average first response</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Resolution Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Tickets resolved</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 89%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Support Panel -->
+            <div class="support-panel">
+                <!-- Ticket Management -->
+                <div class="support-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-ticket-alt"></i> Recent Tickets</h3>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Login Issues</div>
+                            <div class="ticket-details">
+                                <span class="priority-indicator priority-high"></span>
+                                <i class="fas fa-user"></i> Rahul Sharma • <i class="fas fa-clock"></i> 15m ago
+                            </div>
+                        </div>
+                        <span class="badge badge-warning">Open</span>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Payment Problem</div>
+                            <div class="ticket-details">
+                                <span class="priority-indicator priority-medium"></span>
+                                <i class="fas fa-building"></i> TechVision Inc. • <i class="fas fa-clock"></i> 2h ago
+                            </div>
+                        </div>
+                        <span class="badge badge-info">In Progress</span>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Resume Upload Error</div>
+                            <div class="ticket-details">
+                                <span class="priority-indicator priority-low"></span>
+                                <i class="fas fa-user"></i> Priya Patel • <i class="fas fa-clock"></i> 5h ago
+                            </div>
+                        </div>
+                        <span class="badge badge-info">In Progress</span>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Account Verification</div>
+                            <div class="ticket-details">
+                                <span class="priority-indicator priority-medium"></span>
+                                <i class="fas fa-user"></i> Amit Kumar • <i class="fas fa-clock"></i> 1d ago
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Resolved</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" id="viewAllTicketsBtn">View All Tickets</button>
+                </div>
+                
+                <!-- Live Chat -->
+                <div class="support-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-comments"></i> Live Chat</h3>
+                    </div>
+                    <div class="chat-container" id="chatContainer">
+                        <div class="chat-message message-incoming">
+                            <div class="message-sender">Neha Gupta</div>
+                            <div class="message-bubble">
+                                Hello, I'm having trouble applying to the Data Analyst position at Tech Solutions.
+                            </div>
+                        </div>
+                        <div class="chat-message message-outgoing">
+                            <div class="message-sender">You</div>
+                            <div class="message-bubble">
+                                Hi Neha, I'd be happy to help. Can you describe what happens when you try to apply?
+                            </div>
+                        </div>
+                        <div class="chat-message message-incoming">
+                            <div class="message-sender">Neha Gupta</div>
+                            <div class="message-bubble">
+                                When I click the "Apply" button, nothing happens. The page doesn't respond.
+                            </div>
+                        </div>
+                        <div class="chat-message message-outgoing">
+                            <div class="message-sender">You</div>
+                            <div class="message-bubble">
+                                Thanks for the details. Let me check if there are any known issues with that position.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your message..." class="form-control" id="chatInput">
+                        <button class="btn btn-primary" id="sendMessageBtn">Send</button>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="transferChatBtn">Transfer Chat</button>
+                        <button class="btn btn-success" id="resolveChatBtn">Resolve</button>
+                    </div>
+                </div>
+                
+                <!-- Dispute Resolution -->
+                <div class="support-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-gavel"></i> Dispute Resolution</h3>
+                    </div>
+                    <div class="dispute-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Fake Job Posting Report</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-building"></i> WebTech Solutions • <i class="fas fa-clock"></i> 3h ago
+                            </div>
+                        </div>
+                        <span class="dispute-status status-open">Open</span>
+                    </div>
+                    <div class="dispute-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Payment Dispute</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-user"></i> Sandeep Mishra • <i class="fas fa-clock"></i> 1d ago
+                            </div>
+                        </div>
+                        <span class="dispute-status status-in-progress">In Progress</span>
+                    </div>
+                    <div class="dispute-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Company Verification Issue</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-building"></i> DataWorks • <i class="fas fa-clock"></i> 2d ago
+                            </div>
+                        </div>
+                        <span class="dispute-status status-in-progress">In Progress</span>
+                    </div>
+                    <div class="dispute-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Interview No-Show</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-user"></i> Anjali Singh • <i class="fas fa-clock"></i> 4d ago
+                            </div>
+                        </div>
+                        <span class="dispute-status status-resolved">Resolved</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" id="manageDisputesBtn">Manage Disputes</button>
+                </div>
+                
+                <!-- Knowledge Base -->
+                <div class="support-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-book"></i> Knowledge Base</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search knowledge base...">
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">How to reset password</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-file-alt"></i> Account Management
+                            </div>
+                        </div>
+                        <button class="btn btn-view view-article-btn">View</button>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Verification process for companies</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-building"></i> Company Guides
+                            </div>
+                        </div>
+                        <button class="btn btn-view view-article-btn">View</button>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Resume formatting guidelines</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-file-alt"></i> Student Resources
+                            </div>
+                        </div>
+                        <button class="btn btn-view view-article-btn">View</button>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <div class="ticket-name">Reporting fake job postings</div>
+                            <div class="ticket-details">
+                                <i class="fas fa-flag"></i> Safety & Security
+                            </div>
+                        </div>
+                        <button class="btn btn-view view-article-btn">View</button>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" id="browseArticlesBtn">Browse All Articles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Ticket Modal -->
+    <div class="modal" id="newTicketModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Support Ticket</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newTicketForm">
+                    <div class="form-group">
+                        <label for="ticketSubject">Subject</label>
+                        <input type="text" class="form-control" id="ticketSubject" placeholder="Enter ticket subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ticketRequester">Requester</label>
+                        <select class="form-control" id="ticketRequester" required>
+                            <option value="">Select requester</option>
+                            <option value="student">Student</option>
+                            <option value="company">Company</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticketPriority">Priority</label>
+                            <select class="form-control" id="ticketPriority" required>
+                                <option value="">Select priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketCategory">Category</label>
+                            <select class="form-control" id="ticketCategory" required>
+                                <option value="">Select category</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="account">Account Problem</option>
+                                <option value="billing">Billing/Payment</option>
+                                <option value="job">Job Application</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ticketDescription">Description</label>
+                        <textarea class="form-control" id="ticketDescription" placeholder="Describe the issue in detail" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="ticketAttachment">Attachment</label>
+                        <input type="file" class="form-control" id="ticketAttachment">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelTicketBtn">Cancel</button>
+                <button class="btn btn-primary" id="submitTicketBtn">Create Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics Modal -->
+    <div class="modal" id="metricsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Performance Metrics</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">24</div>
+                        <div class="metric-label">Open Tickets</div>
+                        <div class="metric-change positive">+5 since yesterday</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">89%</div>
+                        <div class="metric-label">Resolution Rate</div>
+                        <div class="metric-change positive">+2% this week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">16m</div>
+                        <div class="metric-label">Avg. Response Time</div>
+                        <div class="metric-change negative">+2m this week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">4.7/5</div>
+                        <div class="metric-label">Customer Satisfaction</div>
+                        <div class="metric-change positive">+0.2 this month</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <p>Response Time Trend Chart (Placeholder)</p>
+                </div>
+                <div class="chart-container">
+                    <p>Ticket Resolution Trend Chart (Placeholder)</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeMetricsBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Chat Modal -->
+    <div class="modal" id="transferChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transfer Chat</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="transferReason">Reason for Transfer</label>
+                    <select class="form-control" id="transferReason">
+                        <option value="">Select reason</option>
+                        <option value="expertise">Specialized Expertise Needed</option>
+                        <option value="workload">Workload Management</option>
+                        <option value="escalation">Escalation to Senior Agent</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Select Agent</label>
+                    <div class="agent-list">
+                        <div class="agent-item">
+                            <div class="agent-info">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="Agent" class="agent-avatar">
+                                <div>
+                                    <div class="agent-name">Priya Sharma</div>
+                                    <div class="agent-status status-online">Online</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-info">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="Agent" class="agent-avatar">
+                                <div>
+                                    <div class="agent-name">Rahul Verma</div>
+                                    <div class="agent-status status-online">Online</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-info">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="Agent" class="agent-avatar">
+                                <div>
+                                    <div class="agent-name">Anjali Patel</div>
+                                    <div class="agent-status status-away">Away</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-info">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="Agent" class="agent-avatar">
+                                <div>
+                                    <div class="agent-name">Sandeep Kumar</div>
+                                    <div class="agent-status status-offline">Offline</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelTransferBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmTransferBtn">Transfer Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resolve Chat Modal -->
+    <div class="modal" id="resolveChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resolve Chat</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="resolutionSummary">Resolution Summary</label>
+                    <textarea class="form-control" id="resolutionSummary" placeholder="Briefly describe how the issue was resolved"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="satisfactionRating">Customer Satisfaction</label>
+                    <select class="form-control" id="satisfactionRating">
+                        <option value="">Select rating</option>
+                        <option value="5">Excellent</option>
+                        <option value="4">Good</option>
+                        <option value="3">Average</option>
+                        <option value="2">Poor</option>
+                        <option value="1">Very Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="followUpRequired">
+                        Follow-up required
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelResolveBtn">Cancel</button>
+                <button class="btn btn-success" id="confirmResolveBtn">Mark as Resolved</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Knowledge Base Article Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="articleModalTitle">Article Title</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="knowledge-article">
+                    <div class="article-meta" id="articleMeta">Category • Last Updated: 2023-10-15</div>
+                    <div class="article-content" id="articleContent">
+                        Article content will appear here...
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeArticleBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse Articles Modal -->
+    <div class="modal" id="browseArticlesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Knowledge Base</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Search knowledge base...">
+                </div>
+                <div class="knowledge-article">
+                    <div class="article-title">How to reset password</div>
+                    <div class="article-meta">Account Management • Last Updated: 2023-09-20</div>
+                    <div class="article-content">
+                        If you've forgotten your password, you can reset it by clicking the "Forgot Password" link on the login page. You'll receive an email with instructions to create a new password.
+                    </div>
+                </div>
+                <div class="knowledge-article">
+                    <div class="article-title">Verification process for companies</div>
+                    <div class="article-meta">Company Guides • Last Updated: 2023-10-05</div>
+                    <div class="article-content">
+                        Companies need to complete the verification process before posting jobs. This includes submitting business registration documents and verifying contact information.
+                    </div>
+                </div>
+                <div class="knowledge-article">
+                    <div class="article-title">Resume formatting guidelines</div>
+                    <div class="article-meta">Student Resources • Last Updated: 2023-08-15</div>
+                    <div class="article-content">
+                        For best results, upload your resume in PDF format. Ensure it includes your contact information, education history, work experience, and relevant skills.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeBrowseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Function to open a modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // Function to close a modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Close modal when clicking the close button
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+            });
+        });
+        
+        // Close modal when clicking outside the modal content
+        modals.forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+        
+        // Button event listeners
+        document.getElementById('newTicketBtn').addEventListener('click', function() {
+            openModal('newTicketModal');
+        });
+        
+        document.getElementById('viewMetricsBtn').addEventListener('click', function() {
+            openModal('metricsModal');
+        });
+        
+        document.getElementById('viewAllTicketsBtn').addEventListener('click', function() {
+            swal('All Tickets', 'Redirecting to all tickets page...', 'info');
+        });
+        
+        document.getElementById('transferChatBtn').addEventListener('click', function() {
+            openModal('transferChatModal');
+        });
+        
+        document.getElementById('resolveChatBtn').addEventListener('click', function() {
+            openModal('resolveChatModal');
+        });
+        
+        document.getElementById('manageDisputesBtn').addEventListener('click', function() {
+            swal('Manage Disputes', 'Redirecting to disputes management page...', 'info');
+        });
+        
+        document.getElementById('browseArticlesBtn').addEventListener('click', function() {
+            openModal('browseArticlesModal');
+        });
+        
+        // View article buttons
+        document.querySelectorAll('.view-article-btn').forEach((button, index) => {
+            button.addEventListener('click', function() {
+                const articleTitles = [
+                    'How to reset password',
+                    'Verification process for companies',
+                    'Resume formatting guidelines',
+                    'Reporting fake job postings'
+                ];
+                
+                const articleCategories = [
+                    'Account Management',
+                    'Company Guides',
+                    'Student Resources',
+                    'Safety & Security'
+                ];
+                
+                const articleContents = [
+                    'If you\'ve forgotten your password, you can reset it by clicking the "Forgot Password" link on the login page. You\'ll receive an email with instructions to create a new password. Make sure to check your spam folder if you don\'t see the email in your inbox.',
+                    'Companies need to complete the verification process before posting jobs. This includes submitting business registration documents and verifying contact information. The verification process typically takes 1-2 business days.',
+                    'For best results, upload your resume in PDF format. Ensure it includes your contact information, education history, work experience, and relevant skills. Keep your resume to 1-2 pages for optimal readability.',
+                    'If you encounter a suspicious job posting, please report it immediately using the "Report" button on the job listing. Our team will review the posting and take appropriate action within 24 hours.'
+                ];
+                
+                document.getElementById('articleModalTitle').textContent = articleTitles[index];
+                document.getElementById('articleMeta').textContent = `${articleCategories[index]} • Last Updated: 2023-10-15`;
+                document.getElementById('articleContent').textContent = articleContents[index];
+                
+                openModal('articleModal');
+            });
+        });
+        
+        // Form submission handlers
+        document.getElementById('submitTicketBtn').addEventListener('click', function() {
+            const subject = document.getElementById('ticketSubject').value;
+            if (subject) {
+                swal('Success', `New ticket "${subject}" has been created`, 'success');
+                closeModal('newTicketModal');
+                document.getElementById('newTicketForm').reset();
+            } else {
+                swal('Error', 'Please fill in all required fields', 'error');
+            }
+        });
+        
+        document.getElementById('cancelTicketBtn').addEventListener('click', function() {
+            closeModal('newTicketModal');
+            document.getElementById('newTicketForm').reset();
+        });
+        
+        document.getElementById('closeMetricsBtn').addEventListener('click', function() {
+            closeModal('metricsModal');
+        });
+        
+        document.getElementById('confirmTransferBtn').addEventListener('click', function() {
+            swal('Success', 'Chat has been transferred to another agent', 'success');
+            closeModal('transferChatModal');
+        });
+        
+        document.getElementById('cancelTransferBtn').addEventListener('click', function() {
+            closeModal('transferChatModal');
+        });
+        
+        document.getElementById('confirmResolveBtn').addEventListener('click', function() {
+            swal('Success', 'Chat has been marked as resolved', 'success');
+            closeModal('resolveChatModal');
+        });
+        
+        document.getElementById('cancelResolveBtn').addEventListener('click', function() {
+            closeModal('resolveChatModal');
+        });
+        
+        document.getElementById('closeArticleBtn').addEventListener('click', function() {
+            closeModal('articleModal');
+        });
+        
+        document.getElementById('closeBrowseBtn').addEventListener('click', function() {
+            closeModal('browseArticlesModal');
+        });
+        
+        // Chat functionality
+        const chatInput = document.getElementById('chatInput');
+        const chatContainer = document.getElementById('chatContainer');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        
+        sendMessageBtn.addEventListener('click', function() {
+            if (chatInput.value.trim() !== '') {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'chat-message message-outgoing';
+                
+                const senderDiv = document.createElement('div');
+                senderDiv.className = 'message-sender';
+                senderDiv.textContent = 'You';
+                
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'message-bubble';
+                bubbleDiv.textContent = chatInput.value;
+                
+                messageDiv.appendChild(senderDiv);
+                messageDiv.appendChild(bubbleDiv);
+                
+                chatContainer.appendChild(messageDiv);
+                chatInput.value = '';
+                
+                // Auto-scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Simulate response after a delay
+                setTimeout(() => {
+                    const responseDiv = document.createElement('div');
+                    responseDiv.className = 'chat-message message-incoming';
+                    
+                    const responseSender = document.createElement('div');
+                    responseSender.className = 'message-sender';
+                    responseSender.textContent = 'Neha Gupta';
+                    
+                    const responseBubble = document.createElement('div');
+                    responseBubble.className = 'message-bubble';
+                    responseBubble.textContent = 'Thanks for your help!';
+                    
+                    responseDiv.appendChild(responseSender);
+                    responseDiv.appendChild(responseBubble);
+                    
+                    chatContainer.appendChild(responseDiv);
+                    
+                    // Auto-scroll to bottom
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+        });
+        
+        // Allow sending message with Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessageBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Request Internship</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* --------------------------------------------------------------------------------------------------------------- */
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .internship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .internship-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .internship-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            margin-right: 15px;
+            object-fit: cover;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+            font-size: 20px;
+        }
+
+        .company-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .company-details p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .internship-details {
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            color: #718096;
+        }
+
+        .detail-value {
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #e6eeff;
+            color: #4b6cb7;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .application-status {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #d69e2e;
+        }
+
+        .status-approved {
+            color: #38a169;
+        }
+
+        .status-rejected {
+            color: #e53e3e;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-apply {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-apply:hover {
+            background: #3a559d;
+        }
+
+        .btn-applied {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-applied:hover {
+            background: #2f855a;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2,
+        .modal-header h3 {
+            font-size: 22px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Application Status Section */
+        .applications-section {
+            margin-top: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .internship-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-options {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Application Detail Modal Styles */
+        .application-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .application-company-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            margin-right: 15px;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+            font-size: 24px;
+        }
+
+        .application-detail-info h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .application-detail-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .detail-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #718096;
+            transition: all 0.3s ease;
+        }
+
+        .detail-tab.active {
+            color: #4b6cb7;
+            border-bottom: 3px solid #4b6cb7;
+        }
+
+        .detail-content {
+            display: none;
+        }
+
+        .detail-content.active {
+            display: block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .status-approved {
+            color: #38a169;
+        }
+
+        .status-pending {
+            color: #d69e2e;
+        }
+
+        .status-rejected {
+            color: #e53e3e;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4b6cb7;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e6eeff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .timeline-date {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #4b6cb7;
+        }
+
+        .timeline-text {
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i> Student
+                        Management</a></li>
+                <li><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i> Company
+                        Partnerships</a></li>
+                <li class="active"><a href="/pages/college/request-internhsip.html"><i
+                            class="fas fa-chalkboard-teacher"></i> Request Internship</a></li>
+                <li><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i> Placement
+                        Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i>Request Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Internship Opportunities</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search internships...">
+                    </div>
+                    <div class="filter-options">
+                        <select class="filter-select">
+                            <option>All Industries</option>
+                            <option>Technology</option>
+                            <option>Finance</option>
+                            <option>Healthcare</option>
+                            <option>Marketing</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Locations</option>
+                            <option>Remote</option>
+                            <option>On-site</option>
+                            <option>Hybrid</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Durations</option>
+                            <option>3 months</option>
+                            <option>6 months</option>
+                            <option>12 months</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Find Your Perfect Internship</h2>
+                    <p>Browse through available opportunities and apply with your TalentConnect profile. Our system will
+                        match you with internships that fit your skills and career goals.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Available Internships</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Matching your profile</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Applications Sent</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">This semester</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Interview Requests</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">From your applications</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Profile Strength</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Optimized for internships</div>
+                </div>
+            </div>
+
+            <!-- Internship Listings -->
+            <div class="internship-grid">
+                <!-- Internship Card 1 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>Frontend Developer Intern</h3>
+                                <p>Google</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">3 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$5,000/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Remote</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jun 15, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply"
+                            onclick="openApplicationModal('Frontend Developer Intern', 'Google')">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Internship Card 2 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fab fa-microsoft"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>Data Science Intern</h3>
+                                <p>Microsoft</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">6 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$4,500/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Hybrid</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jul 1, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply"
+                            onclick="openApplicationModal('Data Science Intern', 'Microsoft')">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Internship Card 3 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fab fa-apple"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>iOS Developer Intern</h3>
+                                <p>Apple</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">4 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$5,200/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">On-site</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jun 30, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Swift</span>
+                            <span class="skill-tag">iOS SDK</span>
+                            <span class="skill-tag">UI/UX</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply"
+                            onclick="openApplicationModal('iOS Developer Intern', 'Apple')">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Internship Card 4 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>DevOps Engineer Intern</h3>
+                                <p>Amazon Web Services</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">5 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$4,800/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Remote</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jul 15, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Kubernetes</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply"
+                            onclick="openApplicationModal('DevOps Engineer Intern', 'Amazon Web Services')">Apply
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Internship Card 5 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fab fa-facebook"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>UX Designer Intern</h3>
+                                <p>Meta</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">3 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$4,200/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Remote</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jun 20, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">UI/UX</span>
+                            <span class="skill-tag">Wireframing</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply" onclick="openApplicationModal('UX Designer Intern', 'Meta')">Apply
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Internship Card 6 -->
+                <div class="internship-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="company-details">
+                                <h3>Data Analyst Intern</h3>
+                                <p>Netflix</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">4 months</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stipend:</span>
+                                <span class="detail-value">$5,500/mo</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Hybrid</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Apply By:</span>
+                                <span class="detail-value">Jul 5, 2023</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Data Visualization</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-apply"
+                            onclick="openApplicationModal('Data Analyst Intern', 'Netflix')">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Status Section -->
+            <div class="applications-section">
+                <div class="section-header">
+                    <h2>Your Applications</h2>
+                </div>
+
+                <div class="internship-grid">
+                    <!-- Application 1 -->
+                    <div class="internship-card">
+                        <div class="card-header">
+                            <div class="company-info">
+                                <div class="company-logo">
+                                    <i class="fab fa-spotify"></i>
+                                </div>
+                                <div class="company-details">
+                                    <h3>Backend Developer Intern</h3>
+                                    <p>Spotify</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="internship-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Applied On:</span>
+                                    <span class="detail-value">May 15, 2023</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value status-approved">Under Review</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="application-status status-pending">Pending</span>
+                            <button class="btn btn-view" onclick="viewApplicationDetails('1')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Application 2 -->
+                    <div class="internship-card">
+                        <div class="card-header">
+                            <div class="company-info">
+                                <div class="company-logo">
+                                    <i class="fab fa-twitter"></i>
+                                </div>
+                                <div class="company-details">
+                                    <h3>Product Manager Intern</h3>
+                                    <p>Twitter</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="internship-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Applied On:</span>
+                                    <span class="detail-value">May 10, 2023</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value status-approved">Interview Scheduled</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="application-status status-approved">Interview on Jun 5</span>
+                            <button class="btn btn-view" onclick="viewApplicationDetails('2')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="modal-overlay" id="applicationModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Apply for <span id="modalPosition"></span> at <span id="modalCompany"></span></h2>
+                <button class="modal-close" onclick="closeApplicationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="resumeSelect">Select Resume</label>
+                    <select class="form-control" id="resumeSelect">
+                        <option>John Smith - Software Developer Resume (Recommended)</option>
+                        <option>John Smith - Data Science Resume</option>
+                        <option>John Smith - General Resume</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea class="form-control" id="coverLetter" rows="5"
+                        placeholder="Write a brief cover letter explaining why you're interested in this position...">Dear Hiring Manager,
+
+I am excited to apply for the position at your company. My skills and experience align well with the requirements for this role, and I am confident that I can contribute effectively to your team.
+
+Thank you for considering my application.
+
+Sincerely,
+John Smith</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Additional Documents</label>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                        <button class="btn btn-view">
+                            <i class="fas fa-plus"></i> Add Portfolio
+                        </button>
+                        <button class="btn btn-view">
+                            <i class="fas fa-plus"></i> Add Certificates
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" onclick="closeApplicationModal()">Cancel</button>
+                <button class="btn btn-apply" onclick="submitApplication()">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Detail Modal -->
+    <div class="modal-overlay" id="applicationDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Application Details</h3>
+                <button class="modal-close" onclick="closeApplicationDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="application-detail-header">
+                    <div class="application-company-logo" id="detailCompanyLogo">
+                        <i class="fab fa-spotify"></i>
+                    </div>
+                    <div class="application-detail-info">
+                        <h2 id="detailJobTitle">Backend Developer Intern</h2>
+                        <p id="detailCompanyName">Spotify</p>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <div class="detail-tab active" data-tab="overview">Overview</div>
+                    <div class="detail-tab" data-tab="timeline">Timeline</div>
+                    <div class="detail-tab" data-tab="documents">Documents</div>
+                </div>
+
+                <div class="detail-content active" id="overview-tab">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Application Date</div>
+                            <div class="info-value">May 15, 2023</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Status</div>
+                            <div class="info-value status-approved">Under Review</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Position</div>
+                            <div class="info-value">Backend Developer Intern</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Location</div>
+                            <div class="info-value">New York, NY (Remote)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Duration</div>
+                            <div class="info-value">3 months (Summer 2023)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Stipend</div>
+                            <div class="info-value">$5,000/month</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 20px;">Application Notes</h3>
+                    <p>Your application is currently under review by the Spotify recruitment team. You can expect to
+                        hear back within 7-10 business days. Make sure to check your email regularly for updates.</p>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="updateApplicationBtn">Update Application</button>
+                        <button class="btn btn-view" id="withdrawApplicationBtn">Withdraw Application</button>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="timeline-tab">
+                    <h3>Application Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">May 15, 2023 - 2:30 PM</div>
+                                <div class="timeline-text">Application submitted</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">May 16, 2023 - 9:15 AM</div>
+                                <div class="timeline-text">Application received and under review</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">May 20, 2023 - 3:45 PM</div>
+                                <div class="timeline-text">Application confirmation email sent</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="documents-tab">
+                    <h3>Submitted Documents</h3>
+                    <div class="info-item">
+                        <div class="info-label">Resume</div>
+                        <div class="info-value">
+                            <a href="#" class="btn btn-view"><i class="fas fa-download"></i> Download Resume</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Cover Letter</div>
+                        <div class="info-value">
+                            <a href="#" class="btn btn-view"><i class="fas fa-download"></i> Download Cover Letter</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Transcript</div>
+                        <div class="info-value">
+                            <a href="#" class="btn btn-view"><i class="fas fa-download"></i> Download Transcript</a>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="uploadDocumentBtn">Upload New Document</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Application Modal -->
+    <div class="modal-overlay" id="updateModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Update Application</h3>
+                <button class="modal-close" onclick="closeUpdateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="updateForm">
+                    <div class="form-group">
+                        <label class="form-label">Update Your Resume</label>
+                        <input type="file" class="form-control" name="resume">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Update Your Cover Letter</label>
+                        <input type="file" class="form-control" name="coverLetter">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Additional Information</label>
+                        <textarea class="form-control" name="additionalInfo"
+                            placeholder="Add any additional information you'd like to include with your application..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-view" onclick="closeUpdateModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Application Modal -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Withdraw Application</h3>
+                <button class="modal-close" onclick="closeWithdrawModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to withdraw your application for <span id="withdraw-position"
+                        style="font-weight: 600;">Backend Developer Intern</span> at <span id="withdraw-company"
+                        style="font-weight: 600;">Spotify</span>?</p>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label class="form-label">Reason for withdrawal (optional)</label>
+                    <select class="form-control" name="withdrawReason" id="withdrawReasonSelect">
+                        <option value="">Select a reason</option>
+                        <option value="accepted">Accepted another offer</option>
+                        <option value="not-interested">No longer interested</option>
+                        <option value="personal">Personal reasons</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" id="otherReason" style="display: none;">
+                    <label class="form-label">Please specify</label>
+                    <textarea class="form-control" name="otherReason" placeholder="Enter your reason..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-view" onclick="closeWithdrawModal()">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmWithdrawBtn">Withdraw Application</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upload Document</h3>
+                <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label class="form-label">Document Type</label>
+                        <select class="form-control" name="docType" required>
+                            <option value="">Select document type</option>
+                            <option value="resume">Resume</option>
+                            <option value="coverletter">Cover Letter</option>
+                            <option value="transcript">Transcript</option>
+                            <option value="recommendation">Recommendation Letter</option>
+                            <option value="portfolio">Portfolio</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Document</label>
+                        <input type="file" class="form-control" name="document" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" name="description"
+                            placeholder="Brief description of the document...">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-view" onclick="closeUploadModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Upload Document</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application Modal Functionality
+        function openApplicationModal(position, company) {
+            document.getElementById('modalPosition').textContent = position;
+            document.getElementById('modalCompany').textContent = company;
+            document.getElementById('applicationModal').style.display = 'flex';
+        }
+
+        function closeApplicationModal() {
+            document.getElementById('applicationModal').style.display = 'none';
+        }
+
+        function submitApplication() {
+            const position = document.getElementById('modalPosition').textContent;
+            alert(`Application submitted for ${position} successfully!`);
+            closeApplicationModal();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('applicationModal');
+            if (event.target === modal) {
+                closeApplicationModal();
+            }
+        };
+
+        // View Application Details
+        function viewApplicationDetails(appId) {
+            // In a real app, this would fetch data from a server
+            const applications = {
+                '1': {
+                    jobTitle: "Backend Developer Intern",
+                    company: "Spotify",
+                    companyIcon: "fab fa-spotify",
+                    status: "Under Review",
+                    applicationDate: "May 15, 2023",
+                    location: "New York, NY (Remote)",
+                    duration: "3 months (Summer 2023)",
+                    stipend: "$5,000/month"
+                },
+                '2': {
+                    jobTitle: "Product Manager Intern",
+                    company: "Twitter",
+                    companyIcon: "fab fa-twitter",
+                    status: "Interview Scheduled",
+                    applicationDate: "May 10, 2023",
+                    location: "San Francisco, CA",
+                    duration: "12 weeks",
+                    stipend: "$6,200/month"
+                }
+            };
+
+            const app = applications[appId];
+            if (!app) return;
+
+            // Update modal content
+            document.getElementById('detailJobTitle').textContent = app.jobTitle;
+            document.getElementById('detailCompanyName').textContent = app.company;
+
+            const companyLogo = document.getElementById('detailCompanyLogo');
+            companyLogo.innerHTML = `<i class="${app.companyIcon}"></i>`;
+
+            // Update withdraw modal content
+            document.getElementById('withdraw-position').textContent = app.jobTitle;
+            document.getElementById('withdraw-company').textContent = app.company;
+
+            // Open the modal
+            document.getElementById('applicationDetailModal').style.display = 'flex';
+        }
+
+        function closeApplicationDetailModal() {
+            document.getElementById('applicationDetailModal').style.display = 'none';
+        }
+
+        // Tab functionality within application modal
+        document.querySelectorAll('.detail-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.detail-content').forEach(c => c.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Action buttons in application detail modal
+        document.getElementById('updateApplicationBtn').addEventListener('click', function () {
+            document.getElementById('applicationDetailModal').style.display = 'none';
+            document.getElementById('updateModal').style.display = 'flex';
+        });
+
+        document.getElementById('withdrawApplicationBtn').addEventListener('click', function () {
+            document.getElementById('applicationDetailModal').style.display = 'none';
+            document.getElementById('withdrawModal').style.display = 'flex';
+        });
+
+        document.getElementById('uploadDocumentBtn').addEventListener('click', function () {
+            document.getElementById('applicationDetailModal').style.display = 'none';
+            document.getElementById('uploadModal').style.display = 'flex';
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeApplicationDetailModal();
+                    closeUpdateModal();
+                    closeWithdrawModal();
+                    closeUploadModal();
+                }
+            });
+        });
+
+        // Close buttons for modals
+        document.querySelectorAll('.modal-close').forEach(button => {
+            button.addEventListener('click', function () {
+                closeApplicationDetailModal();
+                closeUpdateModal();
+                closeWithdrawModal();
+                closeUploadModal();
+            });
+        });
+
+        // Withdraw modal logic
+        const withdrawReason = document.getElementById('withdrawReasonSelect');
+        const otherReason = document.getElementById('otherReason');
+
+        if (withdrawReason) {
+            withdrawReason.addEventListener('change', function () {
+                otherReason.style.display = this.value === 'other' ? 'block' : 'none';
+            });
+        }
+
+        document.getElementById('confirmWithdrawBtn').addEventListener('click', function () {
+            alert('Application withdrawn successfully.');
+            closeWithdrawModal();
+        });
+
+        // Form submission handlers
+        const updateForm = document.getElementById('updateForm');
+        if (updateForm) {
+            updateForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Application updated successfully.');
+                closeUpdateModal();
+            });
+        }
+
+        const uploadForm = document.getElementById('uploadForm');
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Document uploaded successfully.');
+                closeUploadModal();
+            });
+        }
+
+        // Helper functions to close modals
+        function closeUpdateModal() {
+            document.getElementById('updateModal').style.display = 'none';
+        }
+
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').style.display = 'none';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').style.display = 'none';
+        }
+
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            if (!button.onclick) {
+                button.addEventListener('click', function () {
+                    const buttonText = this.textContent;
+                    alert(`Action: ${buttonText}`);
+                });
+            }
+        });
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

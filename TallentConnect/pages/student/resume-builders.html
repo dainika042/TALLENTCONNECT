@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Resume Builder</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .resume-builder-container {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .resume-form {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .resume-preview {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            min-height: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-header h3 {
+            font-size: 18px;
+            color: #4b6cb7;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c53030;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        
+        .template-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .template-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .template-option:hover {
+            border-color: #4b6cb7;
+        }
+        
+        .template-option.active {
+            border-color: #4b6cb7;
+            background: #f0f4ff;
+        }
+        
+        .template-option img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .add-item-btn {
+            background: none;
+            border: none;
+            color: #4b6cb7;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+        
+        .add-item-btn i {
+            margin-right: 5px;
+        }
+        
+        .item-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .item-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .resume-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .resume-header h1 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .resume-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .resume-section {
+            margin-bottom: 20px;
+        }
+        
+        .resume-section h2 {
+            font-size: 18px;
+            color: #4b6cb7;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 15px;
+        }
+        
+        .experience-item h3, .education-item h3, .project-item h3 {
+            font-size: 16px;
+            color: #2d3748;
+        }
+        
+        .experience-company, .education-institution, .project-institution {
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .experience-date, .education-date, .project-date {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .experience-description, .project-description {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: #e6eeff;
+            color: #4b6cb7;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: #4b6cb7;
+            font-size: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-footer {
+            padding: 15px 25px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .export-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .export-option:hover {
+            border-color: #4b6cb7;
+            background: #f0f4ff;
+        }
+        
+        .export-option.selected {
+            border-color: #4b6cb7;
+            background: #f0f4ff;
+        }
+        
+        .export-option input[type="radio"] {
+            margin: 0;
+        }
+        
+        .export-option label {
+            cursor: pointer;
+            margin: 0;
+            flex: 1;
+        }
+        
+        .export-option i {
+            color: #4b6cb7;
+            font-size: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .resume-builder-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .template-selector {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/student/studentDashboard.html" ><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/student/coadingChallanges.html" ><i class="fas fa-code"></i> Coding Challenges</a></li>
+                <li><a href="/pages/student/learningModules.html"> <i class="fas fa-graduation-cap"></i> Learning Modules</a></li>
+                <li><a href="/pages/student/mockInterviews.html" ><i class="fas fa-microphone"></i> Mock Interviews</a></li>
+                <li class="active"><a href="/pages/student/resume-builders.html" ><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                <li><a href="/pages/student/peer-benchmarking.html" ><i class="fas fa-chart-bar"></i> Peer Benchmarking</a></li>
+                <li><a href="/pages/student/notifications.html" ><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/student/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/student/logout.html" > <i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Resume Builder</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-success" id="downloadPdfBtn" title="Download pdf"><i class="fas fa-download"></i> Download PDF</button>
+                </div>
+            </div>
+            
+            <!-- Template Selector -->
+            <div class="template-selector">
+                <div class="template-option active">
+                    <!-- <img src="https://via.placeholder.com/200x150/4b6cb7/ffffff?text=Professional" alt="Professional Template"> -->
+                    <div>Professional</div>
+                </div>
+                <div class="template-option">
+                    <!-- <img src="https://via.placeholder.com/200x150/38a169/ffffff?text=Modern" alt="Modern Template"> -->
+                    <div>Modern</div>
+                </div>
+                <div class="template-option">
+                    <!-- <img src="https://via.placeholder.com/200x150/e53e3e/ffffff?text=Creative" alt="Creative Template"> -->
+                    <div>Creative</div>
+                </div>
+            </div>
+            
+            <!-- Resume Builder Container -->
+            <div class="resume-builder-container">
+                <!-- Resume Form -->
+                <div class="resume-form">
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="e.g. John Smith" value="John Smith">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobTitle">Professional Title</label>
+                            <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Software Developer" value="Computer Science Student">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="e.g. john@example.com" value="john.smith@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="e.g. (123) 456-7890" value="(555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" class="form-control" placeholder="e.g. New York, NY" value="San Francisco, CA">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <textarea id="summary" class="form-control" rows="4" placeholder="Brief overview of your professional background">Computer Science student with experience in web development and software engineering. Passionate about building innovative solutions and learning new technologies. Strong problem-solving skills and team collaboration abilities.</textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Section -->
+                    <div class="form-section" id="education-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        </div>
+                        
+                        <div class="education-items">
+                            <div class="item-card education-item">
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="schoolName">School Name</label>
+                                    <input type="text" id="schoolName" class="form-control" value="Stanford University">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="degree">Degree</label>
+                                    <input type="text" id="degree" class="form-control" value="Bachelor of Science in Computer Science">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gradYear">Graduation Year</label>
+                                    <input type="text" id="gradYear" class="form-control" value="2024 (Expected)">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gpa">GPA</label>
+                                    <input type="text" id="gpa" class="form-control" value="3.8/4.0">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-item-btn" id="addEducationBtn"><i class="fas fa-plus"></i> Add Another Education</button>
+                    </div>
+                    
+                    <!-- Experience Section -->
+                    <div class="form-section" id="experience-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        </div>
+                        
+                        <div class="experience-items">
+                            <div class="item-card experience-item">
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jobTitle">Job Title</label>
+                                    <input type="text" id="jobTitle" class="form-control" value="Software Engineering Intern">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" class="form-control" value="Tech Solutions Inc.">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jobDate">Date</label>
+                                    <input type="text" id="jobDate" class="form-control" value="June 2022 - August 2022">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jobDescription">Description</label>
+                                    <textarea id="jobDescription" class="form-control" rows="3">Developed and maintained web applications using React and Node.js. Collaborated with cross-functional teams to implement new features and improve existing functionality.</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-item-btn" id="addExperienceBtn"><i class="fas fa-plus"></i> Add Another Experience</button>
+                    </div>
+                    
+                    <!-- Skills Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-tools"></i> Skills</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">Skills (comma separated)</label>
+                            <input type="text" id="skills" class="form-control" value="JavaScript, Python, React, Node.js, HTML/CSS, Git, Data Structures">
+                        </div>
+                    </div>
+                    
+                    <!-- Projects Section -->
+                    <div class="form-section" id="projects-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+                        </div>
+                        
+                        <div class="project-items">
+                            <div class="item-card project-item">
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="projectName">Project Name</label>
+                                    <input type="text" id="projectName" class="form-control" value="E-Commerce Platform">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="projectDescription">Description</label>
+                                    <textarea id="projectDescription" class="form-control" rows="3">Full-stack e-commerce application with user authentication, product catalog, and payment processing. Built with React, Node.js, and MongoDB.</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-item-btn" id="addProjectBtn"><i class="fas fa-plus"></i> Add Another Project</button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="saveResumeBtn"><i class="fas fa-save"></i> Save Resume</button>
+                        <button class="btn btn-success" id="exportPdfBtn"><i class="fas fa-file-alt"></i> Export to PDF</button>
+                    </div>
+                </div>
+                
+                <!-- Resume Preview -->
+                <div class="resume-preview">
+                    <div class="resume-header">
+                        <h1>John Smith</h1>
+                        <p>Computer Science Student</p>
+                        
+                        <div class="resume-contact">
+                            <span><i class="fas fa-envelope"></i> john.smith@example.com</span>
+                            <span><i class="fas fa-phone"></i> (555) 123-4567</span>
+                            <span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2>Professional Summary</h2>
+                        <p>Computer Science student with experience in web development and software engineering. Passionate about building innovative solutions and learning new technologies. Strong problem-solving skills and team collaboration abilities.</p>
+                    </div>
+                    
+                    <div class="resume-section" id="preview-education">
+                        <h2>Education</h2>
+                        <div class="education-item">
+                            <h3>Bachelor of Science in Computer Science</h3>
+                            <div class="education-institution">Stanford University</div>
+                            <div class="education-date">2024 (Expected) | GPA: 3.8/4.0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section" id="preview-experience">
+                        <h2>Experience</h2>
+                        <div class="experience-item">
+                            <h3>Software Engineering Intern</h3>
+                            <div class="experience-company">Tech Solutions Inc.</div>
+                            <div class="experience-date">June 2022 - August 2022</div>
+                            <div class="experience-description">
+                                <p>Developed and maintained web applications using React and Node.js. Collaborated with cross-functional teams to implement new features and improve existing functionality.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h2>Skills</h2>
+                        <div class="skills-list">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Data Structures</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section" id="preview-projects">
+                        <h2>Projects</h2>
+                        <div class="project-item">
+                            <h3>E-Commerce Platform</h3>
+                            <div class="project-description">
+                                <p>Full-stack e-commerce application with user authentication, product catalog, and payment processing. Built with React, Node.js, and MongoDB.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download PDF Modal -->
+    <div class="modal-overlay" id="downloadPdfModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Download PDF Resume</h3>
+                <button class="modal-close" id="closeDownloadModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="fileName">File Name</label>
+                    <input type="text" id="fileName" class="form-control" value="John_Smith_Resume">
+                </div>
+                <div class="form-group">
+                    <label for="downloadQuality">Quality</label>
+                    <select id="downloadQuality" class="form-control">
+                        <option value="standard">Standard (72 DPI)</option>
+                        <option value="high">High (150 DPI)</option>
+                        <option value="print">Print Quality (300 DPI)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="includeContact">Include Contact Information</label>
+                    <div>
+                        <input type="checkbox" id="includeContact" checked>
+                        <label for="includeContact" style="display: inline; margin-left: 5px;">Yes, include my contact details</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDownload">Cancel</button>
+                <button class="btn btn-success" id="confirmDownload">Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export PDF Modal -->
+    <div class="modal-overlay" id="exportPdfModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Resume</h3>
+                <button class="modal-close" id="closeExportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option selected">
+                        <input type="radio" id="exportPdf" name="exportFormat" value="pdf" checked>
+                        <label for="exportPdf">
+                            <strong>PDF Document</strong>
+                            <p style="margin: 5px 0 0; font-size: 14px; color: #718096;">Best for printing and sharing</p>
+                        </label>
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" id="exportDoc" name="exportFormat" value="doc">
+                        <label for="exportDoc">
+                            <strong>Microsoft Word</strong>
+                            <p style="margin: 5px 0 0; font-size: 14px; color: #718096;">Editable document format</p>
+                        </label>
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" id="exportPlain" name="exportFormat" value="txt">
+                        <label for="exportPlain">
+                            <strong>Plain Text</strong>
+                            <p style="margin: 5px 0 0; font-size: 14px; color: #718096;">Simple text format</p>
+                        </label>
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="exportFileName">File Name</label>
+                    <input type="text" id="exportFileName" class="form-control" value="John_Smith_Resume">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelExport">Cancel</button>
+                <button class="btn btn-success" id="confirmExport">Export Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Resume Modal -->
+    <div class="modal-overlay" id="saveResumeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Save Resume</h3>
+                <button class="modal-close" id="closeSaveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="resumeName">Resume Name</label>
+                    <input type="text" id="resumeName" class="form-control" value="My Professional Resume">
+                </div>
+                <div class="form-group">
+                    <label for="resumeDescription">Description (Optional)</label>
+                    <textarea id="resumeDescription" class="form-control" rows="3" placeholder="Brief description of this resume version"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="saveAsTemplate">Save as Template</label>
+                    <div>
+                        <input type="checkbox" id="saveAsTemplate">
+                        <label for="saveAsTemplate" style="display: inline; margin-left: 5px;">Save this layout as a reusable template</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSave">Cancel</button>
+                <button class="btn btn-primary" id="confirmSave">Save Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Template selection functionality
+        document.querySelectorAll('.template-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.template-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Fix for template images not showing
+                const templateImages = this.querySelectorAll('img');
+                templateImages.forEach(img => {
+                    if (img.src.includes('via.placeholder.com')) {
+                        // Ensure placeholder images load correctly
+                        img.src = img.src;
+                    }
+                });
+                
+                swal(`Selected template: ${this.querySelector('div').textContent}`);
+            });
+        });
+        
+        // Form interactivity
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.addEventListener('input', updateResumePreview);
+        });
+        
+        function updateResumePreview() {
+            // This would update the preview based on form inputs
+            // For demonstration, we'll just show an alert on first input
+            const fullNameInput = document.getElementById('fullName');
+            if (fullNameInput.value !== 'John Smith') {
+                // Update preview name
+                document.querySelector('.resume-header h1').textContent = fullNameInput.value;
+                fullNameInput.removeEventListener('input', updateResumePreview);
+            }
+        }
+        
+        // Modal functionality
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const exportPdfBtn = document.getElementById('exportPdfBtn');
+        const saveResumeBtn = document.getElementById('saveResumeBtn');
+        
+        const downloadPdfModal = document.getElementById('downloadPdfModal');
+        const exportPdfModal = document.getElementById('exportPdfModal');
+        const saveResumeModal = document.getElementById('saveResumeModal');
+        
+        // Open modals
+        downloadPdfBtn.addEventListener('click', () => {
+            downloadPdfModal.classList.add('active');
+        });
+        
+        exportPdfBtn.addEventListener('click', () => {
+            exportPdfModal.classList.add('active');
+        });
+        
+        saveResumeBtn.addEventListener('click', () => {
+            saveResumeModal.classList.add('active');
+        });
+        
+        // Close modals
+        document.getElementById('closeDownloadModal').addEventListener('click', () => {
+            downloadPdfModal.classList.remove('active');
+        });
+        
+        document.getElementById('closeExportModal').addEventListener('click', () => {
+            exportPdfModal.classList.remove('active');
+        });
+        
+        document.getElementById('closeSaveModal').addEventListener('click', () => {
+            saveResumeModal.classList.remove('active');
+        });
+        
+        document.getElementById('cancelDownload').addEventListener('click', () => {
+            downloadPdfModal.classList.remove('active');
+        });
+        
+        document.getElementById('cancelExport').addEventListener('click', () => {
+            exportPdfModal.classList.remove('active');
+        });
+        
+        document.getElementById('cancelSave').addEventListener('click', () => {
+            saveResumeModal.classList.remove('active');
+        });
+        
+        // Confirm actions
+        document.getElementById('confirmDownload').addEventListener('click', () => {
+            const fileName = document.getElementById('fileName').value;
+            const quality = document.getElementById('downloadQuality').value;
+            const includeContact = document.getElementById('includeContact').checked;
+            
+            downloadPdfModal.classList.remove('active');
+            swal({
+                title: "PDF Download Started",
+                text: `Your resume "${fileName}.pdf" is being downloaded with ${quality} quality.`,
+                icon: "success",
+                button: "OK",
+            });
+        });
+        
+        document.getElementById('confirmExport').addEventListener('click', () => {
+            const format = document.querySelector('input[name="exportFormat"]:checked').value;
+            const fileName = document.getElementById('exportFileName').value;
+            
+            exportPdfModal.classList.remove('active');
+            swal({
+                title: "Export Successful",
+                text: `Your resume has been exported as ${fileName}.${format}`,
+                icon: "success",
+                button: "OK",
+            });
+        });
+        
+        document.getElementById('confirmSave').addEventListener('click', () => {
+            const resumeName = document.getElementById('resumeName').value;
+            const description = document.getElementById('resumeDescription').value;
+            const saveAsTemplate = document.getElementById('saveAsTemplate').checked;
+            
+            saveResumeModal.classList.remove('active');
+            swal({
+                title: "Resume Saved",
+                text: `"${resumeName}" has been saved successfully${saveAsTemplate ? ' as a template' : ''}.`,
+                icon: "success",
+                button: "OK",
+            });
+        });
+        
+        // Export option selection
+        document.querySelectorAll('.export-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.export-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === downloadPdfModal) {
+                downloadPdfModal.classList.remove('active');
+            }
+            if (event.target === exportPdfModal) {
+                exportPdfModal.classList.remove('active');
+            }
+            if (event.target === saveResumeModal) {
+                saveResumeModal.classList.remove('active');
+            }
+        });
+        
+        // Fix for template images not showing
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure all template images are properly loaded
+            const templateImages = document.querySelectorAll('.template-option img');
+            templateImages.forEach(img => {
+                if (img.src.includes('via.placeholder.com')) {
+                    // Force reload of placeholder images
+                    img.src = img.src;
+                }
+            });
+        });
+        
+        // Add item functionality
+        let educationCount = 1;
+        let experienceCount = 1;
+        let projectCount = 1;
+        
+        document.getElementById('addEducationBtn').addEventListener('click', function() {
+            educationCount++;
+            const newEducation = document.createElement('div');
+            newEducation.className = 'item-card education-item';
+            newEducation.innerHTML = `
+                <div class="item-actions">
+                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="schoolName${educationCount}">School Name</label>
+                    <input type="text" id="schoolName${educationCount}" class="form-control" placeholder="e.g. University of California">
+                </div>
+                
+                <div class="form-group">
+                    <label for="degree${educationCount}">Degree</label>
+                    <input type="text" id="degree${educationCount}" class="form-control" placeholder="e.g. Bachelor of Science">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gradYear${educationCount}">Graduation Year</label>
+                    <input type="text" id="gradYear${educationCount}" class="form-control" placeholder="e.g. 2024">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gpa${educationCount}">GPA</label>
+                    <input type="text" id="gpa${educationCount}" class="form-control" placeholder="e.g. 3.8/4.0">
+                </div>
+            `;
+            
+            document.querySelector('.education-items').appendChild(newEducation);
+            
+            // Add delete functionality
+            newEducation.querySelector('.btn-danger').addEventListener('click', function() {
+                newEducation.remove();
+                updatePreviewEducation();
+            });
+            
+            // Add input listeners
+            const inputs = newEducation.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreviewEducation);
+            });
+            
+            updatePreviewEducation();
+        });
+        
+        document.getElementById('addExperienceBtn').addEventListener('click', function() {
+            experienceCount++;
+            const newExperience = document.createElement('div');
+            newExperience.className = 'item-card experience-item';
+            newExperience.innerHTML = `
+                <div class="item-actions">
+                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobTitle${experienceCount}">Job Title</label>
+                    <input type="text" id="jobTitle${experienceCount}" class="form-control" placeholder="e.g. Software Developer">
+                </div>
+                
+                <div class="form-group">
+                    <label for="company${experienceCount}">Company</label>
+                    <input type="text" id="company${experienceCount}" class="form-control" placeholder="e.g. Tech Company Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobDate${experienceCount}">Date</label>
+                    <input type="text" id="jobDate${experienceCount}" class="form-control" placeholder="e.g. June 2022 - August 2022">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobDescription${experienceCount}">Description</label>
+                    <textarea id="jobDescription${experienceCount}" class="form-control" rows="3" placeholder="Describe your responsibilities and achievements"></textarea>
+                </div>
+            `;
+            
+            document.querySelector('.experience-items').appendChild(newExperience);
+            
+            // Add delete functionality
+            newExperience.querySelector('.btn-danger').addEventListener('click', function() {
+                newExperience.remove();
+                updatePreviewExperience();
+            });
+            
+            // Add input listeners
+            const inputs = newExperience.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreviewExperience);
+            });
+            
+            updatePreviewExperience();
+        });
+        
+        document.getElementById('addProjectBtn').addEventListener('click', function() {
+            projectCount++;
+            const newProject = document.createElement('div');
+            newProject.className = 'item-card project-item';
+            newProject.innerHTML = `
+                <div class="item-actions">
+                    <button class="btn btn-sm btn-secondary" title="edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-danger" title="delete"><i class="fas fa-trash"></i></button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectName${projectCount}">Project Name</label>
+                    <input type="text" id="projectName${projectCount}" class="form-control" placeholder="e.g. Mobile App Development">
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectDescription${projectCount}">Description</label>
+                    <textarea id="projectDescription${projectCount}" class="form-control" rows="3" placeholder="Describe your project and technologies used"></textarea>
+                </div>
+            `;
+            
+            document.querySelector('.project-items').appendChild(newProject);
+            
+            // Add delete functionality
+            newProject.querySelector('.btn-danger').addEventListener('click', function() {
+                newProject.remove();
+                updatePreviewProjects();
+            });
+            
+            // Add input listeners
+            const inputs = newProject.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreviewProjects);
+            });
+            
+            updatePreviewProjects();
+        });
+        
+        // Update preview functions
+        function updatePreviewEducation() {
+            const previewSection = document.getElementById('preview-education');
+            const educationItems = document.querySelectorAll('.education-item');
+            
+            // Clear existing content except the header
+            const header = previewSection.querySelector('h2');
+            previewSection.innerHTML = '';
+            previewSection.appendChild(header);
+            
+            // Add each education item
+            educationItems.forEach(item => {
+                const schoolName = item.querySelector('input[id^="schoolName"]').value || 'School Name';
+                const degree = item.querySelector('input[id^="degree"]').value || 'Degree';
+                const gradYear = item.querySelector('input[id^="gradYear"]').value || 'Graduation Year';
+                const gpa = item.querySelector('input[id^="gpa"]').value || 'GPA';
+                
+                const educationElement = document.createElement('div');
+                educationElement.className = 'education-item';
+                educationElement.innerHTML = `
+                    <h3>${degree}</h3>
+                    <div class="education-institution">${schoolName}</div>
+                    <div class="education-date">${gradYear} | GPA: ${gpa}</div>
+                `;
+                
+                previewSection.appendChild(educationElement);
+            });
+        }
+        
+        function updatePreviewExperience() {
+            const previewSection = document.getElementById('preview-experience');
+            const experienceItems = document.querySelectorAll('.experience-item');
+            
+            // Clear existing content except the header
+            const header = previewSection.querySelector('h2');
+            previewSection.innerHTML = '';
+            previewSection.appendChild(header);
+            
+            // Add each experience item
+            experienceItems.forEach(item => {
+                const jobTitle = item.querySelector('input[id^="jobTitle"]').value || 'Job Title';
+                const company = item.querySelector('input[id^="company"]').value || 'Company';
+                const jobDate = item.querySelector('input[id^="jobDate"]').value || 'Date';
+                const jobDescription = item.querySelector('textarea[id^="jobDescription"]').value || 'Description';
+                
+                const experienceElement = document.createElement('div');
+                experienceElement.className = 'experience-item';
+                experienceElement.innerHTML = `
+                    <h3>${jobTitle}</h3>
+                    <div class="experience-company">${company}</div>
+                    <div class="experience-date">${jobDate}</div>
+                    <div class="experience-description">
+                        <p>${jobDescription}</p>
+                    </div>
+                `;
+                
+                previewSection.appendChild(experienceElement);
+            });
+        }
+        
+        function updatePreviewProjects() {
+            const previewSection = document.getElementById('preview-projects');
+            const projectItems = document.querySelectorAll('.project-item');
+            
+            // Clear existing content except the header
+            const header = previewSection.querySelector('h2');
+            previewSection.innerHTML = '';
+            previewSection.appendChild(header);
+            
+            // Add each project item
+            projectItems.forEach(item => {
+                const projectName = item.querySelector('input[id^="projectName"]').value || 'Project Name';
+                const projectDescription = item.querySelector('textarea[id^="projectDescription"]').value || 'Description';
+                
+                const projectElement = document.createElement('div');
+                projectElement.className = 'project-item';
+                projectElement.innerHTML = `
+                    <h3>${projectName}</h3>
+                    <div class="project-description">
+                        <p>${projectDescription}</p>
+                    </div>
+                `;
+                
+                previewSection.appendChild(projectElement);
+            });
+        }
+        
+        // Initialize delete buttons for existing items
+        document.querySelectorAll('.item-card .btn-danger').forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.closest('.item-card');
+                item.remove();
+                
+                if (item.classList.contains('education-item')) {
+                    updatePreviewEducation();
+                } else if (item.classList.contains('experience-item')) {
+                    updatePreviewExperience();
+                } else if (item.classList.contains('project-item')) {
+                    updatePreviewProjects();
+                }
+            });
+        });
+        
+        // Initialize input listeners for existing items
+        document.querySelectorAll('.item-card input, .item-card textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                const item = this.closest('.item-card');
+                
+                if (item.classList.contains('education-item')) {
+                    updatePreviewEducation();
+                } else if (item.classList.contains('experience-item')) {
+                    updatePreviewExperience();
+                } else if (item.classList.contains('project-item')) {
+                    updatePreviewProjects();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

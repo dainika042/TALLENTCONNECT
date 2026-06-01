@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Company Management</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .company-item, .job-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .company-item:last-child, .job-item:last-child {
+            border-bottom: none;
+        }
+        
+        .company-name, .job-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .company-details, .job-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .company-details i, .job-details i {
+            margin-right: 5px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-pending {
+            background-color: #fff4e5;
+            color: #f90;
+        }
+        
+        .status-approved {
+            background-color: #e6f7ee;
+            color: #28a745;
+        }
+        
+        .status-rejected {
+            background-color: #ffe6e6;
+            color: #dc3545;
+        }
+        
+        .status-fraud {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-expired {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .status-featured {
+            background-color: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-approve {
+            background: #e6f7ee;
+            color: #28a745;
+        }
+        
+        .btn-approve:hover {
+            background: #c3f0d8;
+        }
+        
+        .btn-reject {
+            background: #ffe6e6;
+            color: #dc3545;
+        }
+        
+        .btn-reject:hover {
+            background: #ffcfcf;
+        }
+        
+        .btn-feature {
+            background: #f0f4ff;
+            color: #4b6cb7;
+        }
+        
+        .btn-feature:hover {
+            background: #e0e7ff;
+        }
+        
+        .btn-delete {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-delete:hover {
+            background: #f1b0b7;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 18px;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .close {
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        /* Document Viewer Styles */
+        .document-view {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+        }
+        
+        .document-view img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Skill Item Styles */
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+        }
+        
+        .skill-level {
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li class="active"><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i>Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i>Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i>AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Company & Job Management</h1>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Welcome, Admin!</h2>
+                    <p>You have 12 companies pending approval and 5 jobs flagged for review.</p>
+                </div>
+                <button class="btn" onclick="swal('Loading Reports...')">View Reports</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Companies</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">248</div>
+                    <div class="stat-label">Registered on platform</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Pending Approval</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Companies waiting</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Jobs</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Currently posted</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Jobs Expiring Soon</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">In next 7 days</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for Company and Job Management -->
+            <div class="tabs">
+                <div class="tab active" data-tab="companies">Company Approvals</div>
+                <div class="tab" data-tab="jobs">Job Management</div>
+                <div class="tab" data-tab="fraud">Fraud Detection</div>
+            </div>
+            
+            <!-- Company Approvals Tab -->
+            <div class="tab-content active" id="companies-tab">
+                <div class="content-grid">
+                    <!-- Pending Companies Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Pending Company Approvals</h3>
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">
+                                    TechNova Solutions
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-user"></i> Rajesh Kumar</div>
+                                <div class="company-details"><i class="fas fa-envelope"></i> rajesh@technova.com</div>
+                                <div class="company-details"><i class="fas fa-phone"></i> +91 9876543210</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-approve" data-company="TechNova Solutions"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject" data-company="TechNova Solutions"><i class="fas fa-times"></i> Reject</button>
+                                    <button class="btn btn-view view-docs" data-company="TechNova Solutions"><i class="fas fa-eye"></i> View Docs</button>
+                                </div>
+                            </div>
+                            
+                            <div class="company-item">
+                                <div class="company-name">
+                                    DataInsight Analytics
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-user"></i> Priya Sharma</div>
+                                <div class="company-details"><i class="fas fa-envelope"></i> priya@datainsight.com</div>
+                                <div class="company-details"><i class="fas fa-phone"></i> +91 8765432109</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-approve" data-company="DataInsight Analytics"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject" data-company="DataInsight Analytics"><i class="fas fa-times"></i> Reject</button>
+                                    <button class="btn btn-view view-docs" data-company="DataInsight Analytics"><i class="fas fa-eye"></i> View Docs</button>
+                                </div>
+                            </div>
+                            
+                            <div class="company-item">
+                                <div class="company-name">
+                                    CloudScape Technologies
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-user"></i> Amit Patel</div>
+                                <div class="company-details"><i class="fas fa-envelope"></i> amit@cloudscape.com</div>
+                                <div class="company-details"><i class="fas fa-phone"></i> +91 7654321098</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-approve" data-company="CloudScape Technologies"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject" data-company="CloudScape Technologies"><i class="fas fa-times"></i> Reject</button>
+                                    <button class="btn btn-view view-docs" data-company="CloudScape Technologies"><i class="fas fa-eye"></i> View Docs</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Showing all Companies')">View All Pending Companies</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Verified Companies Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recently Verified Companies</h3>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">
+                                    WebCraft Studios
+                                    <span class="status-badge status-approved">Verified</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-calendar"></i> Verified on: 15 Aug 2023</div>
+                                <div class="company-details"><i class="fas fa-briefcase"></i> 5 active job postings</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-profile" data-company="WebCraft Studios"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-reject revoke-access" data-company="WebCraft Studios"><i class="fas fa-ban"></i> Revoke Access</button>
+                                </div>
+                            </div>
+                            
+                            <div class="company-item">
+                                <div class="company-name">
+                                    SecureNet Systems
+                                    <span class="status-badge status-approved">Verified</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-calendar"></i> Verified on: 12 Aug 2023</div>
+                                <div class="company-details"><i class="fas fa-briefcase"></i> 3 active job postings</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-profile" data-company="SecureNet Systems"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-reject revoke-access" data-company="SecureNet Systems"><i class="fas fa-ban"></i> Revoke Access</button>
+                                </div>
+                            </div>
+                            
+                            <div class="company-item">
+                                <div class="company-name">
+                                    InnovateX Labs
+                                    <span class="status-badge status-approved">Verified</span>
+                                </div>
+                                <div class="company-details"><i class="fas fa-calendar"></i> Verified on: 10 Aug 2023</div>
+                                <div class="company-details"><i class="fas fa-briefcase"></i> 7 active job postings</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-profile" data-company="InnovateX Labs"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-reject revoke-access" data-company="InnovateX Labs"><i class="fas fa-ban"></i> Revoke Access</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Showing all Companies')">View All Verified Companies</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Management Tab -->
+            <div class="tab-content" id="jobs-tab">
+                <div class="content-grid">
+                    <!-- Active Jobs Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Active Job Postings</h3>
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Senior Frontend Developer
+                                    <span class="status-badge status-featured">Featured</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> TechNova Solutions</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 20 Aug 2023 | Expires: 19 Sep 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 45 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="Senior Frontend Developer"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-feature unfeature-job" data-job="Senior Frontend Developer"><i class="fas fa-star"></i> Unfeature</button>
+                                    <button class="btn btn-delete delete-job" data-job="Senior Frontend Developer"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Data Scientist
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> DataInsight Analytics</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 18 Aug 2023 | Expires: 17 Sep 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 32 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="Data Scientist"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-feature feature-job" data-job="Data Scientist"><i class="fas fa-star"></i> Feature</button>
+                                    <button class="btn btn-delete delete-job" data-job="Data Scientist"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Cloud Infrastructure Engineer
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> CloudScape Technologies</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 15 Aug 2023 | Expires: 14 Sep 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 28 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="Cloud Infrastructure Engineer"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-feature feature-job" data-job="Cloud Infrastructure Engineer"><i class="fas fa-star"></i> Feature</button>
+                                    <button class="btn btn-delete delete-job" data-job="Cloud Infrastructure Engineer"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Showing all Jobs')">View All Active Jobs</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Expired Jobs Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recently Expired Jobs</h3>
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Junior UX Designer
+                                    <span class="status-badge status-expired">Expired</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> WebCraft Studios</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Expired: 10 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 24 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="Junior UX Designer"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-approve renew-job" data-job="Junior UX Designer"><i class="fas fa-redo"></i> Renew</button>
+                                    <button class="btn btn-delete delete-job" data-job="Junior UX Designer"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    DevOps Engineer
+                                    <span class="status-badge status-expired">Expired</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> SecureNet Systems</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Expired: 8 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 38 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="DevOps Engineer"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-approve renew-job" data-job="DevOps Engineer"><i class="fas fa-redo"></i> Renew</button>
+                                    <button class="btn btn-delete delete-job" data-job="DevOps Engineer"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Product Manager
+                                    <span class="status-badge status-expired">Expired</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> InnovateX Labs</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Expired: 5 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-users"></i> 52 applications</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-job" data-job="Product Manager"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-approve renew-job" data-job="Product Manager"><i class="fas fa-redo"></i> Renew</button>
+                                    <button class="btn btn-delete delete-job" data-job="Product Manager"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Showing all Jobs')">View All Expired Jobs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fraud Detection Tab -->
+            <div class="tab-content" id="fraud-tab">
+                <div class="content-grid">
+                    <!-- Potential Fraud Jobs Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Potential Fraud Jobs</h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Work From Home Data Entry
+                                    <span class="status-badge status-fraud">High Risk</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> QuickCash Enterprises</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 22 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-info-circle"></i> AI Detection: 87% fraud probability</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view review-fraud" data-job="Work From Home Data Entry"><i class="fas fa-eye"></i> Review</button>
+                                    <button class="btn btn-approve approve-fraud" data-job="Work From Home Data Entry"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject reject-fraud" data-job="Work From Home Data Entry"><i class="fas fa-ban"></i> Reject</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Online Marketing Executive
+                                    <span class="status-badge status-fraud">Medium Risk</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> DigitalPromo Inc</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 21 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-info-circle"></i> AI Detection: 65% fraud probability</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view review-fraud" data-job="Online Marketing Executive"><i class="fas fa-eye"></i> Review</button>
+                                    <button class="btn btn-approve approve-fraud" data-job="Online Marketing Executive"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject reject-fraud" data-job="Online Marketing Executive"><i class="fas fa-ban"></i> Reject</button>
+                                </div>
+                            </div>
+                            
+                            <div class="job-item">
+                                <div class="job-title">
+                                    Part Time Content Writer
+                                    <span class="status-badge status-fraud">Low Risk</span>
+                                </div>
+                                <div class="job-details"><i class="fas fa-building"></i> ContentKing Pvt Ltd</div>
+                                <div class="job-details"><i class="fas fa-clock"></i> Posted: 20 Aug 2023</div>
+                                <div class="job-details"><i class="fas fa-info-circle"></i> AI Detection: 42% fraud probability</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view review-fraud" data-job="Part Time Content Writer"><i class="fas fa-eye"></i> Review</button>
+                                    <button class="btn btn-approve approve-fraud" data-job="Part Time Content Writer"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="btn btn-reject reject-fraud" data-job="Part Time Content Writer"><i class="fas fa-ban"></i> Reject</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Loading...')">View Fraud Detection Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Fraud Detection Stats Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>AI Fraud Detection Stats</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="skill-item">
+                                <div class="skill-name">Accuracy Rate</div>
+                                <div class="skill-level">94.3%</div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 94.3%;"></div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="skill-name">False Positives</div>
+                                <div class="skill-level">5.7%</div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 5.7%; background: #dc3545;"></div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="skill-name">Jobs Flagged This Month</div>
+                                <div class="skill-level">23</div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="skill-name">Confirmed Fraud Cases</div>
+                                <div class="skill-level">19</div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="skill-name">Average Detection Time</div>
+                                <div class="skill-level">2.3 hours</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary update-ai-model">Update AI Model</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="modal" id="document-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Company Documents - <span id="modal-company-name"></span></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>GST Certificate</label>
+                    <div class="document-view">
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='250' viewBox='0 0 450 250'%3E%3Crect fill='%23f8f9fa' width='450' height='250'/%3E%3Ctext fill='%236c757d' font-family='Arial' font-size='18' x='50%25' y='50%25' text-anchor='middle'%3EGST Certificate%3C/text%3E%3C/svg%3E" alt="GST Certificate">
+                    </div>
+                    <div class="document-actions">
+                        <button class="btn btn-view" onclick="swal('Downloading File...')"><i class="fas fa-download"></i> Download</button>
+                        <button class="btn btn-view"><i class="fas fa-expand"></i> Full Screen</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Company Registration Certificate</label>
+                    <div class="document-view">
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='250' viewBox='0 0 450 250'%3E%3Crect fill='%23f8f9fa' width='450' height='250'/%3E%3Ctext fill='%236c757d' font-family='Arial' font-size='18' x='50%25' y='50%25' text-anchor='middle'%3ERegistration Certificate%3C/text%3E%3C/svg%3E" alt="Registration Certificate">
+                    </div>
+                    <div class="document-actions">
+                        <button class="btn btn-view" onclick="swal('Downloading File...')"><i class="fas fa-download"></i> Download</button>
+                        <button class="btn btn-view"><i class="fas fa-expand"></i> Full Screen</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Address Proof</label>
+                    <div class="document-view">
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='250' viewBox='0 0 450 250'%3E%3Crect fill='%23f8f9fa' width='450' height='250'/%3E%3Ctext fill='%236c757d' font-family='Arial' font-size='18' x='50%25' y='50%25' text-anchor='middle'%3EAddress Proof%3C/text%3E%3C/svg%3E" alt="Address Proof">
+                    </div>
+                    <div class="document-actions">
+                        <button class="btn btn-view" onclick="swal('Downloading File...')" ><i class="fas fa-download"></i> Download</button>
+                        <button class="btn btn-view"><i class="fas fa-expand"></i> Full Screen</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" onclick="swal('Downloading File')"><i class="fas fa-download"></i> Download All</button>
+                <button class="btn btn-approve approve-company"><i class="fas fa-check"></i> Approve Company</button>
+                <button class="btn btn-reject request-docs"><i class="fas fa-envelope"></i> Request Additional Documents</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Profile Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Company Profile - <span id="profile-company-name"></span></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" class="form-control" id="profile-name" value="WebCraft Studios">
+                </div>
+                
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" class="form-control" id="profile-contact" value="Sanjay Verma">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="profile-email" value="sanjay@webcraft.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" id="profile-phone" value="+91 9876543210">
+                </div>
+                
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input type="text" class="form-control" id="profile-industry" value="Web Development">
+                </div>
+                
+                <div class="form-group">
+                    <label>Company Size</label>
+                    <input type="text" class="form-control" id="profile-size" value="50-100 employees">
+                </div>
+                
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="text" class="form-control" id="profile-website" value="https://webcraftstudios.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>About Company</label>
+                    <textarea class="form-control" id="profile-about" rows="4">WebCraft Studios is a leading web development company specializing in creating responsive and user-friendly websites for businesses of all sizes.</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary save-profile"><i class="fas fa-save"></i> Save Changes</button>
+                <button class="btn btn-view"><i class="fas fa-print"></i> Print Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div class="modal" id="job-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Job Details - <span id="job-modal-title"></span></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" class="form-control" id="job-title" value="Senior Frontend Developer">
+                </div>
+                
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" class="form-control" id="job-company" value="TechNova Solutions">
+                </div>
+                
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-control" id="job-location" value="Bangalore, India">
+                </div>
+                
+                <div class="form-group">
+                    <label>Job Type</label>
+                    <select class="form-control" id="job-type">
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Contract</option>
+                        <option>Internship</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Salary Range</label>
+                    <input type="text" class="form-control" id="job-salary" value="₹8,00,000 - ₹12,00,000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Experience Required</label>
+                    <input type="text" class="form-control" id="job-experience" value="3-5 years">
+                </div>
+                
+                <div class="form-group">
+                    <label>Skills Required</label>
+                    <input type="text" class="form-control" id="job-skills" value="React, JavaScript, HTML5, CSS3, Redux">
+                </div>
+                
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea class="form-control" id="job-description" rows="6">We are looking for a skilled Frontend Developer to join our team. You will be responsible for building the client-side of our web applications. You should be able to translate our company and customer needs into functional and appealing interactive applications.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Posting Date</label>
+                    <input type="text" class="form-control" id="job-post-date" value="20 Aug 2023">
+                </div>
+                
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="text" class="form-control" id="job-expiry-date" value="19 Sep 2023">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary save-job"><i class="fas fa-save"></i> Save Changes</button>
+                <button class="btn btn-view"><i class="fas fa-print"></i> Print Job Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="confirm-title">Confirm Action</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-reject" id="confirm-cancel">Cancel</button>
+                <button class="btn btn-approve" id="confirm-ok">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Documents Modal -->
+    <div class="modal" id="request-docs-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Additional Documents</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" class="form-control" id="request-company" value="TechNova Solutions" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Documents to Request</label>
+                    <div>
+                        <label><input type="checkbox" name="request-docs" value="bank-statement"> Bank Statement</label>
+                    </div>
+                    <div>
+                        <label><input type="checkbox" name="request-docs" value="pan-card"> PAN Card</label>
+                    </div>
+                    <div>
+                        <label><input type="checkbox" name="request-docs" value="incorporation-certificate"> Incorporation Certificate</label>
+                    </div>
+                    <div>
+                        <label><input type="checkbox" name="request-docs" value="audit-reports"> Audit Reports</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea class="form-control" id="request-notes" rows="4" placeholder="Add any specific instructions or notes for the company..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-reject cancel-request">Cancel</button>
+                <button class="btn btn-primary send-request">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeBtns = document.querySelectorAll('.close');
+        const companyNameSpan = document.getElementById('modal-company-name');
+        const profileCompanyName = document.getElementById('profile-company-name');
+        const jobModalTitle = document.getElementById('job-modal-title');
+        
+        // Document Viewer Modal
+        document.querySelectorAll('.view-docs').forEach(button => {
+            button.addEventListener('click', function() {
+                const companyName = this.getAttribute('data-company');
+                companyNameSpan.textContent = companyName;
+                document.getElementById('document-modal').style.display = 'flex';
+            });
+        });
+        
+        // Company Profile Modal
+        document.querySelectorAll('.view-profile').forEach(button => {
+            button.addEventListener('click', function() {
+                const companyName = this.getAttribute('data-company');
+                profileCompanyName.textContent = companyName;
+                document.getElementById('profile-modal').style.display = 'flex';
+            });
+        });
+        
+        // Job Details Modal
+        document.querySelectorAll('.view-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                jobModalTitle.textContent = jobTitle;
+                document.getElementById('job-modal').style.display = 'flex';
+            });
+        });
+        
+        // Close modals
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                modals.forEach(modal => modal.style.display = 'none');
+            });
+        });
+        
+        window.addEventListener('click', function(event) {
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        
+        // Confirmation Modal
+        function showConfirmation(title, message, callback) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const confirmModal = document.getElementById('confirm-modal');
+            confirmModal.style.display = 'flex';
+            
+            document.getElementById('confirm-ok').onclick = function() {
+                callback();
+                confirmModal.style.display = 'none';
+            };
+            
+            document.getElementById('confirm-cancel').onclick = function() {
+                confirmModal.style.display = 'none';
+            };
+        }
+        
+        // Company Approval Actions
+        document.querySelectorAll('.btn-approve[data-company]').forEach(button => {
+            button.addEventListener('click', function() {
+                const companyName = this.getAttribute('data-company');
+                showConfirmation(
+                    'Approve Company',
+                    `Are you sure you want to approve ${companyName}?`,
+                    function() {
+                        swal('Success', `${companyName} has been approved successfully!`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        document.querySelectorAll('.btn-reject[data-company]').forEach(button => {
+            button.addEventListener('click', function() {
+                const companyName = this.getAttribute('data-company');
+                showConfirmation(
+                    'Reject Company',
+                    `Are you sure you want to reject ${companyName}?`,
+                    function() {
+                        swal('Success', `${companyName} has been rejected.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        // Revoke Access
+        document.querySelectorAll('.revoke-access').forEach(button => {
+            button.addEventListener('click', function() {
+                const companyName = this.getAttribute('data-company');
+                showConfirmation(
+                    'Revoke Access',
+                    `Are you sure you want to revoke access for ${companyName}?`,
+                    function() {
+                        swal('Success', `Access for ${companyName} has been revoked.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        // Job Actions
+        document.querySelectorAll('.feature-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Feature Job',
+                    `Are you sure you want to feature "${jobTitle}"?`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been featured.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        document.querySelectorAll('.unfeature-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Unfeature Job',
+                    `Are you sure you want to remove "${jobTitle}" from featured jobs?`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been unfeatured.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        document.querySelectorAll('.renew-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Renew Job',
+                    `Are you sure you want to renew "${jobTitle}" for another 30 days?`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been renewed.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        document.querySelectorAll('.delete-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Delete Job',
+                    `Are you sure you want to delete "${jobTitle}"? This action cannot be undone.`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been deleted.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        // Fraud Detection Actions
+        document.querySelectorAll('.review-fraud').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                document.getElementById('job-modal').style.display = 'flex';
+                jobModalTitle.textContent = jobTitle;
+            });
+        });
+        
+        document.querySelectorAll('.approve-fraud').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Approve Job',
+                    `Are you sure you want to approve "${jobTitle}" despite fraud detection warning?`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been approved.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        document.querySelectorAll('.reject-fraud').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobTitle = this.getAttribute('data-job');
+                showConfirmation(
+                    'Reject Job',
+                    `Are you sure you want to reject "${jobTitle}" based on fraud detection?`,
+                    function() {
+                        swal('Success', `"${jobTitle}" has been rejected.`, 'success');
+                        // In a real app, you would update the UI and send API request
+                    }
+                );
+            });
+        });
+        
+        // Document Modal Actions
+        document.querySelector('.approve-company').addEventListener('click', function() {
+            const companyName = companyNameSpan.textContent;
+            showConfirmation(
+                'Approve Company',
+                `Are you sure you want to approve ${companyName}?`,
+                function() {
+                    swal('Success', `${companyName} has been approved successfully!`, 'success');
+                    document.getElementById('document-modal').style.display = 'none';
+                }
+            );
+        });
+        
+        document.querySelector('.request-docs').addEventListener('click', function() {
+            const companyName = companyNameSpan.textContent;
+            document.getElementById('request-company').value = companyName;
+            document.getElementById('request-docs-modal').style.display = 'flex';
+        });
+        
+        document.querySelector('.send-request').addEventListener('click', function() {
+            const companyName = document.getElementById('request-company').value;
+            swal('Success', `Document request sent to ${companyName}`, 'success');
+            document.getElementById('request-docs-modal').style.display = 'none';
+            document.getElementById('document-modal').style.display = 'none';
+        });
+        
+        document.querySelector('.cancel-request').addEventListener('click', function() {
+            document.getElementById('request-docs-modal').style.display = 'none';
+        });
+        
+        // Save Profile
+        document.querySelector('.save-profile').addEventListener('click', function() {
+            swal('Success', 'Company profile updated successfully!', 'success');
+            document.getElementById('profile-modal').style.display = 'none';
+        });
+        
+        // Save Job
+        document.querySelector('.save-job').addEventListener('click', function() {
+            swal('Success', 'Job details updated successfully!', 'success');
+            document.getElementById('job-modal').style.display = 'none';
+        });
+        
+        // Update AI Model
+        document.querySelector('.update-ai-model').addEventListener('click', function() {
+            showConfirmation(
+                'Update AI Model',
+                'Are you sure you want to update the AI fraud detection model? This process may take a few minutes.',
+                function() {
+                    swal('Success', 'AI model updated successfully!', 'success');
+                }
+            );
+        });
+        
+        // Simulate auto-expire functionality
+        function checkExpiringJobs() {
+            const expiringSoon = document.querySelector('.stat-card:nth-child(4) .stat-value');
+            expiringSoon.textContent = '8';
+            
+            // Simulate job expiration (in a real app, this would be based on actual dates)
+            setTimeout(() => {
+                swal('Notification: 3 jobs have expired and have been moved to the expired section.');
+            }, 3000);
+        }
+        
+        checkExpiringJobs();
+    </script>
+</body>
+</html>

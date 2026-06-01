@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Access Top Student Talent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1000px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4b6cb7;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .benefits {
+            margin: 30px 0;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .benefit i {
+            background: #4b6cb7;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+
+        .role-selection {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .role-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-option.active {
+            border-color: #4b6cb7;
+            background-color: rgba(75, 108, 183, 0.1);
+        }
+
+        .role-option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .checkbox input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox label {
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #3a559d;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial .author {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .button-group button {
+            flex: 1;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-panel,
+            .right-panel {
+                padding: 30px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        .register-form {
+            display: none;
+        }
+
+        /* hide all forms */
+        .register-form.active {
+            display: block;
+        }
+
+        /* show only active form */
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1>Connect With Top Talent</h1>
+            <p>Join thousands of companies that have found their perfect hires through our platform.</p>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <i class="fas fa-check"></i>
+                    <span>Access to 10,000+ pre-vetted students</span>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check"></i>
+                    <span>Filter by skills, experience, and education</span>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check"></i>
+                    <span>Direct contact information</span>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check"></i>
+                    <span>Completely free for hiring professionals</span>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>"We found three exceptional developers in just one week. This platform saved us countless hours of
+                    recruitment efforts!"</p>
+                <div class="author">- Sarah Johnson, CTO at TechStart</div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="logo">TalentConnect</div>
+            <h1>Create Your Account</h1>
+            <p class="subtitle">Get immediate access to our student database</p>
+
+            <!-- <form id="signupForm"> -->
+            <div class="role-selection">
+                <div class="role-option" data-role="admin">
+                    <i class="fas fa-user-shield"></i>
+                    <div>Admin</div>
+                </div>
+                <div class="role-option active" data-role="company">
+                    <i class="fas fa-building"></i>
+                    <div>Company</div>
+                </div>
+                <div class="role-option" data-role="college">
+                    <i class="fas fa-university"></i>
+                    <div>College</div>
+                </div>
+
+
+                <div class="role-option" data-role="trainer">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <div>Trainer</div>
+                </div>
+                <div class="role-option" data-role="student">
+                    <i class="fas fa-user-graduate"></i>
+                    <div>Student</div>
+                </div>
+            </div>
+
+            <!-- <input type="hidden" id="role" name="role" value="company">
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your work email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" required placeholder="Enter your company name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a secure password">
+                </div>
+                
+                <div class="checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the Terms of Service and Privacy Policy. I confirm that I'm hiring for a legitimate business.</label>
+                </div> -->
+            <!-- Company Form -->
+            <form id="form-company" class="register-form active">
+                <input type="hidden" name="role" value="Company">
+                <div class="form-group"><label>Full Name</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label>Work Email</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>Company Name</label><input type="text" id="companyName" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" required></div>
+                <div class="checkbox"><input type="checkbox" id="terms" required><label>I agree to the Terms.</label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" onclick="window.location.href='tallentconnect.html'">Register</button>
+                    <button type="submit" onclick="window.location.href='login.html'">Login</button>
+                </div>
+            </form>
+
+            <!-- College Form -->
+            <form id="form-college" class="register-form">
+                <input type="hidden" name="role" value="College">
+                <div class="form-group"><label>Full Name</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>Company</label><input type="text" id="companyName" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" required></div>
+                <div class="checkbox"><input type="checkbox" id="terms" required><label>I agree to the Terms.</label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" onclick="window.location.href='tallentconnect.html'">Register</button>
+                    <button type="submit" onclick="window.location.href='login.html'">Login</button>
+                </div>
+            </form>
+
+            <!-- Student Form -->
+            <form id="form-student" class="register-form">
+                <input type="hidden" name="role" value="Student">
+                <div class="form-group"><label>Full Name</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>College/University</label><input type="text" id="college" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" required></div>
+                <div class="checkbox"><input type="checkbox" id="terms" required><label>I agree to the Terms.</label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" onclick="window.location.href='tallentconnect.html'">Register</button>
+                    <button type="submit" onclick="window.location.href='login.html'">Login</button>
+                </div>
+            </form>
+
+            <!-- Admin Form -->
+            <form id="form-admin" class="register-form">
+                <input type="hidden" name="role" value="Admin">
+                <div class="form-group"><label>Admin Name</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>Organization</label><input type="text" id="organisation" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" required></div>
+                <div class="checkbox"><input type="checkbox" id="terms" required><label>I agree to the Terms.</label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" onclick="window.location.href='tallentconnect.html'">Register</button>
+                    <button type="submit" onclick="window.location.href='login.html'">Login</button>
+                </div>
+            </form>
+
+            <!-- Trainer Form -->
+            <form id="form-trainer" class="register-form">
+                <input type="hidden" name="role" value="Trainer">
+                <div class="form-group"><label>Trainer Name</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>Institute/Company</label><input type="text" id="companyName" required>
+                </div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" required></div>
+                <div class="checkbox"><input type="checkbox" id="terms" required><label>I agree to the Terms.</label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" onclick="window.location.href='tallentconnect.html'">Register</button>
+                    <button type="submit" onclick="window.location.href='login.html'">Login</button>
+                </div>
+            </form>
+
+            <!-- <button type="submit" onclick="window.location.href='dashboard.html'">Get Free Access Now</button> -->
+            <!-- </form> -->
+        </div>
+    </div>
+
+    <script>
+        // Role selection
+        // const roleOptions = document.querySelectorAll('.role-option');
+        // const roleInput = document.getElementById('role');
+
+        // roleOptions.forEach(option => {
+        //     option.addEventListener('click', () => {
+        //         roleOptions.forEach(opt => opt.classList.remove('active'));
+        //         option.classList.add('active');
+        //         roleInput.value = option.getAttribute('data-role');
+        //     });
+        // });
+
+        // Form validation and submission
+        const form = document.getElementById('signupForm');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Basic validation
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+
+            if (!terms) {
+                alert('You must agree to the terms and conditions');
+                return;
+            }
+
+            // In a real application, you would send this data to your server
+            // alert('Thank you for signing up! You will receive access instructions via email shortly.');
+            //form.reset();
+
+            // Reset role selection
+            // roleOptions.forEach(opt => opt.classList.remove('active'));
+            // document.querySelector('[data-role="company"]').classList.add('active');
+            // roleInput.value = 'company';
+        });
+    </script>
+
+    <script>
+        // Role switching
+        const roleOptions = document.querySelectorAll('.role-option');
+        const forms = document.querySelectorAll('.register-form');
+
+        roleOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from roles
+                roleOptions.forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+
+                // Hide all forms
+                forms.forEach(form => form.classList.remove('active'));
+
+                // Show only the selected role form
+                const selectedRole = option.getAttribute('data-role');
+                document.getElementById('form-' + selectedRole).classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

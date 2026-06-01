@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Session Management</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        /* Session Management Specific Styles */
+        .view-options {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            padding: 5px;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+        
+        .view-option {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .view-option.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .calendar-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calendar-nav-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f4ff;
+            cursor: pointer;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            color: #4b6cb7;
+        }
+        
+        .calendar-day {
+            height: 80px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .calendar-day:hover {
+            background: #f0f4ff;
+        }
+        
+        .calendar-day.current {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .calendar-day.has-sessions {
+            background: #e6eeff;
+        }
+        
+        .day-number {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .session-dot {
+            width: 8px;
+            height: 8px;
+            background: #4b6cb7;
+            border-radius: 50%;
+            margin: 2px 0;
+        }
+        
+        .session-dot.completed {
+            background: #38a169;
+        }
+        
+        .session-dot.cancelled {
+            background: #e53e3e;
+        }
+        
+        .sessions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .session-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .session-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .session-status {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-upcoming {
+            background: #f0f4ff;
+            color: #4b6cb7;
+        }
+        
+        .status-completed {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+        
+        .status-cancelled {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+        
+        .session-details {
+            margin-bottom: 15px;
+        }
+        
+        .session-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #718096;
+        }
+        
+        .session-detail i {
+            margin-right: 10px;
+            width: 16px;
+        }
+        
+        .session-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c53030;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Day Sessions Modal */
+        .day-sessions {
+            margin-top: 10px;
+        }
+        
+        .day-session {
+            font-size: 12px;
+            padding: 2px 5px;
+            margin-bottom: 2px;
+            border-radius: 3px;
+            background: #f0f4ff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .day-session.completed {
+            background: #c6f6d5;
+        }
+        
+        .day-session.cancelled {
+            background: #ffe6e6;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .sessions-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .calendar-grid {
+                gap: 5px;
+            }
+            
+            .calendar-day {
+                height: 60px;
+                padding: 5px;
+            }
+            
+            .session-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>TalentConnect Trainer</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="User">
+            <span>Sarah Johnson</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/trainer/trainer-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/trainer/student-analytics.html"><i class="fas fa-user-graduate"></i> Student Analytics</a></li>
+                <li class="active"><a href="/pages/trainer/session-management.html"><i class="fas fa-calendar-alt"></i> Session Management</a></li>
+                <li><a href="/pages/trainer/assignments.html"><i class="fas fa-clipboard-check"></i> Assignments</a></li>
+                <li><a href="/pages/trainer/mock-interviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a></li>
+                <li><a href="/pages/trainer/performance-tracking.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Payments</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Ask a Question</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/trainer/logout.html" ><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Session Management</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search sessions...">
+                    </div>
+                    <button class="btn btn-primary" id="createSessionBtn"><i class="fas fa-plus"></i> Create Session</button>
+                </div>
+            </div>
+            
+            <!-- View Options -->
+            <div class="view-options">
+                <div class="view-option active" data-view="calendar">Calendar View</div>
+                <div class="view-option" data-view="list">List View</div>
+            </div>
+            
+            <!-- Calendar View -->
+            <div class="calendar-container" id="calendarView">
+                <div class="calendar-header">
+                    <h2 id="currentMonth">October 2023</h2>
+                    <div class="calendar-nav">
+                        <div class="calendar-nav-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></div>
+                        <div class="calendar-nav-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></div>
+                        <button class="btn btn-secondary" id="todayBtn">Today</button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated dynamically -->
+                </div>
+            </div>
+            
+            <!-- Sessions List -->
+            <div class="sessions-list" id="sessionsListView" style="display: none;">
+                <!-- Sessions will be generated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Session Modal -->
+    <div class="modal" id="createSessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Session</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="sessionForm">
+                <div class="form-group">
+                    <label for="sessionTitle">Session Title</label>
+                    <input type="text" id="sessionTitle" placeholder="Enter session title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionDate">Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionTime">Time</label>
+                    <input type="time" id="sessionTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionDuration">Duration (minutes)</label>
+                    <input type="number" id="sessionDuration" min="30" step="15" value="60" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionBatch">Batch</label>
+                    <select id="sessionBatch" required>
+                        <option value="">Select a batch</option>
+                        <option value="batch-a">Batch A - Computer Science</option>
+                        <option value="batch-b">Batch B - Information Technology</option>
+                        <option value="batch-c">Batch C - Electronics</option>
+                        <option value="all">All Batches</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionLocation">Location</label>
+                    <input type="text" id="sessionLocation" placeholder="Enter location">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionDescription">Description</label>
+                    <textarea id="sessionDescription" placeholder="Enter session description"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelSession">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Session Modal -->
+    <div class="modal" id="editSessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Session</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="editSessionForm">
+                <input type="hidden" id="editSessionId">
+                <div class="form-group">
+                    <label for="editSessionTitle">Session Title</label>
+                    <input type="text" id="editSessionTitle" placeholder="Enter session title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionDate">Date</label>
+                    <input type="date" id="editSessionDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionTime">Time</label>
+                    <input type="time" id="editSessionTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionDuration">Duration (minutes)</label>
+                    <input type="number" id="editSessionDuration" min="30" step="15" value="60" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionBatch">Batch</label>
+                    <select id="editSessionBatch" required>
+                        <option value="">Select a batch</option>
+                        <option value="batch-a">Batch A - Computer Science</option>
+                        <option value="batch-b">Batch B - Information Technology</option>
+                        <option value="batch-c">Batch C - Electronics</option>
+                        <option value="all">All Batches</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionLocation">Location</label>
+                    <input type="text" id="editSessionLocation" placeholder="Enter location">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSessionDescription">Description</label>
+                    <textarea id="editSessionDescription" placeholder="Enter session description"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditSession">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Session Details Modal -->
+    <div class="modal" id="sessionDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="detailsSessionTitle">Session Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="session-details">
+                <div class="session-detail">
+                    <i class="fas fa-calendar"></i>
+                    <span id="detailsSessionDate">Date</span>
+                </div>
+                <div class="session-detail">
+                    <i class="fas fa-clock"></i>
+                    <span id="detailsSessionTime">Time</span>
+                </div>
+                <div class="session-detail">
+                    <i class="fas fa-users"></i>
+                    <span id="detailsSessionBatch">Batch</span>
+                </div>
+                <div class="session-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="detailsSessionLocation">Location</span>
+                </div>
+                <div class="session-detail">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="detailsSessionDescription">Description</span>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="closeSessionDetails">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Session Feedback</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="feedbackForm">
+                <input type="hidden" id="feedbackSessionId">
+                <div class="form-group">
+                    <label for="feedbackRating">Rating (1-5)</label>
+                    <select id="feedbackRating" required>
+                        <option value="">Select rating</option>
+                        <option value="5">Excellent (5)</option>
+                        <option value="4">Good (4)</option>
+                        <option value="3">Average (3)</option>
+                        <option value="2">Below Average (2)</option>
+                        <option value="1">Poor (1)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedbackComments">Comments</label>
+                    <textarea id="feedbackComments" placeholder="Enter your feedback about the session" required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelFeedback">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Session Modal -->
+    <div class="modal" id="deleteSessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Deletion</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <p>Are you sure you want to delete this session? This action cannot be undone.</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">Delete Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Sessions Modal -->
+    <div class="modal" id="daySessionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="daySessionsTitle">Sessions for <span id="modalDate"></span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="daySessionsList">
+                <!-- Sessions for the day will be listed here -->
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="closeDaySessions">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample session data
+        let sessions = [
+            {
+                id: 1,
+                title: "Aptitude Training",
+                date: "2023-10-26",
+                time: "10:00",
+                duration: 90,
+                batch: "batch-a",
+                location: "Room 302",
+                description: "Quantitative aptitude and logical reasoning practice",
+                status: "upcoming"
+            },
+            {
+                id: 2,
+                title: "Mock Interviews",
+                date: "2023-10-26",
+                time: "13:00",
+                duration: 120,
+                batch: "batch-b",
+                location: "Interview Room 1",
+                description: "Practice interviews with feedback",
+                status: "upcoming"
+            },
+            {
+                id: 3,
+                title: "Technical Workshop",
+                date: "2023-10-26",
+                time: "16:00",
+                duration: 90,
+                batch: "all",
+                location: "Main Auditorium",
+                description: "Advanced technical concepts and problem solving",
+                status: "upcoming"
+            },
+            {
+                id: 4,
+                title: "Communication Skills",
+                date: "2023-10-24",
+                time: "14:00",
+                duration: 90,
+                batch: "batch-c",
+                location: "Room 205",
+                description: "Verbal and non-verbal communication techniques",
+                status: "completed"
+            },
+            {
+                id: 5,
+                title: "Algorithm Training",
+                date: "2023-10-19",
+                time: "10:00",
+                duration: 120,
+                batch: "batch-a",
+                location: "Computer Lab 3",
+                description: "Data structures and algorithm practice",
+                status: "completed"
+            },
+            {
+                id: 6,
+                title: "Resume Workshop",
+                date: "2023-10-16",
+                time: "11:00",
+                duration: 120,
+                batch: "batch-b",
+                location: "Room 105",
+                description: "Resume building and optimization",
+                status: "cancelled"
+            },
+            {
+                id: 7,
+                title: "Soft Skills Development",
+                date: "2023-10-30",
+                time: "14:00",
+                duration: 90,
+                batch: "batch-c",
+                location: "Room 201",
+                description: "Teamwork and leadership skills",
+                status: "upcoming"
+            }
+        ];
+
+        // Calendar functionality
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCalendar(currentMonth, currentYear);
+            renderSessionsList();
+            
+            // Toggle between calendar and list views
+            const viewOptions = document.querySelectorAll('.view-option');
+            const calendarView = document.getElementById('calendarView');
+            const sessionsListView = document.getElementById('sessionsListView');
+            
+            viewOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    viewOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (this.dataset.view === 'calendar') {
+                        calendarView.style.display = 'block';
+                        sessionsListView.style.display = 'none';
+                    } else {
+                        calendarView.style.display = 'none';
+                        sessionsListView.style.display = 'grid';
+                    }
+                });
+            });
+            
+            // Calendar navigation
+            document.getElementById('prevMonth').addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            document.getElementById('nextMonth').addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            document.getElementById('todayBtn').addEventListener('click', function() {
+                currentDate = new Date();
+                currentMonth = currentDate.getMonth();
+                currentYear = currentDate.getFullYear();
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            // Modal functionality
+            const createSessionBtn = document.getElementById('createSessionBtn');
+            const createSessionModal = document.getElementById('createSessionModal');
+            const editSessionModal = document.getElementById('editSessionModal');
+            const sessionDetailsModal = document.getElementById('sessionDetailsModal');
+            const feedbackModal = document.getElementById('feedbackModal');
+            const deleteSessionModal = document.getElementById('deleteSessionModal');
+            const daySessionsModal = document.getElementById('daySessionsModal');
+            
+            const closeModalBtns = document.querySelectorAll('.close-modal');
+            const cancelSessionBtn = document.getElementById('cancelSession');
+            const cancelEditSessionBtn = document.getElementById('cancelEditSession');
+            const closeSessionDetailsBtn = document.getElementById('closeSessionDetails');
+            const cancelFeedbackBtn = document.getElementById('cancelFeedback');
+            const cancelDeleteBtn = document.getElementById('cancelDelete');
+            const closeDaySessionsBtn = document.getElementById('closeDaySessions');
+            
+            const sessionForm = document.getElementById('sessionForm');
+            const editSessionForm = document.getElementById('editSessionForm');
+            const feedbackForm = document.getElementById('feedbackForm');
+            
+            createSessionBtn.addEventListener('click', function() {
+                createSessionModal.style.display = 'flex';
+                // Set default date to today
+                document.getElementById('sessionDate').valueAsDate = new Date();
+            });
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                });
+            });
+            
+            cancelSessionBtn.addEventListener('click', function() {
+                createSessionModal.style.display = 'none';
+            });
+            
+            cancelEditSessionBtn.addEventListener('click', function() {
+                editSessionModal.style.display = 'none';
+            });
+            
+            closeSessionDetailsBtn.addEventListener('click', function() {
+                sessionDetailsModal.style.display = 'none';
+            });
+            
+            cancelFeedbackBtn.addEventListener('click', function() {
+                feedbackModal.style.display = 'none';
+            });
+            
+            cancelDeleteBtn.addEventListener('click', function() {
+                deleteSessionModal.style.display = 'none';
+            });
+            
+            closeDaySessionsBtn.addEventListener('click', function() {
+                daySessionsModal.style.display = 'none';
+            });
+            
+            sessionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newSession = {
+                    id: sessions.length > 0 ? Math.max(...sessions.map(s => s.id)) + 1 : 1,
+                    title: document.getElementById('sessionTitle').value,
+                    date: document.getElementById('sessionDate').value,
+                    time: document.getElementById('sessionTime').value,
+                    duration: parseInt(document.getElementById('sessionDuration').value),
+                    batch: document.getElementById('sessionBatch').value,
+                    location: document.getElementById('sessionLocation').value,
+                    description: document.getElementById('sessionDescription').value,
+                    status: "upcoming"
+                };
+                
+                sessions.push(newSession);
+                renderCalendar(currentMonth, currentYear);
+                renderSessionsList();
+                
+                swal('Session created successfully!');
+                createSessionModal.style.display = 'none';
+                sessionForm.reset();
+            });
+            
+            editSessionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const sessionId = parseInt(document.getElementById('editSessionId').value);
+                const sessionIndex = sessions.findIndex(s => s.id === sessionId);
+                
+                if (sessionIndex !== -1) {
+                    sessions[sessionIndex] = {
+                        ...sessions[sessionIndex],
+                        title: document.getElementById('editSessionTitle').value,
+                        date: document.getElementById('editSessionDate').value,
+                        time: document.getElementById('editSessionTime').value,
+                        duration: parseInt(document.getElementById('editSessionDuration').value),
+                        batch: document.getElementById('editSessionBatch').value,
+                        location: document.getElementById('editSessionLocation').value,
+                        description: document.getElementById('editSessionDescription').value
+                    };
+                    
+                    renderCalendar(currentMonth, currentYear);
+                    renderSessionsList();
+                    
+                    swal('Session updated successfully!');
+                    editSessionModal.style.display = 'none';
+                }
+            });
+            
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const sessionId = parseInt(document.getElementById('feedbackSessionId').value);
+                
+                swal('Feedback submitted successfully!');
+                feedbackModal.style.display = 'none';
+                feedbackForm.reset();
+            });
+            
+            document.getElementById('confirmDelete').addEventListener('click', function() {
+                const sessionId = parseInt(this.dataset.sessionId);
+                const sessionIndex = sessions.findIndex(s => s.id === sessionId);
+                
+                if (sessionIndex !== -1) {
+                    sessions.splice(sessionIndex, 1);
+                    renderCalendar(currentMonth, currentYear);
+                    renderSessionsList();
+                    
+                    swal('Session deleted successfully!');
+                    deleteSessionModal.style.display = 'none';
+                }
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // Toggle active class for sidebar menu items
+            const menuItems = document.querySelectorAll('.sidebar-menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (!this.querySelector('a')) {
+                        menuItems.forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Render calendar
+        function renderCalendar(month, year) {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+            
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const dayDate = new Date(year, month, day);
+                const dateString = dayDate.toISOString().split('T')[0];
+                
+                // Check if this is today
+                if (dayDate.toDateString() === today.toDateString()) {
+                    dayElement.classList.add('current');
+                }
+                
+                // Check if this day has sessions
+                const daySessions = sessions.filter(s => s.date === dateString);
+                if (daySessions.length > 0) {
+                    dayElement.classList.add('has-sessions');
+                }
+                
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+                
+                // Add session dots
+                daySessions.forEach(session => {
+                    const sessionDot = document.createElement('div');
+                    sessionDot.className = `session-dot ${session.status}`;
+                    dayElement.appendChild(sessionDot);
+                });
+                
+                // Add click event to show day sessions
+                dayElement.addEventListener('click', function() {
+                    showDaySessions(dateString, day, month, year);
+                });
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        // Render sessions list
+        function renderSessionsList() {
+            const sessionsList = document.getElementById('sessionsListView');
+            sessionsList.innerHTML = '';
+            
+            // Sort sessions by date and time
+            const sortedSessions = [...sessions].sort((a, b) => {
+                const dateA = new Date(`${a.date}T${a.time}`);
+                const dateB = new Date(`${b.date}T${b.time}`);
+                return dateB - dateA;
+            });
+            
+            sortedSessions.forEach(session => {
+                const sessionCard = document.createElement('div');
+                sessionCard.className = 'session-card';
+                
+                const sessionDate = new Date(session.date);
+                const formattedDate = sessionDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                const batchNames = {
+                    'batch-a': 'Batch A (15 students)',
+                    'batch-b': 'Batch B (8 students)',
+                    'batch-c': 'Batch C (12 students)',
+                    'all': 'All Batches'
+                };
+                
+                sessionCard.innerHTML = `
+                    <div class="session-header">
+                        <div class="session-title">${session.title}</div>
+                        <div class="session-status status-${session.status}">${session.status.charAt(0).toUpperCase() + session.status.slice(1)}</div>
+                    </div>
+                    <div class="session-details">
+                        <div class="session-detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>${formattedDate}</span>
+                        </div>
+                        <div class="session-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>${formatTime(session.time)} - ${calculateEndTime(session.time, session.duration)}</span>
+                        </div>
+                        <div class="session-detail">
+                            <i class="fas fa-users"></i>
+                            <span>${batchNames[session.batch]}</span>
+                        </div>
+                        <div class="session-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${session.location}</span>
+                        </div>
+                    </div>
+                    <div class="session-actions">
+                        ${session.status === 'upcoming' ? 
+                            `<button class="btn btn-primary edit-session" data-id="${session.id}">Edit</button>
+                             <button class="btn btn-success start-session" data-id="${session.id}">Start Session</button>` : 
+                         session.status === 'completed' ? 
+                            `<button class="btn btn-primary view-details" data-id="${session.id}">View Details</button>
+                             <button class="btn btn-secondary give-feedback" data-id="${session.id}">Feedback</button>` : 
+                         session.status === 'cancelled' ? 
+                            `<button class="btn btn-primary reschedule-session" data-id="${session.id}">Reschedule</button>
+                             <button class="btn btn-danger delete-session" data-id="${session.id}">Delete</button>` : ''}
+                    </div>
+                `;
+                
+                sessionsList.appendChild(sessionCard);
+            });
+            
+            // Add event listeners to session action buttons
+            document.querySelectorAll('.edit-session').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    openEditSessionModal(sessionId);
+                });
+            });
+            
+            document.querySelectorAll('.start-session').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    swal('Session started!', 'You can now begin your session with students.', 'success');
+                });
+            });
+            
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    openSessionDetailsModal(sessionId);
+                });
+            });
+            
+            document.querySelectorAll('.give-feedback').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    openFeedbackModal(sessionId);
+                });
+            });
+            
+            document.querySelectorAll('.reschedule-session').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    openEditSessionModal(sessionId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-session').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sessionId = parseInt(this.dataset.id);
+                    openDeleteSessionModal(sessionId);
+                });
+            });
+        }
+
+        // Show sessions for a specific day
+        function showDaySessions(dateString, day, month, year) {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            
+            document.getElementById('modalDate').textContent = `${monthNames[month]} ${day}, ${year}`;
+            
+            const daySessions = sessions.filter(s => s.date === dateString);
+            const daySessionsList = document.getElementById('daySessionsList');
+            daySessionsList.innerHTML = '';
+            
+            if (daySessions.length === 0) {
+                daySessionsList.innerHTML = '<p>No sessions scheduled for this day.</p>';
+            } else {
+                daySessions.forEach(session => {
+                    const sessionElement = document.createElement('div');
+                    sessionElement.className = `day-session ${session.status}`;
+                    sessionElement.innerHTML = `
+                        <strong>${formatTime(session.time)}</strong> - ${session.title} 
+                        <span class="session-status status-${session.status}">${session.status.charAt(0).toUpperCase() + session.status.slice(1)}</span>
+                    `;
+                    daySessionsList.appendChild(sessionElement);
+                });
+            }
+            
+            document.getElementById('daySessionsModal').style.display = 'flex';
+        }
+
+        // Open edit session modal
+        function openEditSessionModal(sessionId) {
+            const session = sessions.find(s => s.id === sessionId);
+            if (session) {
+                document.getElementById('editSessionId').value = session.id;
+                document.getElementById('editSessionTitle').value = session.title;
+                document.getElementById('editSessionDate').value = session.date;
+                document.getElementById('editSessionTime').value = session.time;
+                document.getElementById('editSessionDuration').value = session.duration;
+                document.getElementById('editSessionBatch').value = session.batch;
+                document.getElementById('editSessionLocation').value = session.location;
+                document.getElementById('editSessionDescription').value = session.description;
+                
+                document.getElementById('editSessionModal').style.display = 'flex';
+            }
+        }
+
+        // Open session details modal
+        function openSessionDetailsModal(sessionId) {
+            const session = sessions.find(s => s.id === sessionId);
+            if (session) {
+                const sessionDate = new Date(session.date);
+                const formattedDate = sessionDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                const batchNames = {
+                    'batch-a': 'Batch A - Computer Science',
+                    'batch-b': 'Batch B - Information Technology',
+                    'batch-c': 'Batch C - Electronics',
+                    'all': 'All Batches'
+                };
+                
+                document.getElementById('detailsSessionTitle').textContent = session.title;
+                document.getElementById('detailsSessionDate').textContent = formattedDate;
+                document.getElementById('detailsSessionTime').textContent = `${formatTime(session.time)} - ${calculateEndTime(session.time, session.duration)}`;
+                document.getElementById('detailsSessionBatch').textContent = batchNames[session.batch];
+                document.getElementById('detailsSessionLocation').textContent = session.location;
+                document.getElementById('detailsSessionDescription').textContent = session.description;
+                
+                document.getElementById('sessionDetailsModal').style.display = 'flex';
+            }
+        }
+
+        // Open feedback modal
+        function openFeedbackModal(sessionId) {
+            document.getElementById('feedbackSessionId').value = sessionId;
+            document.getElementById('feedbackModal').style.display = 'flex';
+        }
+
+        // Open delete session modal
+        function openDeleteSessionModal(sessionId) {
+            document.getElementById('confirmDelete').dataset.sessionId = sessionId;
+            document.getElementById('deleteSessionModal').style.display = 'flex';
+        }
+
+        // Helper function to format time
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const formattedHour = hour % 12 || 12;
+            return `${formattedHour}:${minutes} ${ampm}`;
+        }
+
+        // Helper function to calculate end time
+        function calculateEndTime(startTime, duration) {
+            const [hours, minutes] = startTime.split(':');
+            const startDate = new Date();
+            startDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            const endDate = new Date(startDate.getTime() + duration * 60000);
+            
+            const endHours = endDate.getHours();
+            const endMinutes = endDate.getMinutes().toString().padStart(2, '0');
+            const ampm = endHours >= 12 ? 'PM' : 'AM';
+            const formattedHour = endHours % 12 || 12;
+            
+            return `${formattedHour}:${endMinutes} ${ampm}`;
+        }
+    </script>
+</body>
+</html>

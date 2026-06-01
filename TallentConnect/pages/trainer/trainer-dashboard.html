@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Trainer Dashboard</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .student-item,
+        .session-item,
+        .feedback-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-item:last-child,
+        .session-item:last-child,
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name,
+        .session-title,
+        .feedback-student {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-name img,
+        .feedback-student img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .student-details,
+        .session-details,
+        .feedback-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .session-details,
+        .feedback-details {
+            justify-content: flex-start;
+        }
+
+        .session-details i,
+        .feedback-details i {
+            margin-right: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-needs-work {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+
+        .status-improving {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-ready {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2d3748;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>TalentConnect Trainer</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="User">
+            <span>Sarah Johnson</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/pages/trainer/trainer-dashboard.html"><i class="fas fa-home"></i>
+                        Dashboard</a></li>
+                <li><a href="/pages/trainer/student-analytics.html"><i class="fas fa-user-graduate"></i> Student
+                        Analytics</a></li>
+                <li><a href="/pages/trainer/session-management.html"><i class="fas fa-calendar-alt"></i> Session
+                        Management</a></li>
+                <li><a href="/pages/trainer/assignments.html"><i class="fas fa-clipboard-check"></i> Assignments</a>
+                </li>
+                <li><a href="/pages/trainer/mock-interviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a>
+                </li>
+                <li><a href="/pages/trainer/performance-tracking.html"><i class="fas fa-chart-line"></i> Performance
+                        Tracking</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Payments</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Ask a Question</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/trainer/logout.html" ><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Trainer Dashboard</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Hello, Professor Johnson!</h2>
+                    <p>You have 5 mock interviews scheduled today and 3 pending assignments to review.</p>
+                </div>
+                <button class="btn" id="viewScheduleBtn">View Schedule</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Students</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Across 3 batches</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg. Skill Progress</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">68%</div>
+                    <div class="stat-label">Since last month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Mock Interviews</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Completed this month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Intervention Needed</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Students struggling</div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Students Needing Attention -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Students Needing Attention</h3>
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                                Michael Chen
+                            </div>
+                            <div class="student-details">
+                                <span>Weak in Communication</span>
+                                <span class="status-badge status-needs-work">Needs Work</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                                Emily Rodriguez
+                            </div>
+                            <div class="student-details">
+                                <span>Struggling with Algorithms</span>
+                                <span class="status-badge status-needs-work">Needs Work</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                David Wilson
+                            </div>
+                            <div class="student-details">
+                                <span>Low assignment submission rate</span>
+                                <span class="status-badge status-improving">Improving</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewAllStudentsBtn">View All Students</button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Sessions -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Today's Sessions</h3>
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="session-item">
+                            <div class="session-title">Aptitude Training</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> 10:00 AM - 11:30 AM
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">Mock Interviews (Batch A)</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> 1:00 PM - 3:00 PM
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">Technical Workshop</div>
+                            <div class="session-details">
+                                <i class="fas fa-clock"></i> 4:00 PM - 5:30 PM
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-schedule" id="scheduleSessionBtn">Schedule New Session</button>
+                    </div>
+                </div>
+
+                <!-- Recent Feedback -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Recent Feedback</h3>
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="feedback-item">
+                            <div class="feedback-student">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                Sophia Martinez
+                            </div>
+                            <div class="feedback-details">
+                                <i class="fas fa-microphone"></i> Mock Interview - Technical Skills
+                                <span class="status-badge status-ready">Ready</span>
+                            </div>
+                        </div>
+                        <div class="feedback-item">
+                            <div class="feedback-student">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&5" alt="Student">
+                                James Thompson
+                            </div>
+                            <div class="feedback-details">
+                                <i class="fas fa-code"></i> Coding Challenge - Python
+                                <span class="status-badge status-improving">Improving</span>
+                            </div>
+                        </div>
+                        <div class="feedback-item">
+                            <div class="feedback-student">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&6" alt="Student">
+                                Olivia Parker
+                            </div>
+                            <div class="feedback-details">
+                                <i class="fas fa-file-alt"></i> Resume Review
+                                <span class="status-badge status-ready">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="provideFeedbackBtn">Provide Feedback</button>
+                    </div>
+                </div>
+
+                <!-- Batch Performance -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Batch Performance</h3>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                Batch A - Computer Science
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Batch B - IT
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 72%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Batch C - ECE
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="detailedReportsBtn">Detailed Reports</button>
+                    </div>
+                </div>
+
+                <!-- Assignment Submissions -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Pending Assessments</h3>
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                Aptitude Test - Batch B
+                            </div>
+                            <div class="student-details">
+                                <span>12/20 Submitted</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Coding Challenge - Python
+                            </div>
+                            <div class="student-details">
+                                <span>18/25 Submitted</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Communication Assignment
+                            </div>
+                            <div class="student-details">
+                                <span>8/15 Submitted</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 53%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="reviewSubmissionsBtn">Review Submissions</button>
+                    </div>
+                </div>
+
+                <!-- Skill Gap Analysis -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Skill Gap Analysis</h3>
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                Problem Solving
+                            </div>
+                            <div class="student-details">
+                                <span>35% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Communication
+                            </div>
+                            <div class="student-details">
+                                <span>42% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Technical Knowledge
+                            </div>
+                            <div class="student-details">
+                                <span>28% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 28%; background: #d69e2e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Resume Building
+                            </div>
+                            <div class="student-details">
+                                <span>20% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%; background: #38a169;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewFullReportBtn">View Full Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- View Schedule Modal -->
+    <div class="modal" id="viewScheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Today's Schedule</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="session-item">
+                    <div class="session-title">Aptitude Training</div>
+                    <div class="session-details">
+                        <i class="fas fa-clock"></i> 10:00 AM - 11:30 AM
+                    </div>
+                    <div class="session-details">
+                        <i class="fas fa-users"></i> Batch A & B
+                    </div>
+                </div>
+                <div class="session-item">
+                    <div class="session-title">Mock Interviews (Batch A)</div>
+                    <div class="session-details">
+                        <i class="fas fa-clock"></i> 1:00 PM - 3:00 PM
+                    </div>
+                    <div class="session-details">
+                        <i class="fas fa-map-marker-alt"></i> Conference Room 2
+                    </div>
+                </div>
+                <div class="session-item">
+                    <div class="session-title">Technical Workshop</div>
+                    <div class="session-details">
+                        <i class="fas fa-clock"></i> 4:00 PM - 5:30 PM
+                    </div>
+                    <div class="session-details">
+                        <i class="fas fa-users"></i> All Batches
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Session Modal -->
+    <div class="modal" id="scheduleSessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule New Session</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sessionForm">
+                    <div class="form-group">
+                        <label for="sessionTitle">Session Title</label>
+                        <input type="text" id="sessionTitle" class="form-control" placeholder="Enter session title"
+                            required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sessionDate">Date</label>
+                            <input type="date" id="sessionDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionTime">Time</label>
+                            <input type="time" id="sessionTime" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sessionDuration">Duration (minutes)</label>
+                            <input type="number" id="sessionDuration" class="form-control" min="15" max="240" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionType">Session Type</label>
+                            <select id="sessionType" class="form-control" required>
+                                <option value="">Select type</option>
+                                <option value="lecture">Lecture</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="mock-interview">Mock Interview</option>
+                                <option value="assessment">Assessment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionBatches">Batches</label>
+                        <select id="sessionBatches" class="form-control" multiple required>
+                            <option value="batch-a">Batch A - Computer Science</option>
+                            <option value="batch-b">Batch B - IT</option>
+                            <option value="batch-c">Batch C - ECE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionDescription">Description</label>
+                        <textarea id="sessionDescription" class="form-control"
+                            placeholder="Enter session description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Cancel</button>
+                <button class="btn btn-primary" id="saveSessionBtn">Schedule Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provide Feedback Modal -->
+    <div class="modal" id="provideFeedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Provide Feedback</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="feedbackStudent">Student</label>
+                        <select id="feedbackStudent" class="form-control" required>
+                            <option value="">Select student</option>
+                            <option value="michael-chen">Michael Chen</option>
+                            <option value="emily-rodriguez">Emily Rodriguez</option>
+                            <option value="david-wilson">David Wilson</option>
+                            <option value="sophia-martinez">Sophia Martinez</option>
+                            <option value="james-thompson">James Thompson</option>
+                            <option value="olivia-parker">Olivia Parker</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackType">Feedback Type</label>
+                        <select id="feedbackType" class="form-control" required>
+                            <option value="">Select type</option>
+                            <option value="mock-interview">Mock Interview</option>
+                            <option value="assignment">Assignment</option>
+                            <option value="coding-challenge">Coding Challenge</option>
+                            <option value="resume-review">Resume Review</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackScore">Score (1-10)</label>
+                        <input type="number" id="feedbackScore" class="form-control" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackStrengths">Strengths</label>
+                        <textarea id="feedbackStrengths" class="form-control"
+                            placeholder="List the student's strengths"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackImprovements">Areas for Improvement</label>
+                        <textarea id="feedbackImprovements" class="form-control"
+                            placeholder="List areas where the student can improve"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackComments">Additional Comments</label>
+                        <textarea id="feedbackComments" class="form-control"
+                            placeholder="Any additional comments"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Cancel</button>
+                <button class="btn btn-primary" id="saveFeedbackBtn">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Submissions Modal -->
+    <div class="modal" id="reviewSubmissionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Review Assignment Submissions</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="assignmentSelect">Select Assignment</label>
+                    <select id="assignmentSelect" class="form-control">
+                        <option value="aptitude-test">Aptitude Test - Batch B</option>
+                        <option value="coding-challenge">Coding Challenge - Python</option>
+                        <option value="communication-assignment">Communication Assignment</option>
+                    </select>
+                </div>
+
+                <div id="submissionList">
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male&7" alt="Student">
+                            Alex Johnson
+                        </div>
+                        <div class="student-details">
+                            <span>Submitted: 2 days ago</span>
+                            <span class="status-badge status-ready">Pending Review</span>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female&8" alt="Student">
+                            Maria Garcia
+                        </div>
+                        <div class="student-details">
+                            <span>Submitted: 1 day ago</span>
+                            <span class="status-badge status-ready">Pending Review</span>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male&9" alt="Student">
+                            Robert Smith
+                        </div>
+                        <div class="student-details">
+                            <span>Submitted: 3 days ago</span>
+                            <span class="status-badge status-improving">Partially Reviewed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Close</button>
+                <button class="btn btn-primary" id="gradeSubmissionsBtn">Grade Submissions</button>
+            </div>
+        </div>
+    </div>
+    <!-- View All Students Modal -->
+    <div class="modal" id="viewAllStudentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>All Students</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-filter" style="margin-bottom: 20px;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                    <select class="form-control" style="width: 150px;">
+                        <option>All Batches</option>
+                        <option>Batch A</option>
+                        <option>Batch B</option>
+                        <option>Batch C</option>
+                    </select>
+                </div>
+
+                <div class="student-list">
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                            Michael Chen
+                        </div>
+                        <div class="student-details">
+                            <span>Batch A - Computer Science</span>
+                            <span class="status-badge status-needs-work">Needs Work</span>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                            Emily Rodriguez
+                        </div>
+                        <div class="student-details">
+                            <span>Batch B - IT</span>
+                            <span class="status-badge status-ready">Ready</span>
+                        </div>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-name">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                            David Wilson
+                        </div>
+                        <div class="student-details">
+                            <span>Batch C - ECE</span>
+                            <span class="status-badge status-improving">Improving</span>
+                        </div>
+                    </div>
+                    <!-- Add more students as needed -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Close</button>
+                <button class="btn btn-primary" id="exportStudentsBtn">Export List</button>
+            </div>
+        </div>
+    </div>
+    <!-- Detailed Reports Modal -->
+    <div class="modal" id="detailedReportsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Generate Detailed Reports</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reportsForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" class="form-control" required>
+                            <option value="">Select report type</option>
+                            <option value="batch-performance">Batch Performance</option>
+                            <option value="student-progress">Individual Student Progress</option>
+                            <option value="skill-analysis">Skill Gap Analysis</option>
+                            <option value="attendance">Attendance Report</option>
+                            <option value="assignment">Assignment Performance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportBatch">Batch</label>
+                            <select id="reportBatch" class="form-control">
+                                <option value="all">All Batches</option>
+                                <option value="batch-a">Batch A - Computer Science</option>
+                                <option value="batch-b">Batch B - IT</option>
+                                <option value="batch-c">Batch C - ECE</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportStudent">Student (Optional)</label>
+                            <select id="reportStudent" class="form-control">
+                                <option value="">All Students</option>
+                                <option value="michael-chen">Michael Chen</option>
+                                <option value="emily-rodriguez">Emily Rodriguez</option>
+                                <option value="david-wilson">David Wilson</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportStartDate">Start Date</label>
+                            <input type="date" id="reportStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportEndDate">End Date</label>
+                            <input type="date" id="reportEndDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportFormat">Output Format</label>
+                        <div style="display: flex; gap: 15px; margin-top: 8px;">
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="format" value="pdf" checked> PDF
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="format" value="excel"> Excel
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="format" value="csv"> CSV
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportSections">Include Sections</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="scores" checked> Test Scores
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="attendance" checked> Attendance
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="assignments"> Assignment Performance
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="skills"> Skill Progress
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="feedback"> Trainer Feedback
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="checkbox" name="sections" value="comparison"> Batch Comparison
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Cancel</button>
+                <button class="btn btn-primary" id="generateReportBtn">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Full Report Modal -->
+    <div class="modal" id="viewFullReportModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Skill Gap Analysis - Full Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="skillBatchFilter">Filter by Batch</label>
+                    <select id="skillBatchFilter" class="form-control">
+                        <option value="all">All Batches</option>
+                        <option value="batch-a">Batch A - Computer Science</option>
+                        <option value="batch-b">Batch B - IT</option>
+                        <option value="batch-c">Batch C - ECE</option>
+                    </select>
+                </div>
+
+                <div class="skill-categories">
+                    <div class="skill-category">
+                        <h4 style="margin-bottom: 15px;">Technical Skills</h4>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Problem Solving
+                            </div>
+                            <div class="student-details">
+                                <span>35% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Programming Concepts
+                            </div>
+                            <div class="student-details">
+                                <span>28% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 28%; background: #d69e2e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Data Structures
+                            </div>
+                            <div class="student-details">
+                                <span>45% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category" style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px;">Soft Skills</h4>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Communication
+                            </div>
+                            <div class="student-details">
+                                <span>42% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Teamwork
+                            </div>
+                            <div class="student-details">
+                                <span>25% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%; background: #d69e2e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Time Management
+                            </div>
+                            <div class="student-details">
+                                <span>38% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 38%; background: #e53e3e;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category" style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px;">Interview Skills</h4>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Resume Building
+                            </div>
+                            <div class="student-details">
+                                <span>20% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%; background: #38a169;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Technical Interview
+                            </div>
+                            <div class="student-details">
+                                <span>32% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 32%; background: #d69e2e;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                HR Interview
+                            </div>
+                            <div class="student-details">
+                                <span>28% of students need improvement</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 28%; background: #d69e2e;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <h4>Recommendations</h4>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Focus on improving Data Structures understanding across all batches</li>
+                        <li>Conduct communication workshops for Batch C</li>
+                        <li>Provide additional practice problems for Problem Solving</li>
+                        <li>Schedule one-on-one sessions for students struggling with Technical Interviews</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel close-modal">Close</button>
+                <button class="btn btn-primary" id="exportSkillReportBtn">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+
+        // Function to open modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        // Function to close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Event listeners for opening modals
+        document.getElementById('viewScheduleBtn').addEventListener('click', () => openModal('viewScheduleModal'));
+        document.getElementById('viewAllStudentsBtn').addEventListener('click', () => openModal('viewAllStudentsModal'));
+        document.getElementById('scheduleSessionBtn').addEventListener('click', () => openModal('scheduleSessionModal'));
+        document.getElementById('provideFeedbackBtn').addEventListener('click', () => openModal('provideFeedbackModal'));
+        document.getElementById('detailedReportsBtn').addEventListener('click', () => openModal('detailedReportsModal'));
+        document.getElementById('reviewSubmissionsBtn').addEventListener('click', () => openModal('reviewSubmissionsModal'));
+        document.getElementById('viewFullReportBtn').addEventListener('click', () => openModal('viewFullReportModal'));
+
+        // Event listeners for closing modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const modal = this.closest('.modal');
+                closeModal(modal.id);
+            });
+        });
+
+        // Close modal when clicking outside of it
+        modals.forEach(modal => {
+            modal.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal(this.id);
+                }
+            });
+        });
+        // ----------------------------------------------------
+        // Add new event listeners for form submissions
+        document.getElementById('generateReportBtn').addEventListener('click', function () {
+            const form = document.getElementById('reportsForm');
+            if (form.checkValidity()) {
+                swal('Success!', 'Report is being generated. You will receive a notification when it\'s ready.', 'success');
+                closeModal('detailedReportsModal');
+                form.reset();
+            } else {
+                swal('Error', 'Please fill in all required fields.', 'error');
+            }
+        });
+
+        document.getElementById('exportStudentsBtn').addEventListener('click', function () {
+            swal('Success!', 'Student list exported successfully.', 'success');
+            closeModal('viewAllStudentsModal');
+            form.reset();
+        });
+
+        document.getElementById('exportSkillReportBtn').addEventListener('click', function () {
+            swal('Success!', 'Skill gap analysis report exported successfully.', 'success');
+            closeModal('viewFullReportModal');
+            form.reset();
+        });
+        // ------------------------------------
+
+
+        // Form submission handlers
+        document.getElementById('saveSessionBtn').addEventListener('click', function () {
+            const form = document.getElementById('sessionForm');
+            if (form.checkValidity()) {
+                swal('Success!', 'Session has been scheduled successfully.', 'success');
+                closeModal('scheduleSessionModal');
+                form.reset();
+            } else {
+                swal('Error', 'Please fill in all required fields.', 'error');
+            }
+        });
+
+        document.getElementById('saveFeedbackBtn').addEventListener('click', function () {
+            const form = document.getElementById('feedbackForm');
+            if (form.checkValidity()) {
+                swal('Success!', 'Feedback has been submitted successfully.', 'success');
+                closeModal('provideFeedbackModal');
+                form.reset();
+            } else {
+                swal('Error', 'Please fill in all required fields.', 'error');
+            }
+        });
+
+        document.getElementById('gradeSubmissionsBtn').addEventListener('click', function () {
+            swal('Grading Interface', 'This would open the grading interface for the selected assignment.');
+            closeModal('reviewSubmissionsModal');
+            form.reset();
+
+        });
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

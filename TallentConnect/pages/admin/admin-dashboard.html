@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Admin Dashboard</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .student-item,
+        .registration-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-item:last-child,
+        .registration-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .student-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-details i {
+            margin-right: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ed8c00;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .badge-warning {
+            background: #fff8e1;
+            color: #ffa000;
+        }
+
+        .badge-danger {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-user-cog"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="exportDataBtn"><i class="fas fa-download"></i> Export Data</button>
+                    <button class="btn btn-success" id="importStudentsBtn"><i class="fas fa-upload"></i> Import Students</button>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Welcome, Administrator!</h2>
+                    <p>You have <span id="pendingCount">12</span> pending registrations and <span id="verificationCount">5</span> students awaiting verification.</p>
+                </div>
+                <button class="btn" id="viewPendingRequestsBtn">View Pending Requests</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Students</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalStudents">1,248</div>
+                    <div class="stat-label">Registered students</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Pending Approvals</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="pendingApprovals">12</div>
+                    <div class="stat-label">Registration requests</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 12%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Suspended Accounts</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="suspendedAccounts">8</div>
+                    <div class="stat-label">Suspended students</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 3%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Profile Completion</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="profileCompletion">78%</div>
+                    <div class="stat-label">Average completion rate</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Pending Approvals Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Pending Approvals</h3>
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="card-body" id="pendingApprovalsList">
+                        <!-- Pending approvals will be populated here -->
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewAllRequestsBtn">View All Requests</button>
+                    </div>
+                </div>
+
+                <!-- Student Management Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Student Management</h3>
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="card-body" id="studentManagementList">
+                        <!-- Student management items will be populated here -->
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="manageAllStudentsBtn">Manage All Students</button>
+                    </div>
+                </div>
+
+                <!-- Bulk Operations Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Bulk Operations</h3>
+                        <i class="fas fa-file-import"></i>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <button class="btn btn-primary" id="exportCsvBtn"><i class="fas fa-download"></i> Export Student Data (CSV)</button>
+                            <button class="btn btn-primary" id="exportExcelBtn"><i class="fas fa-download"></i> Export Student Data (Excel)</button>
+                            <button class="btn btn-success" id="importStudentsModalBtn"><i class="fas fa-upload"></i> Import Students (CSV/Excel)</button>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="downloadTemplateBtn">Download Template</button>
+                    </div>
+                </div>
+
+                <!-- Student Activity Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Student Activity</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">Login Activity</div>
+                                <div class="student-details">Last 7 days</div>
+                            </div>
+                            <span class="badge badge-info">1,402 logins</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">Applications Submitted</div>
+                                <div class="student-details">Last 7 days</div>
+                            </div>
+                            <span class="badge badge-info">327 applications</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">Profile Completion</div>
+                                <div class="student-details">Average across students</div>
+                            </div>
+                            <span class="badge badge-success">78%</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">Suspended Accounts</div>
+                                <div class="student-details">Currently active</div>
+                            </div>
+                            <span class="badge badge-danger">8 accounts</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="viewDetailedReportsBtn">View Detailed Reports</button>
+                    </div>
+                </div>
+
+                <!-- Recent Suspensions Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Recent Suspensions</h3>
+                        <i class="fas fa-user-slash"></i>
+                    </div>
+                    <div class="card-body" id="recentSuspensionsList">
+                        <!-- Recent suspensions will be populated here -->
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="manageSuspensionsBtn">Manage Suspensions</button>
+                    </div>
+                </div>
+
+                <!-- Profile Completion Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Profile Completion Status</h3>
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">0-25% Complete</div>
+                                <div class="student-details">Needs attention</div>
+                            </div>
+                            <span class="badge badge-danger">42 students</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">26-50% Complete</div>
+                                <div class="student-details">Partial profiles</div>
+                            </div>
+                            <span class="badge badge-warning">87 students</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">51-75% Complete</div>
+                                <div class="student-details">Almost there</div>
+                            </div>
+                            <span class="badge badge-info">203 students</span>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-info">
+                                <div class="student-name">76-100% Complete</div>
+                                <div class="student-details">Complete profiles</div>
+                            </div>
+                            <span class="badge badge-success">916 students</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="sendRemindersBtn">Send Reminders</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Export Data Modal -->
+    <div class="modal" id="exportDataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Data</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="exportDataType">Data Type</label>
+                    <select class="form-control" id="exportDataType">
+                        <option value="students">Student Data</option>
+                        <option value="companies">Company Data</option>
+                        <option value="applications">Application Data</option>
+                        <option value="all">All Data</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exportFormat">Format</label>
+                    <select class="form-control" id="exportFormat">
+                        <option value="csv">CSV</option>
+                        <option value="excel">Excel</option>
+                        <option value="json">JSON</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exportDateRange">Date Range</label>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" class="form-control" id="exportStartDate">
+                        </div>
+                        <div class="form-group">
+                            <input type="date" class="form-control" id="exportEndDate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelExportBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmExportBtn">Export Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Students Modal -->
+    <div class="modal" id="importStudentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Students</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="importFile">Select File</label>
+                    <input type="file" class="form-control" id="importFile" accept=".csv,.xlsx,.xls">
+                    <small>Supported formats: CSV, Excel (.xlsx, .xls)</small>
+                </div>
+                <div class="form-group">
+                    <label for="importAction">Import Action</label>
+                    <select class="form-control" id="importAction">
+                        <option value="add">Add New Students Only</option>
+                        <option value="update">Update Existing Students</option>
+                        <option value="replace">Replace All Students</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="sendWelcomeEmail"> Send welcome email to new students
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelImportBtn">Cancel</button>
+                <button class="btn btn-success" id="confirmImportBtn">Import Students</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Details Modal -->
+    <div class="modal" id="studentDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" class="form-control" id="studentName">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email</label>
+                        <input type="email" class="form-control" id="studentEmail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentPhone">Phone</label>
+                        <input type="tel" class="form-control" id="studentPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDepartment">Department</label>
+                        <input type="text" class="form-control" id="studentDepartment">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentYear">Year</label>
+                        <select class="form-control" id="studentYear">
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentStatus">Status</label>
+                        <select class="form-control" id="studentStatus">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="studentNotes">Notes</label>
+                    <textarea class="form-control" id="studentNotes" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelStudentBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveStudentBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Pending Requests Modal -->
+    <div class="modal" id="allPendingRequestsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Pending Requests</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allPendingRequestsTable">
+                            <!-- All pending requests will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="closeAllRequestsBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Students Modal -->
+    <div class="modal" id="allStudentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Students</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="studentSearch" placeholder="Search students...">
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allStudentsTable">
+                            <!-- All students will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="closeAllStudentsBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Reminders Modal -->
+    <div class="modal" id="sendRemindersModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Profile Completion Reminders</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="reminderType">Reminder Type</label>
+                    <select class="form-control" id="reminderType">
+                        <option value="incomplete">Students with Incomplete Profiles</option>
+                        <option value="partial">Students with Partial Profiles (26-50%)</option>
+                        <option value="almost">Students with Almost Complete Profiles (51-75%)</option>
+                        <option value="all">All Students</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reminderMessage">Message</label>
+                    <textarea class="form-control" id="reminderMessage" rows="4">Dear student, we noticed that your profile is not yet complete. Please take a few minutes to update your profile to increase your chances of getting placed. Complete profiles receive 3x more interview calls!</textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="includeIncompleteStats"> Include statistics about incomplete profiles
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancelRemindersBtn">Cancel</button>
+                <button class="btn btn-primary" id="sendRemindersConfirmBtn">Send Reminders</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const sampleData = {
+            pendingApprovals: [
+                { id: 1, name: "Rahul Sharma", email: "rahul.sharma@example.com", date: "2023-05-15" },
+                { id: 2, name: "Priya Patel", email: "priya.patel@example.com", date: "2023-05-14" },
+                { id: 3, name: "Amit Kumar", email: "amit.kumar@example.com", date: "2023-05-13" },
+                { id: 4, name: "Sneha Gupta", email: "sneha.gupta@example.com", date: "2023-05-12" },
+                { id: 5, name: "Vikram Singh", email: "vikram.singh@example.com", date: "2023-05-11" }
+            ],
+            students: [
+                { id: 1, name: "Neha Gupta", email: "neha.gupta@example.com", department: "Computer Science", status: "active" },
+                { id: 2, name: "Sandeep Mishra", email: "sandeep.mishra@example.com", department: "Electrical Engineering", status: "active" },
+                { id: 3, name: "Anjali Singh", email: "anjali.singh@example.com", department: "Mechanical Engineering", status: "active" },
+                { id: 4, name: "Rajiv Mehta", email: "rajiv.mehta@example.com", department: "Civil Engineering", status: "suspended" },
+                { id: 5, name: "Kavita Reddy", email: "kavita.reddy@example.com", department: "Information Technology", status: "suspended" }
+            ],
+            recentSuspensions: [
+                { id: 4, name: "Rajiv Mehta", email: "rajiv.mehta@example.com", date: "2023-05-10", status: "suspended" },
+                { id: 5, name: "Kavita Reddy", email: "kavita.reddy@example.com", date: "2023-05-08", status: "suspended" },
+                { id: 6, name: "Vikram Singh", email: "vikram.singh@example.com", date: "2023-05-05", status: "warning" }
+            ]
+        };
+
+        // DOM Elements
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const exportDataBtn = document.getElementById('exportDataBtn');
+        const exportDataModal = document.getElementById('exportDataModal');
+        const cancelExportBtn = document.getElementById('cancelExportBtn');
+        const confirmExportBtn = document.getElementById('confirmExportBtn');
+        const importStudentsBtn = document.getElementById('importStudentsBtn');
+        const importStudentsModal = document.getElementById('importStudentsModal');
+        const importStudentsModalBtn = document.getElementById('importStudentsModalBtn');
+        const cancelImportBtn = document.getElementById('cancelImportBtn');
+        const confirmImportBtn = document.getElementById('confirmImportBtn');
+        const viewPendingRequestsBtn = document.getElementById('viewPendingRequestsBtn');
+        const viewAllRequestsBtn = document.getElementById('viewAllRequestsBtn');
+        const allPendingRequestsModal = document.getElementById('allPendingRequestsModal');
+        const closeAllRequestsBtn = document.getElementById('closeAllRequestsBtn');
+        const manageAllStudentsBtn = document.getElementById('manageAllStudentsBtn');
+        const allStudentsModal = document.getElementById('allStudentsModal');
+        const closeAllStudentsBtn = document.getElementById('closeAllStudentsBtn');
+        const sendRemindersBtn = document.getElementById('sendRemindersBtn');
+        const sendRemindersModal = document.getElementById('sendRemindersModal');
+        const cancelRemindersBtn = document.getElementById('cancelRemindersBtn');
+        const sendRemindersConfirmBtn = document.getElementById('sendRemindersConfirmBtn');
+        const studentDetailsModal = document.getElementById('studentDetailsModal');
+        const cancelStudentBtn = document.getElementById('cancelStudentBtn');
+        const saveStudentBtn = document.getElementById('saveStudentBtn');
+        const exportCsvBtn = document.getElementById('exportCsvBtn');
+        const exportExcelBtn = document.getElementById('exportExcelBtn');
+        const downloadTemplateBtn = document.getElementById('downloadTemplateBtn');
+        const viewDetailedReportsBtn = document.getElementById('viewDetailedReportsBtn');
+        const manageSuspensionsBtn = document.getElementById('manageSuspensionsBtn');
+        const pendingApprovalsList = document.getElementById('pendingApprovalsList');
+        const studentManagementList = document.getElementById('studentManagementList');
+        const recentSuspensionsList = document.getElementById('recentSuspensionsList');
+        const allPendingRequestsTable = document.getElementById('allPendingRequestsTable');
+        const allStudentsTable = document.getElementById('allStudentsTable');
+        const studentSearch = document.getElementById('studentSearch');
+
+        // Initialize the dashboard
+        function initDashboard() {
+            // Populate pending approvals
+            populatePendingApprovals();
+            
+            // Populate student management list
+            populateStudentManagement();
+            
+            // Populate recent suspensions
+            populateRecentSuspensions();
+            
+            // Populate all pending requests table
+            populateAllPendingRequests();
+            
+            // Populate all students table
+            populateAllStudents();
+        }
+
+        // Populate pending approvals list
+        function populatePendingApprovals() {
+            pendingApprovalsList.innerHTML = '';
+            sampleData.pendingApprovals.slice(0, 3).forEach(approval => {
+                const item = document.createElement('div');
+                item.className = 'registration-item';
+                item.innerHTML = `
+                    <div class="student-info">
+                        <div class="student-name">${approval.name}</div>
+                        <div class="student-details"><i class="fas fa-envelope"></i> ${approval.email}</div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-success approve-btn" data-id="${approval.id}"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-danger reject-btn" data-id="${approval.id}"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                pendingApprovalsList.appendChild(item);
+            });
+            
+            // Add event listeners to approve/reject buttons
+            document.querySelectorAll('.approve-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    approveRegistration(id);
+                });
+            });
+            
+            document.querySelectorAll('.reject-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    rejectRegistration(id);
+                });
+            });
+        }
+
+        // Populate student management list
+        function populateStudentManagement() {
+            studentManagementList.innerHTML = '';
+            sampleData.students.slice(0, 3).forEach(student => {
+                const item = document.createElement('div');
+                item.className = 'student-item';
+                item.innerHTML = `
+                    <div class="student-info">
+                        <div class="student-name">${student.name}</div>
+                        <div class="student-details"><i class="fas fa-university"></i> ${student.department}</div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary edit-btn" data-id="${student.id}"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-warning suspend-btn" data-id="${student.id}"><i class="fas fa-ban"></i></button>
+                    </div>
+                `;
+                studentManagementList.appendChild(item);
+            });
+            
+            // Add event listeners to edit/suspend buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editStudent(id);
+                });
+            });
+            
+            document.querySelectorAll('.suspend-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    suspendStudent(id);
+                });
+            });
+        }
+
+        // Populate recent suspensions list
+        function populateRecentSuspensions() {
+            recentSuspensionsList.innerHTML = '';
+            sampleData.recentSuspensions.forEach(suspension => {
+                const item = document.createElement('div');
+                item.className = 'student-item';
+                const badgeClass = suspension.status === 'suspended' ? 'badge-danger' : 'badge-warning';
+                const badgeText = suspension.status === 'suspended' ? 'Suspended' : 'Warning Issued';
+                
+                item.innerHTML = `
+                    <div class="student-info">
+                        <div class="student-name">${suspension.name}</div>
+                        <div class="student-details"><i class="fas fa-envelope"></i> ${suspension.email}</div>
+                    </div>
+                    <span class="badge ${badgeClass}">${badgeText}</span>
+                `;
+                recentSuspensionsList.appendChild(item);
+            });
+        }
+
+        // Populate all pending requests table
+        function populateAllPendingRequests() {
+            allPendingRequestsTable.innerHTML = '';
+            sampleData.pendingApprovals.forEach(approval => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${approval.name}</td>
+                    <td>${approval.email}</td>
+                    <td>${approval.date}</td>
+                    <td>
+                        <button class="btn btn-success approve-btn-table" data-id="${approval.id}"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-danger reject-btn-table" data-id="${approval.id}"><i class="fas fa-times"></i></button>
+                    </td>
+                `;
+                allPendingRequestsTable.appendChild(row);
+            });
+            
+            // Add event listeners to table buttons
+            document.querySelectorAll('.approve-btn-table').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    approveRegistration(id);
+                });
+            });
+            
+            document.querySelectorAll('.reject-btn-table').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    rejectRegistration(id);
+                });
+            });
+        }
+
+        // Populate all students table
+        function populateAllStudents() {
+            allStudentsTable.innerHTML = '';
+            sampleData.students.forEach(student => {
+                const row = document.createElement('tr');
+                const statusBadge = student.status === 'active' ? 
+                    '<span class="badge badge-success">Active</span>' : 
+                    '<span class="badge badge-danger">Suspended</span>';
+                
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.department}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button class="btn btn-primary edit-btn-table" data-id="${student.id}"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-warning suspend-btn-table" data-id="${student.id}"><i class="fas fa-ban"></i></button>
+                    </td>
+                `;
+                allStudentsTable.appendChild(row);
+            });
+            
+            // Add event listeners to table buttons
+            document.querySelectorAll('.edit-btn-table').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editStudent(id);
+                });
+            });
+            
+            document.querySelectorAll('.suspend-btn-table').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    suspendStudent(id);
+                });
+            });
+        }
+
+        // Approve registration
+        function approveRegistration(id) {
+            swal({
+                title: "Approve Registration?",
+                text: "This will approve the student registration and send a welcome email.",
+                icon: "warning",
+                buttons: true,
+                dangerMode: false,
+            })
+            .then((willApprove) => {
+                if (willApprove) {
+                    // Remove from pending approvals
+                    const index = sampleData.pendingApprovals.findIndex(item => item.id == id);
+                    if (index !== -1) {
+                        sampleData.pendingApprovals.splice(index, 1);
+                        // Update UI
+                        populatePendingApprovals();
+                        populateAllPendingRequests();
+                        updateStats();
+                        swal("Registration Approved!", "The student has been approved successfully.", "success");
+                    }
+                }
+            });
+        }
+
+        // Reject registration
+        function rejectRegistration(id) {
+            swal({
+                title: "Reject Registration?",
+                text: "This will reject the student registration and notify the student.",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willReject) => {
+                if (willReject) {
+                    // Remove from pending approvals
+                    const index = sampleData.pendingApprovals.findIndex(item => item.id == id);
+                    if (index !== -1) {
+                        sampleData.pendingApprovals.splice(index, 1);
+                        // Update UI
+                        populatePendingApprovals();
+                        populateAllPendingRequests();
+                        updateStats();
+                        swal("Registration Rejected!", "The student registration has been rejected.", "success");
+                    }
+                }
+            });
+        }
+
+        // Edit student
+        function editStudent(id) {
+            const student = sampleData.students.find(item => item.id == id);
+            if (student) {
+                // Populate form with student data
+                document.getElementById('studentName').value = student.name;
+                document.getElementById('studentEmail').value = student.email;
+                document.getElementById('studentPhone').value = "9876543210"; // Sample data
+                document.getElementById('studentDepartment').value = student.department;
+                document.getElementById('studentYear').value = "3"; // Sample data
+                document.getElementById('studentStatus').value = student.status;
+                document.getElementById('studentNotes').value = "Sample notes for student"; // Sample data
+                
+                // Show modal
+                studentDetailsModal.style.display = 'flex';
+                
+                // Set up save button
+                saveStudentBtn.onclick = function() {
+                    // Update student data
+                    student.name = document.getElementById('studentName').value;
+                    student.email = document.getElementById('studentEmail').value;
+                    student.department = document.getElementById('studentDepartment').value;
+                    student.status = document.getElementById('studentStatus').value;
+                    
+                    // Update UI
+                    populateStudentManagement();
+                    populateAllStudents();
+                    updateStats();
+                    
+                    // Close modal
+                    studentDetailsModal.style.display = 'none';
+                    swal("Success!", "Student details updated successfully.", "success");
+                };
+            }
+        }
+
+        // Suspend student
+        function suspendStudent(id) {
+            const student = sampleData.students.find(item => item.id == id);
+            if (student) {
+                swal({
+                    title: "Suspend Student?",
+                    text: `This will suspend ${student.name}'s account. They will not be able to login or apply to jobs.`,
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willSuspend) => {
+                    if (willSuspend) {
+                        // Update student status
+                        student.status = "suspended";
+                        
+                        // Add to recent suspensions if not already there
+                        if (!sampleData.recentSuspensions.find(item => item.id == id)) {
+                            sampleData.recentSuspensions.unshift({
+                                id: student.id,
+                                name: student.name,
+                                email: student.email,
+                                date: new Date().toISOString().split('T')[0],
+                                status: "suspended"
+                            });
+                        }
+                        
+                        // Update UI
+                        populateStudentManagement();
+                        populateAllStudents();
+                        populateRecentSuspensions();
+                        updateStats();
+                        
+                        swal("Student Suspended!", `${student.name}'s account has been suspended.`, "success");
+                    }
+                });
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('pendingCount').textContent = sampleData.pendingApprovals.length;
+            document.getElementById('pendingApprovals').textContent = sampleData.pendingApprovals.length;
+            document.getElementById('suspendedAccounts').textContent = sampleData.students.filter(s => s.status === 'suspended').length;
+        }
+
+        // Event Listeners
+        // Modal open/close functionality
+        exportDataBtn.addEventListener('click', () => {
+            exportDataModal.style.display = 'flex';
+        });
+
+        importStudentsBtn.addEventListener('click', () => {
+            importStudentsModal.style.display = 'flex';
+        });
+
+        importStudentsModalBtn.addEventListener('click', () => {
+            importStudentsModal.style.display = 'flex';
+        });
+
+        viewPendingRequestsBtn.addEventListener('click', () => {
+            allPendingRequestsModal.style.display = 'flex';
+        });
+
+        viewAllRequestsBtn.addEventListener('click', () => {
+            allPendingRequestsModal.style.display = 'flex';
+        });
+
+        manageAllStudentsBtn.addEventListener('click', () => {
+            allStudentsModal.style.display = 'flex';
+        });
+
+        sendRemindersBtn.addEventListener('click', () => {
+            sendRemindersModal.style.display = 'flex';
+        });
+
+        exportCsvBtn.addEventListener('click', () => {
+            swal("Export Started", "Your CSV export has started. You will receive a notification when it's ready.", "info");
+        });
+
+        exportExcelBtn.addEventListener('click', () => {
+            swal("Export Started", "Your Excel export has started. You will receive a notification when it's ready.", "info");
+        });
+
+        downloadTemplateBtn.addEventListener('click', () => {
+            swal("Template Downloaded", "The student import template has been downloaded.", "success");
+        });
+
+        viewDetailedReportsBtn.addEventListener('click', () => {
+            swal("Reports", "Detailed reports are being generated. This may take a few moments.", "info");
+        });
+
+        manageSuspensionsBtn.addEventListener('click', () => {
+            swal("Manage Suspensions", "Redirecting to suspension management page...", "info");
+        });
+
+        // Close modals
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            });
+        });
+
+        cancelExportBtn.addEventListener('click', () => {
+            exportDataModal.style.display = 'none';
+        });
+
+        cancelImportBtn.addEventListener('click', () => {
+            importStudentsModal.style.display = 'none';
+        });
+
+        cancelStudentBtn.addEventListener('click', () => {
+            studentDetailsModal.style.display = 'none';
+        });
+
+        closeAllRequestsBtn.addEventListener('click', () => {
+            allPendingRequestsModal.style.display = 'none';
+        });
+
+        closeAllStudentsBtn.addEventListener('click', () => {
+            allStudentsModal.style.display = 'none';
+        });
+
+        cancelRemindersBtn.addEventListener('click', () => {
+            sendRemindersModal.style.display = 'none';
+        });
+
+        // Confirm actions
+        confirmExportBtn.addEventListener('click', () => {
+            const dataType = document.getElementById('exportDataType').value;
+            const format = document.getElementById('exportFormat').value;
+            const startDate = document.getElementById('exportStartDate').value;
+            const endDate = document.getElementById('exportEndDate').value;
+            
+            swal("Export Started", `Your ${dataType} data in ${format} format is being exported. You will receive a notification when it's ready.`, "info");
+            exportDataModal.style.display = 'none';
+        });
+
+        confirmImportBtn.addEventListener('click', () => {
+            const file = document.getElementById('importFile').files[0];
+            const action = document.getElementById('importAction').value;
+            const sendEmail = document.getElementById('sendWelcomeEmail').checked;
+            
+            if (!file) {
+                swal("Error", "Please select a file to import.", "error");
+                return;
+            }
+            
+            swal("Import Started", `Student import with ${action} action has started. This may take a few minutes.`, "info");
+            importStudentsModal.style.display = 'none';
+        });
+
+        sendRemindersConfirmBtn.addEventListener('click', () => {
+            const type = document.getElementById('reminderType').value;
+            const message = document.getElementById('reminderMessage').value;
+            const includeStats = document.getElementById('includeIncompleteStats').checked;
+            
+            swal("Reminders Sent", `Profile completion reminders have been sent to ${type} students.`, "success");
+            sendRemindersModal.style.display = 'none';
+        });
+
+        // Student search functionality
+        studentSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = allStudentsTable.querySelectorAll('tr');
+            
+            rows.forEach(row => {
+                const name = row.cells[0].textContent.toLowerCase();
+                const email = row.cells[1].textContent.toLowerCase();
+                const department = row.cells[2].textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || email.includes(searchTerm) || department.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize the dashboard
+        initDashboard();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management - TalentConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==================== HEADER STYLES ==================== */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* ==================== DASHBOARD LAYOUT ==================== */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .filter-dropdown {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        /* ==================== SIDEBAR STYLES ==================== */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            width: 250px;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ==================== MAIN CONTENT STYLES ==================== */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .filter-button i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+
+        /* ==================== WELCOME BANNER ==================== */
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ==================== STATS GRID ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        /* ==================== STUDENT CARD STYLES ==================== */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .student-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .student-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-card-header {
+            padding: 25px 20px 15px;
+            background: linear-gradient(135deg, #4b6cb7, #182848);
+            color: white;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .student-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .student-id {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .student-card-footer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .student-card-body {
+            padding: 20px;
+            flex: 1;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .student-details-info {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .info-label i {
+            margin-right: 6px;
+            color: #4b6cb7;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #2d3748;
+            margin-left: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #c6f6d5;
+            color: #276749;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 15px;
+            box-shadow: inset 0 -2px 0 rgba(39, 103, 73, 0.6);
+        }
+
+        /* ==================== CONTENT GRID STYLES ==================== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-card-header h3 {
+            font-size: 18px;
+        }
+
+        .content-card-body {
+            padding: 20px;
+        }
+
+        .student-item,
+        .session-item,
+        .feedback-item,
+        .company-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-item:last-child,
+        .session-item:last-child,
+        .feedback-item:last-child,
+        .company-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name,
+        .session-title,
+        .feedback-student,
+        .company-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-name img,
+        .feedback-student img,
+        .company-name img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .student-details,
+        .session-details,
+        .feedback-details,
+        .company-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-details {
+            justify-content: space-between;
+        }
+
+        .session-details,
+        .feedback-details,
+        .company-details {
+            justify-content: flex-start;
+        }
+
+        .session-details i,
+        .feedback-details i,
+        .company-details i {
+            margin-right: 5px;
+        }
+
+        .content-card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ==================== BUTTON STYLES ==================== */
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-submit {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #3a559d;
+        }
+
+        /* Student card specific buttons */
+        .student-card .btn-view {
+            background-color: #d4e1ff;
+            border: 2px solid white;
+            color: #3a559d;
+        }
+
+        .student-card .btn-view:hover {
+            background-color: white;
+            color: #4b6cb7;
+            border-color: white;
+        }
+
+        .student-card .btn-primary {
+            background-color: #4b6cb7;
+            color: white;
+        }
+
+        .student-card .btn-primary:hover {
+            background-color: #3a559d;
+        }
+
+        /* ==================== STATUS BADGES ==================== */
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-needs-work {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+
+        .status-improving {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-ready {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+
+        /* ==================== STUDENT MANAGEMENT STYLES ==================== */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .students-table th,
+        .students-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .students-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .students-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .students-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .student-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .student-profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-profile-info .name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .student-profile-info .id {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-actions .btn {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pagination-btn {
+            padding: 8px 15px;
+            background: #e6eeff;
+            color: #4b6cb7;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+        }
+
+        .pagination-info {
+            color: #718096;
+        }
+
+        /* ==================== MODAL STYLES ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .student-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .student-detail-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .student-detail-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .student-detail-info p {
+            color: #718096;
+        }
+
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .detail-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .detail-tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .detail-content {
+            display: none;
+        }
+
+        .detail-content.active {
+            display: block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 500;
+        }
+
+        .skill-progress {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        /* ==================== FORM STYLES ==================== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        /* ==================== RESPONSIVE STYLES ==================== */
+        @media (max-width: 1200px) {
+            .students-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .student-card {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .students-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .student-detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .student-detail-header img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .student-card-footer {
+                flex-direction: column;
+            }
+
+            .table-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>TalentConnect College Portal</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Dr. Robert Miller</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i>
+                        Student Management</a></li>
+                <li><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i> Company
+                        Partnerships</a></li>
+                <li><a href="/pages/college/request-internhsip.html"><i class="fas fa-chalkboard-teacher"></i> Request
+                        Internship</a></li>
+                <li><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i> Placement
+                        Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i>Request
+                        Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Student Management</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                    <select class="filter-dropdown">
+                        <option>All Departments</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Electronics & Communication</option>
+                    </select>
+                    <select class="filter-dropdown">
+                        <option>All Status</option>
+                        <option>Ready for Placement</option>
+                        <option>Needs Improvement</option>
+                        <option>At Risk</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Student Management Portal</h2>
+                    <p>Manage student profiles, track progress, and identify students needing additional support.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Students</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1,250</div>
+                    <div class="stat-label">Across 12 programs</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Placement Ready</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">68%</div>
+                    <div class="stat-label">Based on skill assessment</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Need Improvement</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">215</div>
+                    <div class="stat-label">Students requiring attention</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg. Skill Score</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">72%</div>
+                    <div class="stat-label">Overall proficiency</div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="batch-actions">
+                    <button class="export-btn btn-view btn" id="exportDataBtn"><i class="fas fa-download"></i> Export
+                        Data</button>
+                    <button class="btn btn-primary btn-message"><i class="fas fa-envelope"></i> Send Message</button>
+                    <button class="btn btn-schedule btn-group-assignment"><i class="fas fa-users"></i> Group
+                        Assignment</button>
+                </div>
+                <div class="view-controls">
+                    <div class="batch-actions">
+                        <button class="view-btn active btn btn-submit" id="gridViewBtn"><i class="fas fa-th"></i> Grid
+                            View </button>
+                        <button class="view-btn btn btn-cancel" id="listViewBtn"><i class="fas fa-list"></i> List
+                            View</button>
+                        <button class="btn btn-schedule" id="addStudentBtn2"><i class="fas fa-plus"></i> Add New
+                            Student</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="students-list" id="studentsList">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Skill Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="student-profile">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&1" alt="Student">
+                                    <div class="student-profile-info">
+                                        <span class="name">Sophia Martinez</span>
+                                        <span class="id">ID: ST2023001</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Computer Science</td>
+                            <td>Final Year</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%;"></div>
+                                </div>
+                                <span>92%</span>
+                            </td>
+                            <td><span class="status-badge status-ready">Ready</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view view-student" data-id="1">View</button>
+                                    <button class="btn btn-primary edit-student" data-id="1">Edit</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="student-profile">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                                    <div class="student-profile-info">
+                                        <span class="name">Michael Chen</span>
+                                        <span class="id">ID: ST2023002</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Information Technology</td>
+                            <td>Third Year</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                                <span>65%</span>
+                            </td>
+                            <td><span class="status-badge status-needs-work">Needs Work</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view view-student" data-id="2">View</button>
+                                    <button class="btn btn-primary edit-student" data-id="2">Edit</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="student-profile">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                                    <div class="student-profile-info">
+                                        <span class="name">Emily Rodriguez</span>
+                                        <span class="id">ID: ST2023003</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Electronics & Communication</td>
+                            <td>Final Year</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%;"></div>
+                                </div>
+                                <span>78%</span>
+                            </td>
+                            <td><span class="status-badge status-improving">Improving</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view view-student" data-id="3">View</button>
+                                    <button class="btn btn-primary edit-student" data-id="3">Edit</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="student-profile">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&2" alt="Student">
+                                    <div class="student-profile-info">
+                                        <span class="name">James Thompson</span>
+                                        <span class="id">ID: ST2023004</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Computer Science</td>
+                            <td>Second Year</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                                <span>85%</span>
+                            </td>
+                            <td><span class="status-badge status-ready">Ready</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view view-student" data-id="4">View</button>
+                                    <button class="btn btn-primary edit-student" data-id="4">Edit</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="student-profile">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&3" alt="Student">
+                                    <div class="student-profile-info">
+                                        <span class="name">Olivia Parker</span>
+                                        <span class="id">ID: ST2023005</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Information Technology</td>
+                            <td>Final Year</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88%;"></div>
+                                </div>
+                                <span>88%</span>
+                            </td>
+                            <td><span class="status-badge status-ready">Ready</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-view view-student" data-id="5">View</button>
+                                    <button class="btn btn-primary edit-student" data-id="5">Edit</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Students Grid -->
+            <div class="students-grid" id="studentsGrid">
+                <!-- Student Card 1 -->
+                <div class="student-card">
+                    <div class="student-card-header">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&1" alt="Student"
+                            class="student-img">
+                        <h3 class="student-name">Sophia Martinez</h3>
+                        <p class="student-id">ID: ST2023001</p>
+                    </div>
+                    <div class="student-card-body">
+                        <div class="student-details-info">
+                            <span class="info-label">Department:</span>
+                            <span class="info-value">Computer Science</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Year:</span>
+                            <span class="info-value">Final Year</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Score:</span>
+                            <span class="info-value">92%</span>
+                        </div>
+                        <span class="status-badge status-ready">Ready</span>
+                    </div>
+                    <div class="student-card-footer">
+                        <button class="btn btn-view view-student" data-id="1">View</button>
+                        <button class="btn btn-primary edit-student" data-id="1">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Student Card 2 -->
+                <div class="student-card">
+                    <div class="student-card-header">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student" class="student-img">
+                        <h3 class="student-name">Michael Chen</h3>
+                        <p class="student-id">ID: ST2023002</p>
+                    </div>
+                    <div class="student-card-body">
+                        <div class="student-details-info">
+                            <span class="info-label">Department:</span>
+                            <span class="info-value">Information Technology</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Year:</span>
+                            <span class="info-value">Third Year</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Score:</span>
+                            <span class="info-value">65%</span>
+                        </div>
+                        <span class="status-badge status-needs-work">Needs Work</span>
+                    </div>
+                    <div class="student-card-footer">
+                        <button class="btn btn-view view-student" data-id="2">View</button>
+                        <button class="btn btn-primary edit-student" data-id="2">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Student Card 3 -->
+                <div class="student-card">
+                    <div class="student-card-header">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student"
+                            class="student-img">
+                        <h3 class="student-name">Emily Rodriguez</h3>
+                        <p class="student-id">ID: ST2023003</p>
+                    </div>
+                    <div class="student-card-body">
+                        <div class="student-details-info">
+                            <span class="info-label">Department:</span>
+                            <span class="info-value">Electronics & Communication</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Year:</span>
+                            <span class="info-value">Final Year</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Score:</span>
+                            <span class="info-value">78%</span>
+                        </div>
+                        <span class="status-badge status-improving">Improving</span>
+                    </div>
+                    <div class="student-card-footer">
+                        <button class="btn btn-view view-student" data-id="3">View</button>
+                        <button class="btn btn-primary edit-student" data-id="3">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Student Card 4 -->
+                <div class="student-card">
+                    <div class="student-card-header">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&2" alt="James Thompson"
+                            class="student-img">
+                        <h3 class="student-name">James Thompson</h3>
+                        <p class="student-id">ID: ST2023004</p>
+                    </div>
+                    <div class="student-card-body">
+                        <div class="student-details-info">
+                            <span class="info-label"><i class="fas fa-building"></i> Department:</span>
+                            <span class="info-value">Computer Science</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label"><i class="fas fa-calendar-alt"></i> Year:</span>
+                            <span class="info-value">2nd</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label"><i class="fas fa-chart-line"></i> Score:</span>
+                            <span class="info-value">85%</span>
+                        </div>
+                        <span class="status-badge status-ready">Ready</span>
+                    </div>
+                    <div class="student-card-footer">
+                        <button class="btn btn-view view-student" data-id="4">View</button>
+                        <button class="btn btn-primary edit-student" data-id="4">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Student Card 5 -->
+                <div class="student-card">
+                    <div class="student-card-header">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&3" alt="Student"
+                            class="student-img">
+                        <h3 class="student-name">Olivia Parker</h3>
+                        <p class="student-id">ID: ST2023005</p>
+                    </div>
+                    <div class="student-card-body">
+                        <div class="student-details-info">
+                            <span class="info-label">Department:</span>
+                            <span class="info-value">Information Technology</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Year:</span>
+                            <span class="info-value">Final Year</span>
+                        </div>
+                        <div class="student-details-info">
+                            <span class="info-label">Score:</span>
+                            <span class="info-value">88%</span>
+                        </div>
+                        <span class="status-badge status-ready">Ready</span>
+                    </div>
+                    <div class="student-card-footer">
+                        <button class="btn btn-view view-student" data-id="5">View</button>
+                        <button class="btn btn-primary edit-student" data-id="5">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                <span class="pagination-info">Page 1 of 8</span>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Students Needing Attention -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3>Students Needing Attention</h3>
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                David Wilson
+                            </div>
+                            <div class="student-details">
+                                <span>Low assignment submission rate</span>
+                                <span class="status-badge status-needs-work">Critical</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                Ava Garcia
+                            </div>
+                            <div class="student-details">
+                                <span>Poor communication skills</span>
+                                <span class="status-badge status-needs-work">High Priority</span>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&4" alt="Student">
+                                Ethan Davis
+                            </div>
+                            <div class="student-details">
+                                <span>Technical skills below average</span>
+                                <span class="status-badge status-improving">Moderate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card-footer">
+                        <button class="btn btn-view attention-modal">View All</button>
+                    </div>
+                </div>
+
+                <!-- Recent Assessments -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3>Recent Assessments</h3>
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="session-item">
+                            <div class="session-title">Aptitude Test - Batch A</div>
+                            <div class="session-details">
+                                <i class="fas fa-calendar"></i> Completed: Oct 10, 2023
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">Technical Skills Evaluation</div>
+                            <div class="session-details">
+                                <i class="fas fa-calendar"></i> Completed: Oct 5, 2023
+                            </div>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-title">Communication Assessment</div>
+                            <div class="session-details">
+                                <i class="fas fa-calendar"></i> Completed: Oct 3, 2023
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card-footer">
+                        <button class="btn btn-primary schedule-asse">Schedule New Assessment</button>
+                    </div>
+                </div>
+
+                <!-- Department Performance -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3>Department Performance</h3>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="student-item">
+                            <div class="student-name">
+                                Computer Science
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Information Technology
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 72%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%;"></div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="student-name">
+                                Electronics & Communication
+                            </div>
+                            <div class="student-details">
+                                <span>Average Score: 65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card-footer">
+                        <button class="btn btn-view detailed-report">Detailed Reports</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Student Profile</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="student-detail-header">
+                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&1" alt="Student"
+                        id="modal-student-img">
+                    <div class="student-detail-info">
+                        <h2 id="modal-student-name">Sophia Martinez</h2>
+                        <p id="modal-student-id">ID: ST2023001 | Computer Science | Final Year</p>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <div class="detail-tab active" data-tab="overview">Overview</div>
+                    <div class="detail-tab" data-tab="skills">Skills Assessment</div>
+                    <div class="detail-tab" data-tab="academic">Academic Record</div>
+                    <div class="detail-tab" data-tab="placement">Placement Readiness</div>
+                </div>
+
+                <div class="detail-content active" id="overview-tab">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value">sophia.martinez@example.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Phone</div>
+                            <div class="info-value">+1 (555) 123-4567</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Date of Birth</div>
+                            <div class="info-value">March 15, 2001</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Enrollment Date</div>
+                            <div class="info-value">August 15, 2020</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Address</div>
+                            <div class="info-value">123 Main Street, City, State 12345</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Advisor</div>
+                            <div class="info-value">Dr. Susan Smith</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="skills-tab">
+                    <h3>Skill Proficiency</h3>
+                    <div class="skill-progress">
+                        <div class="skill-name">
+                            <span>Technical Knowledge</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">
+                            <span>Problem Solving</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">
+                            <span>Communication</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-name">
+                            <span>Teamwork</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="academic-tab">
+                    <h3>Academic Performance</h3>
+                    <p>Detailed academic record would be displayed here.</p>
+                </div>
+
+                <div class="detail-content" id="placement-tab">
+                    <h3>Placement Readiness</h3>
+                    <p>Placement status, company applications, and interview performance would be displayed here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal-overlay" id="editStudentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Student Profile</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="student-detail-header">
+                    <img src="" alt="Student" id="edit-student-img">
+                    <div class="student-detail-info">
+                        <h2 id="edit-student-name"></h2>
+                        <p id="edit-student-id"></p>
+                    </div>
+                </div>
+
+                <form id="editStudentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFirstName">First Name</label>
+                            <input type="text" id="editFirstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editLastName">Last Name</label>
+                            <input type="text" id="editLastName" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editStudentId">Student ID</label>
+                            <input type="text" id="editStudentId" class="form-control" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmail">Email</label>
+                            <input type="email" id="editEmail" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editDepartment">Department</label>
+                            <select id="editDepartment" class="form-control" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Electronics & Communication">Electronics & Communication</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editYear">Year</label>
+                            <select id="editYear" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <option value="First Year">First Year</option>
+                                <option value="Second Year">Second Year</option>
+                                <option value="Third Year">Third Year</option>
+                                <option value="Final Year">Final Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editPhone">Phone</label>
+                            <input type="tel" id="editPhone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="editDob">Date of Birth</label>
+                            <input type="date" id="editDob" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAddress">Address</label>
+                        <textarea id="editAddress" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editProfileImage">Profile Image URL</label>
+                        <input type="url" id="editProfileImage" class="form-control"
+                            placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelEditStudent">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal-overlay" id="addStudentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addStudentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" class="form-control" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Electronics & Communication">Electronics & Communication</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <select id="year" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <option value="First Year">First Year</option>
+                                <option value="Second Year">Second Year</option>
+                                <option value="Third Year">Third Year</option>
+                                <option value="Final Year">Final Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileImage">Profile Image URL</label>
+                        <input type="url" id="profileImage" class="form-control"
+                            placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelAddStudent">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Add Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Message Modal -->
+    <div class="modal-overlay" id="sendMessageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Send Message to Student</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sendMessageForm">
+                    <div class="form-group">
+                        <label for="messageRecipient">Recipient</label>
+                        <select id="messageRecipient" class="form-control" required>
+                            <option value="">Select Student</option>
+                            <option value="ST2023001">Sophia Martinez (ST2023001)</option>
+                            <option value="ST2023002">Michael Chen (ST2023002)</option>
+                            <option value="ST2023003">Emily Rodriguez (ST2023003)</option>
+                            <option value="ST2023004">James Thompson (ST2023004)</option>
+                            <option value="ST2023005">Olivia Parker (ST2023005)</option>
+                            <option value="all">All Students</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageSubject">Subject</label>
+                        <input type="text" id="messageSubject" class="form-control" placeholder="Message subject..."
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageContent">Message</label>
+                        <textarea id="messageContent" class="form-control" rows="5"
+                            placeholder="Type your message here..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="messagePriority">Priority</label>
+                            <select id="messagePriority" class="form-control">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="messageCopy">
+                                <span class="checkmark"></span>
+                                Send a copy to my email
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelSendMessage">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Assignment Modal -->
+    <div class="modal-overlay" id="groupAssignmentModal">
+        <div class="modal" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3>Create Group Assignment</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="groupAssignmentForm">
+                    <div class="form-group">
+                        <label for="assignmentTitle">Assignment Title</label>
+                        <input type="text" id="assignmentTitle" class="form-control"
+                            placeholder="e.g., Team Project - E-commerce Website" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assignmentDueDate">Due Date</label>
+                            <input type="date" id="assignmentDueDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assignmentGroupSize">Group Size</label>
+                            <select id="assignmentGroupSize" class="form-control" required>
+                                <option value="2">2 students per group</option>
+                                <option value="3">3 students per group</option>
+                                <option value="4">4 students per group</option>
+                                <option value="5">5 students per group</option>
+                                <option value="variable">Variable sizes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentDescription">Assignment Description</label>
+                        <textarea id="assignmentDescription" class="form-control" rows="3"
+                            placeholder="Provide detailed instructions for the assignment..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Students</label>
+                        <div class="students-selection-container">
+                            <div class="search-filter" style="margin-bottom: 15px;">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search students..." id="studentSearch">
+                                </div>
+                                <select class="filter-dropdown" id="departmentFilter">
+                                    <option value="all">All Departments</option>
+                                    <option value="cs">Computer Science</option>
+                                    <option value="it">Information Technology</option>
+                                    <option value="ece">Electronics & Communication</option>
+                                </select>
+                            </div>
+
+                            <div class="students-table-container" style="max-height: 200px; overflow-y: auto;">
+                                <table class="students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" id="selectAllStudents">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </th>
+                                            <th>Student</th>
+                                            <th>Department</th>
+                                            <th>Performance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" name="student" value="ST2023006">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div class="student-profile">
+                                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&3"
+                                                        alt="Student">
+                                                    <div class="student-profile-info">
+                                                        <span class="name">David Wilson</span>
+                                                        <span class="id">ID: ST2023006</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Computer Science</td>
+                                            <td><span class="status-badge status-needs-work">Needs Work</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" name="student" value="ST2023007">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div class="student-profile">
+                                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&4"
+                                                        alt="Student">
+                                                    <div class="student-profile-info">
+                                                        <span class="name">Ava Garcia</span>
+                                                        <span class="id">ID: ST2023007</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Information Technology</td>
+                                            <td><span class="status-badge status-improving">Improving</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" name="student" value="ST2023008">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div class="student-profile">
+                                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&4"
+                                                        alt="Student">
+                                                    <div class="student-profile-info">
+                                                        <span class="name">Ethan Davis</span>
+                                                        <span class="id">ID: ST2023008</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Electronics & Communication</td>
+                                            <td><span class="status-badge status-ready">Excellent</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" name="student" value="ST2023009">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div class="student-profile">
+                                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&5"
+                                                        alt="Student">
+                                                    <div class="student-profile-info">
+                                                        <span class="name">Mia Johnson</span>
+                                                        <span class="id">ID: ST2023009</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Computer Science</td>
+                                            <td><span class="status-badge status-ready">Good</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label class="checkbox-container">
+                                                    <input type="checkbox" name="student" value="ST2023010">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div class="student-profile">
+                                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&5"
+                                                        alt="Student">
+                                                    <div class="student-profile-info">
+                                                        <span class="name">Noah Brown</span>
+                                                        <span class="id">ID: ST2023010</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Information Technology</td>
+                                            <td><span class="status-badge status-needs-work">Needs Work</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentResources">Additional Resources (Optional)</label>
+                        <input type="file" id="assignmentResources" class="form-control" multiple>
+                        <small class="form-text">Upload any files that might help students with this assignment</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelGroupAssignment">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Create Assignment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Needing Attention Modal -->
+    <div class="modal-overlay" id="studentsAttentionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Students Needing Attention</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-filter" style="margin-bottom: 20px;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                    <select class="filter-dropdown">
+                        <option>All Priority Levels</option>
+                        <option>Critical</option>
+                        <option>High Priority</option>
+                        <option>Moderate</option>
+                    </select>
+                </div>
+
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Issue</th>
+                                <th>Priority</th>
+                                <th>Last Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                        <div class="student-profile-info">
+                                            <span class="name">David Wilson</span>
+                                            <span class="id">ID: ST2023006</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Low assignment submission rate</td>
+                                <td><span class="status-badge status-needs-work">Critical</span></td>
+                                <td>Oct 12, 2023</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view">Contact</button>
+                                        <button class="btn btn-primary">Plan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                        <div class="student-profile-info">
+                                            <span class="name">Ava Garcia</span>
+                                            <span class="id">ID: ST2023007</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Poor communication skills</td>
+                                <td><span class="status-badge status-needs-work">High Priority</span></td>
+                                <td>Oct 10, 2023</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view">Contact</button>
+                                        <button class="btn btn-primary">Plan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&4" alt="Student">
+                                        <div class="student-profile-info">
+                                            <span class="name">Ethan Davis</span>
+                                            <span class="id">ID: ST2023008</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Technical skills below average</td>
+                                <td><span class="status-badge status-improving">Moderate</span></td>
+                                <td>Oct 8, 2023</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view">Contact</button>
+                                        <button class="btn btn-primary">Plan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&5" alt="Student">
+                                        <div class="student-profile-info">
+                                            <span class="name">Mia Johnson</span>
+                                            <span class="id">ID: ST2023009</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Low attendance in training sessions</td>
+                                <td><span class="status-badge status-needs-work">High Priority</span></td>
+                                <td>Oct 5, 2023</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view">Contact</button>
+                                        <button class="btn btn-primary">Plan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&5" alt="Student">
+                                        <div class="student-profile-info">
+                                            <span class="name">Noah Brown</span>
+                                            <span class="id">ID: ST2023010</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Poor performance in mock interviews</td>
+                                <td><span class="status-badge status-improving">Moderate</span></td>
+                                <td>Oct 3, 2023</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view">Contact</button>
+                                        <button class="btn btn-primary">Plan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span class="pagination-info">Page 1 of 3</span>
+                    <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Assessment Modal -->
+    <div class="modal-overlay" id="scheduleAssessmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Schedule New Assessment</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleAssessmentForm">
+                    <div class="form-group">
+                        <label for="assessmentTitle">Assessment Title</label>
+                        <input type="text" id="assessmentTitle" class="form-control"
+                            placeholder="e.g., Technical Skills Evaluation" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assessmentType">Assessment Type</label>
+                            <select id="assessmentType" class="form-control" required>
+                                <option value="">Select Type</option>
+                                <option value="aptitude">Aptitude Test</option>
+                                <option value="technical">Technical Skills</option>
+                                <option value="communication">Communication</option>
+                                <option value="personality">Personality Assessment</option>
+                                <option value="mock-interview">Mock Interview</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="assessmentDepartment">Department</label>
+                            <select id="assessmentDepartment" class="form-control">
+                                <option value="all">All Departments</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="it">Information Technology</option>
+                                <option value="ece">Electronics & Communication</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assessmentDate">Date</label>
+                            <input type="date" id="assessmentDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assessmentTime">Time</label>
+                            <input type="time" id="assessmentTime" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assessmentDuration">Duration (minutes)</label>
+                            <input type="number" id="assessmentDuration" class="form-control" min="15" step="15"
+                                value="60">
+                        </div>
+                        <div class="form-group">
+                            <label for="assessmentMode">Mode</label>
+                            <select id="assessmentMode" class="form-control">
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assessmentDescription">Description</label>
+                        <textarea id="assessmentDescription" class="form-control" rows="3"
+                            placeholder="Provide details about the assessment..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelScheduleAssessment">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Schedule Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Performance Reports Modal -->
+    <div class="modal-overlay" id="departmentReportsModal">
+        <div class="modal" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3>Department Performance Reports</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="action-bar" style="margin-bottom: 20px;">
+                    <div class="batch-actions">
+                        <select class="filter-dropdown">
+                            <option>All Time</option>
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last Quarter</option>
+                            <option>Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="view-options">
+                        <button class="btn btn-view"><i class="fas fa-download"></i> Export Report</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 25px;">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Computer Science</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">78%</div>
+                        <div class="stat-label">Average Score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%;"></div>
+                        </div>
+                        <div class="stat-label" style="margin-top: 10px;">
+                            <i class="fas fa-user-graduate"></i> 420 students
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Information Technology</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">72%</div>
+                        <div class="stat-label">Average Score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%;"></div>
+                        </div>
+                        <div class="stat-label" style="margin-top: 10px;">
+                            <i class="fas fa-user-graduate"></i> 380 students
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Electronics & Communication</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">65%</div>
+                        <div class="stat-label">Average Score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="stat-label" style="margin-top: 10px;">
+                            <i class="fas fa-user-graduate"></i> 320 students
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3>Performance Trends</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="content-card-body">
+                        <div
+                            style="height: 300px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 8px;">
+                            <p style="color: #718096;">[Performance trend chart would be displayed here]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card" style="margin-top: 25px;">
+                    <div class="content-card-header">
+                        <h3>Skill Breakdown by Department</h3>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="content-card-body">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Skill Category</th>
+                                    <th>Computer Science</th>
+                                    <th>Information Technology</th>
+                                    <th>Electronics & Communication</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Technical Knowledge</td>
+                                    <td>82%</td>
+                                    <td>78%</td>
+                                    <td>70%</td>
+                                </tr>
+                                <tr>
+                                    <td>Problem Solving</td>
+                                    <td>80%</td>
+                                    <td>75%</td>
+                                    <td>72%</td>
+                                </tr>
+                                <tr>
+                                    <td>Communication</td>
+                                    <td>70%</td>
+                                    <td>68%</td>
+                                    <td>65%</td>
+                                </tr>
+                                <tr>
+                                    <td>Teamwork</td>
+                                    <td>75%</td>
+                                    <td>72%</td>
+                                    <td>68%</td>
+                                </tr>
+                                <tr>
+                                    <td>Presentation</td>
+                                    <td>68%</td>
+                                    <td>70%</td>
+                                    <td>65%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Data Modal -->
+    <div class="modal-overlay" id="exportDataModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Student Data</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="exportDataForm">
+                    <div class="form-group">
+                        <label for="exportFormat">Export Format</label>
+                        <select id="exportFormat" class="form-control" required>
+                            <option value="">Select Format</option>
+                            <option value="csv">CSV</option>
+                            <option value="excel">Excel</option>
+                            <option value="pdf">PDF</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exportRange">Data Range</label>
+                        <select id="exportRange" class="form-control" required>
+                            <option value="">Select Range</option>
+                            <option value="all">All Students</option>
+                            <option value="current">Current Page</option>
+                            <option value="selected">Selected Students Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Include Fields</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Student ID
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Name
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Department
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Year
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Score
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked> Status
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox"> Contact Info
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox"> Enrollment Date
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelExport">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Export Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                if (!this.id.includes('addStudent') &&
+                    !this.id.includes('exportDataBtn') &&
+                    !this.id.includes('gridViewBtn') &&
+                    !this.id.includes('listViewBtn') &&
+                    !["view-student", "edit-student", "detailed-report", "schedule-asse", "attention-modal", "btn-message", "btn-group-assignment"]
+                        .some(cls => this.classList.contains(cls))) {
+                    alert(`Action: ${buttonText}`);
+                }
+            });
+        });
+
+        // Toggle active class for sidebar menu items
+        document.querySelectorAll('.sidebar-menu li').forEach(item => {
+            item.addEventListener('click', function () {
+                document.querySelectorAll('.sidebar-menu li').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Modal management functions
+        function setupModal(modalId, openSelectors, submitHandler) {
+            const modal = document.getElementById(modalId);
+            const closeBtn = modal.querySelector('.modal-close');
+
+            // Set up open triggers
+            document.querySelectorAll(openSelectors).forEach(btn => {
+                btn.addEventListener('click', () => modal.style.display = 'flex');
+            });
+
+            // Set up close triggers
+            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) modal.style.display = 'none';
+            });
+
+            // Set up form submission if provided
+            if (submitHandler) {
+                const form = modal.querySelector('form');
+                if (form) form.addEventListener('submit', submitHandler);
+            }
+        }
+
+        // Student detail modal
+        setupModal('studentModal', '.view-student');
+
+        // Edit student modal
+        setupModal('editStudentModal', '.edit-student', function (e) {
+            e.preventDefault();
+            const studentId = this.getAttribute('data-student-id');
+            const firstName = document.getElementById('editFirstName').value;
+            const lastName = document.getElementById('editLastName').value;
+            const studentIdValue = document.getElementById('editStudentId').value;
+
+            alert(`Student ${firstName} ${lastName} (${studentIdValue}) has been updated successfully!`);
+            document.getElementById('editStudentModal').style.display = 'none';
+
+            // Update UI
+            const row = document.querySelector(`.edit-student[data-id="${studentId}"]`)?.closest('tr');
+            if (row) {
+                row.querySelector('.student-profile-info .name').textContent = `${firstName} ${lastName}`;
+                row.querySelector('.student-profile-info .id').textContent = `ID: ${studentIdValue}`;
+                row.cells[1].textContent = document.getElementById('editDepartment').value;
+                row.cells[2].textContent = document.getElementById('editYear').value;
+                row.querySelector('.student-profile img').src = document.getElementById('editProfileImage').value;
+            }
+        });
+
+        // Add student modal
+        setupModal('addStudentModal', '#addStudentBtn, #addStudentBtn2', function (e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const studentId = document.getElementById('studentId').value;
+
+            alert(`Student ${firstName} ${lastName} (${studentId}) has been added successfully!`);
+            document.getElementById('addStudentModal').style.display = 'none';
+            this.reset();
+        });
+
+        // Other modals
+        setupModal('studentsAttentionModal', '.attention-modal');
+        setupModal('scheduleAssessmentModal', '.schedule-asse', function (e) {
+            e.preventDefault();
+            const title = document.getElementById('assessmentTitle').value;
+            alert(`Assessment "${title}" has been scheduled successfully!`);
+            document.getElementById('scheduleAssessmentModal').style.display = 'none';
+        });
+        setupModal('departmentReportsModal', '.detailed-report');
+
+        // Send Message Modal
+        setupModal('sendMessageModal', '.btn-message', function (e) {
+            e.preventDefault();
+            const recipient = document.getElementById('messageRecipient').value;
+            const subject = document.getElementById('messageSubject').value;
+
+            alert(`Message "${subject}" has been ${recipient === 'all' ? 'sent to all students' : 'sent successfully'}!`);
+            document.getElementById('sendMessageModal').style.display = 'none';
+        });
+
+        // Group Assignment Modal
+        setupModal('groupAssignmentModal', '.btn-group-assignment', function (e) {
+            e.preventDefault();
+            const title = document.getElementById('assignmentTitle').value;
+            const selectedStudents = document.querySelectorAll('input[name="student"]:checked');
+
+            alert(`Group assignment "${title}" has been created for ${selectedStudents.length} students!`);
+            document.getElementById('groupAssignmentModal').style.display = 'none';
+        });
+
+        // Tab functionality within modal
+        document.querySelectorAll('.detail-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.detail-tab, .detail-content').forEach(el => el.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Select all students functionality
+        document.getElementById('selectAllStudents')?.addEventListener('change', function () {
+            document.querySelectorAll('input[name="student"]').forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // Student search functionality
+        document.getElementById('studentSearch')?.addEventListener('keyup', function () {
+            const filter = this.value.toLowerCase();
+            document.querySelectorAll('.students-table tbody tr').forEach(row => {
+                const name = row.querySelector('.name').textContent.toLowerCase();
+                const id = row.querySelector('.id').textContent.toLowerCase();
+                row.style.display = (name.includes(filter) || id.includes(filter)) ? '' : 'none';
+            });
+        });
+
+        // Department filter functionality
+        document.getElementById('departmentFilter')?.addEventListener('change', function () {
+            const filter = this.value;
+            document.querySelectorAll('.students-table tbody tr').forEach(row => {
+                const department = row.cells[2].textContent;
+                row.style.display = (filter === 'all' || department.includes(filter)) ? '' : 'none';
+            });
+        });
+
+        // Edit student button functionality
+        document.querySelectorAll('.edit-student').forEach(button => {
+            button.addEventListener('click', function () {
+                const row = this.closest('tr');
+                const name = row.querySelector('.student-profile-info .name').textContent;
+                const nameParts = name.split(' ');
+
+                // Populate form fields
+                document.getElementById('editFirstName').value = nameParts[0] || '';
+                document.getElementById('editLastName').value = nameParts.slice(1).join(' ') || '';
+                document.getElementById('editStudentId').value = row.querySelector('.student-profile-info .id').textContent.replace('ID: ', '');
+                document.getElementById('editDepartment').value = row.cells[1].textContent;
+                document.getElementById('editYear').value = row.cells[2].textContent;
+
+                // Set placeholder values
+                document.getElementById('editEmail').value = `${nameParts[0].toLowerCase()}.${nameParts[1]?.toLowerCase() || 'student'}@example.com`;
+
+                // Update display elements
+                document.getElementById('edit-student-img').src = row.querySelector('.student-profile img').src;
+                document.getElementById('edit-student-name').textContent = name;
+                document.getElementById('edit-student-id').textContent = `ID: ${document.getElementById('editStudentId').value} | ${row.cells[1].textContent} | ${row.cells[2].textContent}`;
+
+                // Store student ID
+                document.getElementById('editStudentForm').setAttribute('data-student-id', this.getAttribute('data-id'));
+            });
+        });
+
+        // View Toggle Functionality
+        const gridViewBtn = document.getElementById('gridViewBtn');
+        const listViewBtn = document.getElementById('listViewBtn');
+        const studentsGrid = document.getElementById('studentsGrid');
+        const studentsList = document.getElementById('studentsList');
+
+        gridViewBtn.addEventListener('click', function () {
+            studentsGrid.style.display = 'grid';
+            studentsList.style.display = 'none';
+            gridViewBtn.classList.add('active');
+            listViewBtn.classList.remove('active');
+        });
+
+        listViewBtn.addEventListener('click', function () {
+            studentsGrid.style.display = 'none';
+            studentsList.style.display = 'block';
+            listViewBtn.classList.add('active');
+            gridViewBtn.classList.remove('active');
+        });
+
+        // Export Modal Functionality
+        const exportDataBtn = document.getElementById('exportDataBtn');
+        const exportDataModal = document.getElementById('exportDataModal');
+        const cancelExport = document.getElementById('cancelExport');
+        const exportDataForm = document.getElementById('exportDataForm');
+
+        exportDataBtn.addEventListener('click', function () {
+            exportDataModal.style.display = 'flex';
+        });
+
+        cancelExport.addEventListener('click', function () {
+            exportDataModal.style.display = 'none';
+        });
+
+        exportDataForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const format = document.getElementById('exportFormat').value;
+            const range = document.getElementById('exportRange').value;
+
+            alert(`Exporting data in ${format.toUpperCase()} format for ${range} students!`);
+            exportDataModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside or on close button
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            const closeBtn = modal.querySelector('.modal-close');
+
+            closeBtn.addEventListener('click', function () {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

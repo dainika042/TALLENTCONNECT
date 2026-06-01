@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Challenges - TalentConnect</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 14px;
+        }
+
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #718096;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .challenge-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .challenge-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .challenge-difficulty {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: #e6f7ee;
+            color: #0c9d61;
+        }
+
+        .difficulty-medium {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .difficulty-hard {
+            background: #fde8e8;
+            color: #e53e3e;
+        }
+
+        .challenge-body {
+            padding: 20px;
+        }
+
+        .challenge-description {
+            color: #718096;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .challenge-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .challenge-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .challenge-tag {
+            background: #f0f4ff;
+            color: #4b6cb7;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .challenge-progress {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .challenge-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-success {
+            background: #0c9d61;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0a804f;
+        }
+
+        .challenge-status {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-completed {
+            color: #0c9d61;
+        }
+
+        .status-inprogress {
+            color: #ed8936;
+        }
+
+        .status-notstarted {
+            color: #718096;
+        }
+
+        /* Challenge Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .problem-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .code-editor {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .editor-header {
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .editor-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .editor-action i {
+            margin-right: 5px;
+        }
+
+        .editor-content {
+            padding: 15px;
+            background: #282c34;
+            color: #abb2bf;
+            font-family: 'Courier New', monospace;
+            min-height: 200px;
+        }
+
+        .test-cases {
+            margin-bottom: 20px;
+        }
+
+        .test-case {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .test-case-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .test-case-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .test-case-input,
+        .test-case-output {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .challenge-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .test-case-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/student/studentDashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="/pages/student/coadingChallanges.html"><i class="fas fa-code"></i> Coding
+                        Challenges</a></li>
+                <li><a href="/pages/student/learningModules.html"> <i class="fas fa-graduation-cap"></i> Learning
+                        Modules</a></li>
+                <li><a href="/pages/student/mockInterviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a>
+                </li>
+                <li><a href="/pages/student/resume-builders.html"><i class="fas fa-file-alt"></i> Resume Builder</a>
+                </li>
+                <li><a href="/pages/student/peer-benchmarking.html"><i class="fas fa-chart-bar"></i> Peer
+                        Benchmarking</a></li>
+                <li><a href="/pages/student/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/student/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/student/logout.html" > <i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Coding Challenges</h1>
+                <p>Sharpen your coding skills with these challenges</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <span class="filter-label">Difficulty:</span>
+                    <select class="filter-select" id="difficulty-filter">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Status:</span>
+                    <select class="filter-select" id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="notstarted">Not Started</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Tags:</span>
+                    <select class="filter-select" id="tags-filter">
+                        <option value="all">All Tags</option>
+                        <option value="arrays">Arrays</option>
+                        <option value="strings">Strings</option>
+                        <option value="algorithms">Algorithms</option>
+                        <option value="datastructures">Data Structures</option>
+                    </select>
+                </div>
+
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search challenges...">
+                </div>
+            </div>
+
+            <!-- Challenges Grid -->
+            <div class="challenge-grid">
+                <!-- Challenge 1 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">Two Sum</div>
+                            <div class="challenge-difficulty difficulty-easy">Easy</div>
+                        </div>
+                        <div class="challenge-status status-completed">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Given an array of integers, return indices of the two numbers such that they add up to a
+                            specific target.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Arrays</span>
+                            <span class="challenge-tag">Hash Tables</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 30 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge" data-challenge="two-sum">Try Again</button>
+                    </div>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">Reverse String</div>
+                            <div class="challenge-difficulty difficulty-easy">Easy</div>
+                        </div>
+                        <div class="challenge-status status-completed">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Write a function that reverses a string. The input string is given as an array of
+                            characters.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Strings</span>
+                            <span class="challenge-tag">Recursion</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 20 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge" data-challenge="reverse-string">Try
+                            Again</button>
+                    </div>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">Binary Search</div>
+                            <div class="challenge-difficulty difficulty-medium">Medium</div>
+                        </div>
+                        <div class="challenge-status status-inprogress">
+                            <i class="fas fa-spinner"></i> In Progress
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Given a sorted array of integers, write a function to search target in nums. If target
+                            exists, then return its index.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Arrays</span>
+                            <span class="challenge-tag">Binary Search</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 45 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge"
+                            data-challenge="binary-search">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Challenge 4 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">Merge Intervals</div>
+                            <div class="challenge-difficulty difficulty-medium">Medium</div>
+                        </div>
+                        <div class="challenge-status status-notstarted">
+                            <i class="far fa-circle"></i> Not Started
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Given an array of intervals, merge all overlapping intervals, and return an array of the
+                            non-overlapping intervals.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Arrays</span>
+                            <span class="challenge-tag">Sorting</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 60 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge"
+                            data-challenge="merge-intervals">Start</button>
+                    </div>
+                </div>
+
+                <!-- Challenge 5 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">LRU Cache</div>
+                            <div class="challenge-difficulty difficulty-hard">Hard</div>
+                        </div>
+                        <div class="challenge-status status-notstarted">
+                            <i class="far fa-circle"></i> Not Started
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Data Structures</span>
+                            <span class="challenge-tag">Design</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 90 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge" data-challenge="lru-cache">Start</button>
+                    </div>
+                </div>
+
+                <!-- Challenge 6 -->
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div class="challenge-title">Valid Parentheses</div>
+                            <div class="challenge-difficulty difficulty-easy">Easy</div>
+                        </div>
+                        <div class="challenge-status status-completed">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </div>
+                    </div>
+                    <div class="challenge-body">
+                        <p class="challenge-description">
+                            Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine
+                            if the input string is valid.
+                        </p>
+                        <div class="challenge-tags">
+                            <span class="challenge-tag">Strings</span>
+                            <span class="challenge-tag">Stacks</span>
+                        </div>
+                        <div class="challenge-meta">
+                            <span><i class="far fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-code"></i> Python, JavaScript, Java</span>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-footer">
+                        <button class="btn btn-view view-solution">View Solution</button>
+                        <button class="btn btn-primary attempt-challenge" data-challenge="valid-parentheses">Try
+                            Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge Detail Modal -->
+    <div class="modal" id="challenge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Two Sum Challenge</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="problem-description">
+                    <h3>Problem Statement</h3>
+                    <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return indices
+                        of the two numbers such that they add up to <code>target</code>.</p>
+                    <p>You may assume that each input would have exactly one solution, and you may not use the same
+                        element twice.</p>
+                    <p>You can return the answer in any order.</p>
+
+                    <h3>Example 1:</h3>
+                    <pre>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].</pre>
+
+                    <h3>Constraints:</h3>
+                    <ul>
+                        <li>2 <= nums.length <=10^4</li>
+                        <li>-10^9 <= nums[i] <=10^9</li>
+                        <li>-10^9 <= target <=10^9</li>
+                    </ul>
+                </div>
+
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <span>JavaScript</span>
+                        <div class="editor-actions">
+                            <button class="editor-action"><i class="fas fa-code"></i> Change Language</button>
+                            <button class="editor-action"><i class="fas fa-redo"></i> Reset Code</button>
+                        </div>
+                    </div>
+                    <div class="editor-content">
+                        /**
+                        * @param {number[]} nums
+                        * @param {number} target
+                        * @return {number[]}
+                        */
+                        var twoSum = function(nums, target) {
+                        // Your code here
+
+                        };
+                    </div>
+                </div>
+
+                <div class="test-cases">
+                    <h3>Test Cases</h3>
+
+                    <div class="test-case">
+                        <div class="test-case-title">Case 1</div>
+                        <div class="test-case-content">
+                            <div class="test-case-input">
+                                <strong>Input:</strong> nums = [2,7,11,15], target = 9
+                            </div>
+                            <div class="test-case-output">
+                                <strong>Expected Output:</strong> [0,1]
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="test-case">
+                        <div class="test-case-title">Case 2</div>
+                        <div class="test-case-content">
+                            <div class="test-case-input">
+                                <strong>Input:</strong> nums = [3,2,4], target = 6
+                            </div>
+                            <div class="test-case-output">
+                                <strong>Expected Output:</strong> [1,2]
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="test-case">
+                        <div class="test-case-title">Case 3</div>
+                        <div class="test-case-content">
+                            <div class="test-case-input">
+                                <strong>Input:</strong> nums = [3,3], target = 6
+                            </div>
+                            <div class="test-case-output">
+                                <strong>Expected Output:</strong> [0,1]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view">Run Code</button>
+                <button class="btn btn-success">Submit Solution</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                if (!this.classList.contains('attempt-challenge') &&
+                    !this.classList.contains('view-solution') &&
+                    !this.classList.contains('close-modal')) {
+                    swal(`Action: ${buttonText}`);
+                }
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('challenge-modal');
+        const attemptButtons = document.querySelectorAll('.attempt-challenge');
+        const closeModal = document.querySelector('.close-modal');
+
+        attemptButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const challengeName = this.getAttribute('data-challenge');
+                const modalTitle = document.querySelector('.modal-title');
+                modalTitle.textContent = challengeName.split('-')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ') + ' Challenge';
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', function () {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Filter functionality
+        const difficultyFilter = document.getElementById('difficulty-filter');
+        const statusFilter = document.getElementById('status-filter');
+        const tagsFilter = document.getElementById('tags-filter');
+        const searchInput = document.querySelector('.search-input');
+        const challengeCards = document.querySelectorAll('.challenge-card');
+
+        function filterChallenges() {
+            const difficultyValue = difficultyFilter.value;
+            const statusValue = statusFilter.value;
+            const tagsValue = tagsFilter.value;
+            const searchValue = searchInput.value.toLowerCase();
+
+            challengeCards.forEach(card => {
+                const difficulty = card.querySelector('.challenge-difficulty').textContent.toLowerCase();
+                const status = card.querySelector('.challenge-status').classList[1].split('-')[1];
+                const tags = Array.from(card.querySelectorAll('.challenge-tag')).map(tag => tag.textContent.toLowerCase());
+                const title = card.querySelector('.challenge-title').textContent.toLowerCase();
+                const description = card.querySelector('.challenge-description').textContent.toLowerCase();
+
+                const difficultyMatch = difficultyValue === 'all' || difficulty === difficultyValue;
+                const statusMatch = statusValue === 'all' || status === statusValue;
+                const tagsMatch = tagsValue === 'all' || tags.some(tag => tag.includes(tagsValue));
+                const searchMatch = searchValue === '' ||
+                    title.includes(searchValue) ||
+                    description.includes(searchValue) ||
+                    tags.some(tag => tag.includes(searchValue));
+
+                if (difficultyMatch && statusMatch && tagsMatch && searchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        difficultyFilter.addEventListener('change', filterChallenges);
+        statusFilter.addEventListener('change', filterChallenges);
+        tagsFilter.addEventListener('change', filterChallenges);
+        searchInput.addEventListener('input', filterChallenges);
+
+        // View solution buttons
+        const viewSolutionButtons = document.querySelectorAll('.view-solution');
+        viewSolutionButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                swal('Solution view would be shown here. This feature could include:\n\n- Multiple approach solutions\n- Time/space complexity analysis\n- Code explanations\n- Comparison with other solutions');
+            });
+        });
+    </script>
+</body>
+
+</html>

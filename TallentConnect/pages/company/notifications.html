@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Notifications</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .filter-button i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+
+        /* Notification Filters */
+        .notification-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .notification-filter {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .notification-filter:hover {
+            border-color: #4b6cb7;
+        }
+
+        .notification-filter.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .notification-filter i {
+            margin-right: 8px;
+        }
+
+        /* Notification Actions */
+        .notification-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4b6cb7;
+            color: #4b6cb7;
+        }
+
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+
+        /* Notification Cards */
+        .notification-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .notification-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-card.unread {
+            background: #f8faff;
+            border-left-color: #4b6cb7;
+        }
+
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.drive {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .notification-icon.message {
+            background: #e6f7ff;
+            color: #0ea5e9;
+        }
+
+        .notification-icon.system {
+            background: #f0f4ff;
+            color: #6366f1;
+        }
+
+        .notification-icon.alert {
+            background: #fff3e6;
+            color: #f59e0b;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+
+        .notification-body {
+            color: #718096;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .notification-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .notification-time {
+            color: #a0aec0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-time i {
+            margin-right: 5px;
+        }
+
+        .notification-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag-drive {
+            background: #e6fff4;
+            color: #0ca678;
+        }
+
+        .tag-message {
+            background: #fff9db;
+            color: #e67700;
+        }
+
+        .tag-system {
+            background: #f0f4ff;
+            color: #6366f1;
+        }
+
+        .tag-alert {
+            background: #fff3e6;
+            color: #f59e0b;
+        }
+
+        .notification-actions-small {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .btn-small i {
+            margin-right: 5px;
+        }
+
+        .btn-small-outline {
+            background: transparent;
+            border: 1px solid #4b6cb7;
+            color: #4b6cb7;
+        }
+
+        .btn-small-outline:hover {
+            background: #f0f4ff;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #cbd5e0;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+
+        /* Mobile Notification Cards */
+        .mobile-notification-cards {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .mobile-notification-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-notification-card.unread {
+            background: #f8faff;
+            border-left-color: #4b6cb7;
+        }
+
+        .mobile-notification-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mobile-notification-title {
+            font-weight: 600;
+            color: #2d3748;
+            flex: 1;
+        }
+
+        .mobile-notification-body {
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .mobile-notification-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .mobile-notification-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mobile-notification-actions .btn-small {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #a0aec0;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #4b6cb7;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group label {
+            font-weight: 500;
+        }
+
+        /* Filter Modal Styles */
+        .filter-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Notification Detail Styles */
+        .notification-detail {
+            padding: 20px 0;
+        }
+
+        .notification-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .notification-detail-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .notification-detail-body {
+            padding: 20px 0;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .notification-detail-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .notification-detail-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #718096;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .filter-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-filter {
+                width: 100%;
+            }
+
+            .notification-filters {
+                gap: 10px;
+            }
+
+            .notification-filter {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .notification-actions {
+                flex-direction: column;
+            }
+
+            .notification-actions .btn {
+                justify-content: center;
+            }
+
+            .notification-cards {
+                display: none;
+            }
+
+            .mobile-notification-cards {
+                display: grid;
+            }
+
+            .notification-card {
+                flex-direction: column;
+            }
+
+            .notification-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .notification-actions-small {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .modal {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .user-info span {
+                display: none;
+            }
+
+            .mobile-notification-actions {
+                flex-direction: column;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/company/dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/company/tallent-poll.html"><i class="fas fa-database"></i> Talent Pool</a></li>
+                <li><a href="/pages/company/placement-drives.html"><i class="fas fa-briefcase"></i> Placement Drives</a>
+                </li>
+                <li><a href="/pages/company/skill-demand-hiring.html"><i class="fas fa-chart-line"></i> Skill Demand
+                        Hiring</a></li>
+                <li><a href="/pages/company/saved-candidate.html"><i class="fas fa-heart"></i> Saved Candidates</a></li>
+                <li class="active"><a href="/pages/company/notifications.html"><i class="fas fa-bell"></i>
+                        Notifications</a></li>
+                <li><a href="/pages/company/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/company/help-n-support.html"><i class="fas fa-question-circle"></i> Help &
+                        Support</a></li>
+                <li><a href="/pages/company/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Notifications</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="notificationSearch" placeholder="Search notifications...">
+                    </div>
+                    <button class="filter-button" id="filterModalBtn">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notification Filters -->
+            <div class="notification-filters">
+                <div class="notification-filter active" data-filter="all">
+                    <i class="fas fa-bell"></i> All Notifications
+                </div>
+                <div class="notification-filter" data-filter="unread">
+                    <i class="fas fa-envelope"></i> Unread
+                </div>
+                <div class="notification-filter" data-filter="drive">
+                    <i class="fas fa-briefcase"></i> Placement Drives
+                </div>
+                <div class="notification-filter" data-filter="message">
+                    <i class="fas fa-comment"></i> Messages
+                </div>
+            </div>
+
+            <!-- Notification Actions -->
+            <div class="notification-actions">
+                <button class="btn btn-primary" id="markAllReadBtn">
+                    <i class="fas fa-envelope-open"></i> Mark All as Read
+                </button>
+                <button class="btn btn-outline" id="clearAllBtn">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+
+            <!-- Desktop Notification Cards -->
+            <div class="notification-cards" id="notificationCards">
+                <!-- Notifications will be populated by JavaScript -->
+            </div>
+
+            <!-- Mobile Notification Cards -->
+            <div class="mobile-notification-cards" id="mobileNotificationCards">
+                <!-- Mobile notifications will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="modal-overlay" id="filterModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Filter Notifications</h2>
+                <button class="modal-close" id="filterModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="filterForm">
+                    <div class="filter-options">
+                        <div class="form-group">
+                            <label class="form-label">Notification Type</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterDrive" name="type" value="drive" checked>
+                                <label for="filterDrive">Placement Drives</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterMessage" name="type" value="message" checked>
+                                <label for="filterMessage">Messages</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterSystem" name="type" value="system" checked>
+                                <label for="filterSystem">System</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterAlert" name="type" value="alert" checked>
+                                <label for="filterAlert">Alerts</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterRead" name="status" value="read" checked>
+                                <label for="filterRead">Read</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="filterUnread" name="status" value="unread" checked>
+                                <label for="filterUnread">Unread</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="filterDate">Date Range</label>
+                        <select class="form-control" id="filterDate" name="date">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">Past Week</option>
+                            <option value="month">Past Month</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="customDateRange" style="display: none;">
+                        <div style="display: flex; gap: 15px;">
+                            <div style="flex: 1;">
+                                <label class="form-label">From Date</label>
+                                <input type="date" class="form-control" name="fromDate">
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="form-label">To Date</label>
+                                <input type="date" class="form-control" name="toDate">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="filterResetBtn">Reset</button>
+                <button class="btn btn-primary" id="filterApplyBtn">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Detail Modal -->
+    <div class="modal-overlay" id="notificationDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Notification Details</h2>
+                <button class="modal-close" id="notificationDetailModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-detail" id="notificationDetailContent">
+                    <!-- Notification details will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="notificationReplyBtn">Reply</button>
+                <button class="btn btn-primary" id="notificationCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample notification data
+        const notificationsData = [
+            {
+                id: 1,
+                type: 'drive',
+                title: 'New Drive: Acme Corp',
+                body: 'A new placement drive for Frontend Engineer has been scheduled for September 12th. The drive will focus on candidates with React.js and Node.js experience. Please review the candidate requirements and prepare your team accordingly.',
+                time: '2 hours ago',
+                read: false,
+                date: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+                details: {
+                    company: 'Acme Corp',
+                    position: 'Frontend Engineer',
+                    date: 'September 12, 2023',
+                    requirements: 'React.js, Node.js, JavaScript, HTML/CSS',
+                    location: 'Remote',
+                    salary: '$80,000 - $100,000'
+                }
+            },
+            {
+                id: 2,
+                type: 'message',
+                title: 'Message from Sarah Johnson',
+                body: 'Thanks for the interview opportunity! I look forward to hearing from you soon. I wanted to follow up on the Frontend Developer position we discussed last week.',
+                time: '5 hours ago',
+                read: false,
+                date: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+                details: {
+                    sender: 'Sarah Johnson',
+                    position: 'Frontend Developer',
+                    message: 'Thanks for the interview opportunity! I look forward to hearing from you soon. I wanted to follow up on the Frontend Developer position we discussed last week. I\'m very interested in joining your team and believe my skills align well with your requirements.',
+                    contact: 'sarah.johnson@email.com'
+                }
+            },
+            {
+                id: 3,
+                type: 'drive',
+                title: 'Drive Update: Innotech',
+                body: 'The placement drive status has been changed to Open. Candidates can now apply. We have received 25 applications so far.',
+                time: '1 day ago',
+                read: true,
+                date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                details: {
+                    company: 'Innotech',
+                    position: 'Full Stack Developer',
+                    status: 'Open',
+                    applications: 25,
+                    date: 'September 15, 2023',
+                    location: 'On-site'
+                }
+            },
+            {
+                id: 4,
+                type: 'system',
+                title: 'System Maintenance',
+                body: 'Scheduled maintenance will occur this weekend. The system may be unavailable for 2 hours.',
+                time: '2 days ago',
+                read: true,
+                date: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
+                details: {
+                    type: 'System Maintenance',
+                    date: 'September 9-10, 2023',
+                    time: '2:00 AM - 4:00 AM EST',
+                    impact: 'System may be unavailable during this time',
+                    contact: 'support@talentconnect.com'
+                }
+            },
+            {
+                id: 5,
+                type: 'alert',
+                title: 'Candidate Response Required',
+                body: 'Michael Chen has accepted your interview invitation. Please schedule the interview.',
+                time: '3 days ago',
+                read: false,
+                date: new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString(),
+                details: {
+                    candidate: 'Michael Chen',
+                    position: 'Backend Engineer',
+                    status: 'Interview Accepted',
+                    action: 'Schedule Interview',
+                    contact: 'michael.chen@email.com',
+                    phone: '(555) 123-4567'
+                }
+            }
+        ];
+
+        // DOM Elements
+        const notificationCards = document.getElementById('notificationCards');
+        const mobileNotificationCards = document.getElementById('mobileNotificationCards');
+        const notificationSearch = document.getElementById('notificationSearch');
+        const notificationFilters = document.querySelectorAll('.notification-filter');
+        const markAllReadBtn = document.getElementById('markAllReadBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+
+        // Modal Elements
+        const filterModal = document.getElementById('filterModal');
+        const filterModalBtn = document.getElementById('filterModalBtn');
+        const filterModalClose = document.getElementById('filterModalClose');
+        const filterForm = document.getElementById('filterForm');
+        const filterResetBtn = document.getElementById('filterResetBtn');
+        const filterApplyBtn = document.getElementById('filterApplyBtn');
+        const filterDate = document.getElementById('filterDate');
+        const customDateRange = document.getElementById('customDateRange');
+
+        const notificationDetailModal = document.getElementById('notificationDetailModal');
+        const notificationDetailModalClose = document.getElementById('notificationDetailModalClose');
+        const notificationDetailContent = document.getElementById('notificationDetailContent');
+        const notificationReplyBtn = document.getElementById('notificationReplyBtn');
+        const notificationCloseBtn = document.getElementById('notificationCloseBtn');
+
+        // Current filter state
+        let currentFilters = {
+            search: '',
+            type: ['all'],
+            status: ['all'],
+            date: 'all'
+        };
+
+        // Initialize notifications display
+        renderNotifications();
+
+        // Notification filter functionality
+        notificationFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                notificationFilters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+
+                currentFilters.type = [filter.getAttribute('data-filter')];
+                renderNotifications();
+            });
+        });
+
+        // Close modal when clicking outside or on close button
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            const closeBtn = modal.querySelector('.modal-close');
+
+            closeBtn.addEventListener('click', function () {
+                modal.classList.remove('active');  // ← Use classList instead
+            });
+
+            window.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.classList.remove('active');  // ← Use classList instead
+                }
+            });
+        });
+
+        // Mark all as read functionality
+        markAllReadBtn.addEventListener('click', () => {
+            notificationsData.forEach(notification => {
+                notification.read = true;
+            });
+            renderNotifications();
+            swal('Success', 'All notifications marked as read', 'success');
+        });
+
+        // Clear all functionality
+        clearAllBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all notifications?')) {
+                notificationsData.length = 0;
+                renderNotifications();
+                swal('Success', 'All notifications cleared', 'success');
+            }
+        });
+
+        // Search functionality
+        notificationSearch.addEventListener('input', () => {
+            currentFilters.search = notificationSearch.value.toLowerCase();
+            renderNotifications();
+        });
+
+        // Filter Modal functionality
+        filterModalBtn.addEventListener('click', () => {
+            filterModal.classList.add('active');
+        });
+
+        filterModalClose.addEventListener('click', () => {
+            filterModal.classList.remove('active');
+        });
+
+        filterResetBtn.addEventListener('click', () => {
+            filterForm.reset();
+            customDateRange.style.display = 'none';
+        });
+
+        filterApplyBtn.addEventListener('click', () => {
+            // Get selected types
+            const typeCheckboxes = filterForm.querySelectorAll('input[name="type"]:checked');
+            currentFilters.type = typeCheckboxes.length > 0 ?
+                Array.from(typeCheckboxes).map(cb => cb.value) : ['all'];
+
+            // Get selected statuses
+            const statusCheckboxes = filterForm.querySelectorAll('input[name="status"]:checked');
+            currentFilters.status = statusCheckboxes.length > 0 ?
+                Array.from(statusCheckboxes).map(cb => cb.value) : ['all'];
+
+            // Get date filter
+            currentFilters.date = filterDate.value;
+
+            // Get custom date range if applicable
+            if (currentFilters.date === 'custom') {
+                const fromDate = filterForm.querySelector('input[name="fromDate"]').value;
+                const toDate = filterForm.querySelector('input[name="toDate"]').value;
+                currentFilters.customDateRange = { fromDate, toDate };
+            }
+
+            filterModal.classList.remove('active');
+            renderNotifications();
+        });
+
+        // Show/hide custom date range
+        filterDate.addEventListener('change', () => {
+            if (filterDate.value === 'custom') {
+                customDateRange.style.display = 'block';
+            } else {
+                customDateRange.style.display = 'none';
+            }
+        });
+
+        // Notification Detail Modal functionality
+        notificationDetailModalClose.addEventListener('click', () => {
+            notificationDetailModal.classList.remove('active');
+        });
+
+        notificationCloseBtn.addEventListener('click', () => {
+            notificationDetailModal.classList.remove('active');
+        });
+
+        notificationReplyBtn.addEventListener('click', () => {
+            swal('Reply', 'Reply functionality would be implemented here', 'info');
+        });
+
+        // Function to render notifications
+        function renderNotifications() {
+            const searchTerm = currentFilters.search;
+
+            // Filter notifications based on search term and active filters
+            const filteredNotifications = notificationsData.filter(notification => {
+                // Search filter
+                const matchesSearch = searchTerm === '' ||
+                    notification.title.toLowerCase().includes(searchTerm) ||
+                    notification.body.toLowerCase().includes(searchTerm);
+
+                // Type filter
+                const matchesType = currentFilters.type.includes('all') ||
+                    currentFilters.type.includes(notification.type);
+
+                // Status filter
+                const matchesStatus = currentFilters.status.includes('all') ||
+                    (currentFilters.status.includes('read') && notification.read) ||
+                    (currentFilters.status.includes('unread') && !notification.read);
+
+                // Date filter
+                let matchesDate = true;
+                const notificationDate = new Date(notification.date);
+                const today = new Date();
+
+                if (currentFilters.date === 'today') {
+                    matchesDate = notificationDate.toDateString() === today.toDateString();
+                } else if (currentFilters.date === 'week') {
+                    const oneWeekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                    matchesDate = notificationDate >= oneWeekAgo;
+                } else if (currentFilters.date === 'month') {
+                    const oneMonthAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+                    matchesDate = notificationDate >= oneMonthAgo;
+                } else if (currentFilters.date === 'custom' && currentFilters.customDateRange) {
+                    const fromDate = new Date(currentFilters.customDateRange.fromDate);
+                    const toDate = new Date(currentFilters.customDateRange.toDate);
+                    toDate.setHours(23, 59, 59, 999); // End of day
+                    matchesDate = notificationDate >= fromDate && notificationDate <= toDate;
+                }
+
+                return matchesSearch && matchesType && matchesStatus && matchesDate;
+            });
+
+            // Clear existing content
+            notificationCards.innerHTML = '';
+            mobileNotificationCards.innerHTML = '';
+
+            if (filteredNotifications.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <i class="far fa-bell"></i>
+                    <h3>No notifications found</h3>
+                    <p>You're all caught up! There are no notifications to display.</p>
+                `;
+
+                notificationCards.appendChild(emptyState);
+                mobileNotificationCards.appendChild(emptyState.cloneNode(true));
+                return;
+            }
+
+            // Render desktop notification cards
+            filteredNotifications.forEach(notification => {
+                const notificationCard = document.createElement('div');
+                notificationCard.className = `notification-card ${notification.read ? '' : 'unread'}`;
+                notificationCard.innerHTML = `
+                    <div class="notification-icon ${notification.type}">
+                        <i class="${getNotificationIcon(notification.type)}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-body">${notification.body}</div>
+                        <div class="notification-meta">
+                            <div class="notification-time">
+                                <i class="far fa-clock"></i> ${notification.time}
+                            </div>
+                            <span class="notification-tag ${getNotificationTagClass(notification.type)}">
+                                ${getNotificationTagText(notification.type)}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="notification-actions-small">
+                        <button class="btn-small btn-small-outline" data-id="${notification.id}" data-action="toggle">
+                            <i class="fas ${notification.read ? 'fa-envelope' : 'fa-envelope-open'}"></i> 
+                            ${notification.read ? 'Mark Unread' : 'Mark Read'}
+                        </button>
+                        <button class="btn-small btn-small-outline" data-id="${notification.id}" data-action="view">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                `;
+
+                notificationCards.appendChild(notificationCard);
+            });
+
+            // Render mobile notification cards
+            filteredNotifications.forEach(notification => {
+                const mobileNotificationCard = document.createElement('div');
+                mobileNotificationCard.className = `mobile-notification-card ${notification.read ? '' : 'unread'}`;
+                mobileNotificationCard.innerHTML = `
+                    <div class="mobile-notification-header">
+                        <div class="notification-icon ${notification.type}">
+                            <i class="${getNotificationIcon(notification.type)}"></i>
+                        </div>
+                        <div class="mobile-notification-title">${notification.title}</div>
+                    </div>
+                    <div class="mobile-notification-body">${notification.body}</div>
+                    <div class="mobile-notification-meta">
+                        <div class="notification-time">
+                            <i class="far fa-clock"></i> ${notification.time}
+                        </div>
+                        <span class="notification-tag ${getNotificationTagClass(notification.type)}">
+                            ${getNotificationTagText(notification.type)}
+                        </span>
+                    </div>
+                    <div class="mobile-notification-actions">
+                        <button class="btn-small btn-small-outline" data-id="${notification.id}" data-action="toggle">
+                            <i class="fas ${notification.read ? 'fa-envelope' : 'fa-envelope-open'}"></i> 
+                            ${notification.read ? 'Mark Unread' : 'Mark Read'}
+                        </button>
+                        <button class="btn-small btn-small-outline" data-id="${notification.id}" data-action="view">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                `;
+
+                mobileNotificationCards.appendChild(mobileNotificationCard);
+            });
+
+            // Add event listeners to buttons
+            addEventListenersToButtons();
+        }
+
+        // Function to get notification icon based on type
+        function getNotificationIcon(type) {
+            switch (type) {
+                case 'drive': return 'fas fa-briefcase';
+                case 'message': return 'fas fa-comment';
+                case 'system': return 'fas fa-cog';
+                case 'alert': return 'fas fa-exclamation-triangle';
+                default: return 'fas fa-bell';
+            }
+        }
+
+        // Function to get notification tag class based on type
+        function getNotificationTagClass(type) {
+            switch (type) {
+                case 'drive': return 'tag-drive';
+                case 'message': return 'tag-message';
+                case 'system': return 'tag-system';
+                case 'alert': return 'tag-alert';
+                default: return 'tag-drive';
+            }
+        }
+
+        // Function to get notification tag text based on type
+        function getNotificationTagText(type) {
+            switch (type) {
+                case 'drive': return 'Drive';
+                case 'message': return 'Message';
+                case 'system': return 'System';
+                case 'alert': return 'Alert';
+                default: return 'Notification';
+            }
+        }
+
+        // Function to add event listeners to notification action buttons
+        function addEventListenersToButtons() {
+            const buttons = document.querySelectorAll('.notification-actions-small .btn-small, .mobile-notification-actions .btn-small');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const notificationId = parseInt(this.getAttribute('data-id'));
+                    const action = this.getAttribute('data-action');
+
+                    handleNotificationAction(notificationId, action);
+                });
+            });
+        }
+
+        // Function to handle notification actions
+        function handleNotificationAction(notificationId, action) {
+            const notificationIndex = notificationsData.findIndex(notification => notification.id === notificationId);
+
+            if (notificationIndex === -1) return;
+
+            switch (action) {
+                case 'toggle':
+                    notificationsData[notificationIndex].read = !notificationsData[notificationIndex].read;
+                    renderNotifications();
+                    swal('Success', `Notification marked as ${notificationsData[notificationIndex].read ? 'read' : 'unread'}`, 'success');
+                    break;
+                case 'view':
+                    showNotificationDetail(notificationsData[notificationIndex]);
+                    break;
+            }
+        }
+
+        // Function to show notification detail in modal
+        function showNotificationDetail(notification) {
+            // Mark as read when viewing
+            if (!notification.read) {
+                notification.read = true;
+                renderNotifications();
+            }
+
+            // Build notification detail content based on type
+            let detailHTML = '';
+
+            if (notification.type === 'drive') {
+                detailHTML = `
+                    <div class="notification-detail-header">
+                        <div class="notification-icon ${notification.type}">
+                            <i class="${getNotificationIcon(notification.type)}"></i>
+                        </div>
+                        <h2 class="notification-detail-title">${notification.title}</h2>
+                    </div>
+                    <div class="notification-detail-body">
+                        <p>${notification.body}</p>
+                        <div style="margin-top: 20px;">
+                            <h3 style="margin-bottom: 15px;">Drive Details</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <strong>Company:</strong> ${notification.details.company}
+                                </div>
+                                <div>
+                                    <strong>Position:</strong> ${notification.details.position}
+                                </div>
+                                <div>
+                                    <strong>Date:</strong> ${notification.details.date}
+                                </div>
+                                <div>
+                                    <strong>Location:</strong> ${notification.details.location}
+                                </div>
+                                <div>
+                                    <strong>Salary Range:</strong> ${notification.details.salary}
+                                </div>
+                                <div>
+                                    <strong>Requirements:</strong> ${notification.details.requirements}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-detail-meta">
+                        <div class="notification-detail-meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>${notification.time}</span>
+                        </div>
+                        <div class="notification-detail-meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>${getNotificationTagText(notification.type)}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (notification.type === 'message') {
+                detailHTML = `
+                    <div class="notification-detail-header">
+                        <div class="notification-icon ${notification.type}">
+                            <i class="${getNotificationIcon(notification.type)}"></i>
+                        </div>
+                        <h2 class="notification-detail-title">${notification.title}</h2>
+                    </div>
+                    <div class="notification-detail-body">
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 10px;">Message Details</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <strong>From:</strong> ${notification.details.sender}
+                                </div>
+                                <div>
+                                    <strong>Position:</strong> ${notification.details.position}
+                                </div>
+                                <div>
+                                    <strong>Contact:</strong> ${notification.details.contact}
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Message</h3>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                                ${notification.details.message}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-detail-meta">
+                        <div class="notification-detail-meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>${notification.time}</span>
+                        </div>
+                        <div class="notification-detail-meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>${getNotificationTagText(notification.type)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Generic detail view for other types
+                detailHTML = `
+                    <div class="notification-detail-header">
+                        <div class="notification-icon ${notification.type}">
+                            <i class="${getNotificationIcon(notification.type)}"></i>
+                        </div>
+                        <h2 class="notification-detail-title">${notification.title}</h2>
+                    </div>
+                    <div class="notification-detail-body">
+                        <p>${notification.body}</p>
+                        ${notification.details ? `
+                            <div style="margin-top: 20px;">
+                                <h3 style="margin-bottom: 15px;">Additional Details</h3>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    ${Object.entries(notification.details).map(([key, value]) => `
+                                        <div>
+                                            <strong>${key.charAt(0).toUpperCase() + key.slice(1)}:</strong> ${value}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="notification-detail-meta">
+                        <div class="notification-detail-meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>${notification.time}</span>
+                        </div>
+                        <div class="notification-detail-meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>${getNotificationTagText(notification.type)}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            notificationDetailContent.innerHTML = detailHTML;
+            notificationDetailModal.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

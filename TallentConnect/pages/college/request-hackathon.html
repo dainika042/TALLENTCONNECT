@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Hackathon - TalentConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-dropdown {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        /* Hackathon Cards */
+        .hackathons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .hackathon-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hackathon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .hackathon-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hackathon-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hackathon-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .hackathon-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .status-ongoing {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-completed {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .hackathon-body {
+            padding: 20px;
+        }
+
+        .hackathon-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .info-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+
+        .hackathon-participants {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .participant-avatars {
+            display: flex;
+            margin-right: 10px;
+        }
+
+        .participant-avatars img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-left: -10px;
+        }
+
+        .participant-avatars img:first-child {
+            margin-left: 0;
+        }
+
+        .participant-count {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .hackathon-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-submit {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #3a559d;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Checkbox Styles */
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #eee;
+            border-radius: 4px;
+        }
+
+        .checkbox-container:hover input~.checkmark {
+            background-color: #ccc;
+        }
+
+        .checkbox-container input:checked~.checkmark {
+            background-color: #4b6cb7;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked~.checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Tabs */
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .detail-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .detail-tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .detail-content {
+            display: none;
+        }
+
+        .detail-content.active {
+            display: block;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hackathons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>TalentConnect College Portal</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Dr. Robert Miller</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i> Student
+                        Management</a></li>
+                <li><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i> Company
+                        Partnerships</a></li>
+                <li><a href="/pages/college/request-internhsip.html"><i class="fas fa-chalkboard-teacher"></i> Request
+                        Internship</a></li>
+                <li><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i> Placement
+                        Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li class="active"><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i> Request
+                        Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Hackathon Management</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search hackathons...">
+                    </div>
+                    <select class="filter-dropdown">
+                        <option>All Status</option>
+                        <option>Upcoming</option>
+                        <option>Ongoing</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Hackathon Management Portal</h2>
+                    <p>Organize hackathons, track participation, and foster innovation among students.</p>
+                </div>
+                <button class="btn" id="requestHackathonBtn"><i class="fas fa-plus"></i> Request New Hackathon</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Hackathons</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Organized this year</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Hackathons</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Currently running</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Student Participation</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">420</div>
+                    <div class="stat-label">Total participants</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Success Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Completed successfully</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="batch-actions">
+                    <button class="btn btn-view" id="exportHackathonsBtn"><i class="fas fa-download"></i> Export
+                        Data</button>
+                    <button class="btn btn-primary" id="sendAnnouncementBtn"><i class="fas fa-bullhorn"></i> Send
+                        Announcement</button>
+                </div>
+                <div class="view-controls">
+                    <div class="view-options">
+                        <button class="btn btn-primary" id="requestHackathonBtn2"><i class="fas fa-plus"></i> Request
+                            New Hackathon</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hackathons Grid -->
+            <div class="hackathons-grid">
+                <!-- Hackathon Card 1 -->
+                <div class="hackathon-card">
+                    <div class="hackathon-header">
+                        <div>
+                            <div class="hackathon-title">AI Innovation Challenge</div>
+                            <div class="hackathon-date">Nov 15-17, 2023</div>
+                        </div>
+                        <span class="hackathon-status status-upcoming">Upcoming</span>
+                    </div>
+                    <div class="hackathon-body">
+                        <div class="hackathon-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Main Campus - Tech Center</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>48 Hours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>Teams of 3-5</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>All Branches</span>
+                            </div>
+                        </div>
+                        <div class="hackathon-participants">
+                            <div class="participant-avatars">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&1" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Participant">
+                            </div>
+                            <div class="participant-count">+42 registered</div>
+                        </div>
+                        <p>Focus on developing AI solutions for real-world problems. Open to all students with basic
+                            programming knowledge.</p>
+                    </div>
+                    <div class="hackathon-footer">
+                        <button class="btn btn-view view-hackathon" data-id="1">View Details</button>
+                        <button class="btn btn-primary edit-hackathon" data-id="1">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Hackathon Card 2 -->
+                <div class="hackathon-card">
+                    <div class="hackathon-header">
+                        <div>
+                            <div class="hackathon-title">Blockchain Hackathon</div>
+                            <div class="hackathon-date">Oct 20-22, 2023</div>
+                        </div>
+                        <span class="hackathon-status status-ongoing">Ongoing</span>
+                    </div>
+                    <div class="hackathon-body">
+                        <div class="hackathon-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Virtual Event</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>36 Hours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>Teams of 2-4</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>CS & IT Only</span>
+                            </div>
+                        </div>
+                        <div class="hackathon-participants">
+                            <div class="participant-avatars">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&2" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&3" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Participant">
+                            </div>
+                            <div class="participant-count">+28 registered</div>
+                        </div>
+                        <p>Create innovative blockchain solutions. Mentors from industry partners will be available for
+                            guidance.</p>
+                    </div>
+                    <div class="hackathon-footer">
+                        <button class="btn btn-view view-hackathon" data-id="2">View Details</button>
+                        <button class="btn btn-primary edit-hackathon" data-id="2">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Hackathon Card 3 -->
+                <div class="hackathon-card">
+                    <div class="hackathon-header">
+                        <div>
+                            <div class="hackathon-title">Sustainability Tech Challenge</div>
+                            <div class="hackathon-date">Sep 5-7, 2023</div>
+                        </div>
+                        <span class="hackathon-status status-completed">Completed</span>
+                    </div>
+                    <div class="hackathon-body">
+                        <div class="hackathon-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Engineering Building</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>24 Hours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>Individual or Teams</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>All Branches</span>
+                            </div>
+                        </div>
+                        <div class="hackathon-participants">
+                            <div class="participant-avatars">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=male&4" alt="Participant">
+                                <img src="https://xsgames.co/randomusers/avatar.php?g=female&5" alt="Participant">
+                            </div>
+                            <div class="participant-count">65 participants</div>
+                        </div>
+                        <p>Develop tech solutions for environmental sustainability. Winners received internship
+                            opportunities.</p>
+                    </div>
+                    <div class="hackathon-footer">
+                        <button class="btn btn-view view-hackathon" data-id="3">View Details</button>
+                        <button class="btn btn-primary edit-hackathon" data-id="3">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                <span class="pagination-info">Page 1 of 3</span>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Hackathon Modal -->
+    <div class="modal-overlay" id="requestHackathonModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Request New Hackathon</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="requestHackathonForm">
+                    <div class="form-group">
+                        <label for="hackathonTitle">Hackathon Title</label>
+                        <input type="text" id="hackathonTitle" class="form-control"
+                            placeholder="e.g., AI Innovation Challenge" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hackathonStartDate">Start Date</label>
+                            <input type="date" id="hackathonStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hackathonEndDate">End Date</label>
+                            <input type="date" id="hackathonEndDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hackathonLocation">Location</label>
+                            <input type="text" id="hackathonLocation" class="form-control"
+                                placeholder="e.g., Main Campus - Tech Center" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hackathonMode">Mode</label>
+                            <select id="hackathonMode" class="form-control" required>
+                                <option value="">Select Mode</option>
+                                <option value="in-person">In-Person</option>
+                                <option value="virtual">Virtual</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hackathonDescription">Description</label>
+                        <textarea id="hackathonDescription" class="form-control" rows="3"
+                            placeholder="Describe the hackathon theme, goals, and expectations..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teamSizeMin">Minimum Team Size</label>
+                            <input type="number" id="teamSizeMin" class="form-control" min="1" max="10" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="teamSizeMax">Maximum Team Size</label>
+                            <input type="number" id="teamSizeMax" class="form-control" min="1" max="10" value="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Eligible Branches</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="cs" checked> Computer Science
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="it" checked> Information Technology
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="ece"> Electronics & Communication
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="me"> Mechanical Engineering
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="ce"> Civil Engineering
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="branches" value="all"> All Branches
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hackathonPrize">Prize Information</label>
+                        <textarea id="hackathonPrize" class="form-control" rows="2"
+                            placeholder="Describe prizes, awards, or recognition for winners..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hackathonResources">Additional Resources (Optional)</label>
+                        <input type="file" id="hackathonResources" class="form-control" multiple>
+                        <small class="form-text">Upload any guidelines, rules, or resource materials</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelRequestHackathon">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hackathon Details Modal -->
+    <div class="modal-overlay" id="hackathonDetailsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hackathon Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-tabs">
+                    <div class="detail-tab active" data-tab="overview">Overview</div>
+                    <div class="detail-tab" data-tab="participants">Participants</div>
+                    <div class="detail-tab" data-tab="submissions">Submissions</div>
+                    <div class="detail-tab" data-tab="results">Results</div>
+                </div>
+
+                <div class="detail-content active" id="overview-tab">
+                    <div class="hackathon-header" style="margin-bottom: 20px;">
+                        <div>
+                            <div class="hackathon-title" id="detail-title">AI Innovation Challenge</div>
+                            <div class="hackathon-date" id="detail-date">Nov 15-17, 2023</div>
+                        </div>
+                        <span class="hackathon-status status-upcoming" id="detail-status">Upcoming</span>
+                    </div>
+
+                    <div class="hackathon-info" style="margin-bottom: 20px;">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="detail-location">Main Campus - Tech Center</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="detail-duration">48 Hours</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <span id="detail-team-size">Teams of 3-5</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span id="detail-branches">All Branches</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <p id="detail-description">Focus on developing AI solutions for real-world problems. Open to all
+                            students with basic programming knowledge.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prize Information</label>
+                        <p id="detail-prize">Winning team receives $1000 cash prize and internship opportunities with
+                            our partner companies.</p>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="participants-tab">
+                    <h3>Registered Participants</h3>
+                    <div class="search-filter" style="margin-bottom: 20px;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search participants...">
+                        </div>
+                        <select class="filter-dropdown">
+                            <option>All Teams</option>
+                            <option>Individual Participants</option>
+                        </select>
+                    </div>
+
+                    <div class="participants-list">
+                        <div class="participant-item"
+                            style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female&1" alt="Participant"
+                                style="width: 40px; height: 40px; border-radius: 50%; margin-right: 15px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600;">Sophia Martinez</div>
+                                <div style="font-size: 14px; color: #718096;">Computer Science - Final Year</div>
+                            </div>
+                            <span class="status-badge status-ready">Team Lead</span>
+                        </div>
+                        <div class="participant-item"
+                            style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Participant"
+                                style="width: 40px; height: 40px; border-radius: 50%; margin-right: 15px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600;">Michael Chen</div>
+                                <div style="font-size: 14px; color: #718096;">Information Technology - Third Year</div>
+                            </div>
+                            <span class="status-badge status-improving">Team Member</span>
+                        </div>
+                        <div class="participant-item"
+                            style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                            <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Participant"
+                                style="width: 40px; height: 40px; border-radius: 50%; margin-right: 15px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600;">Emily Rodriguez</div>
+                                <div style="font-size: 14px; color: #718096;">Electronics & Communication - Final Year
+                                </div>
+                            </div>
+                            <span class="status-badge status-ready">Team Member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-content" id="submissions-tab">
+                    <h3>Project Submissions</h3>
+                    <p>Submissions will be available after the hackathon begins.</p>
+                </div>
+
+                <div class="detail-content" id="results-tab">
+                    <h3>Hackathon Results</h3>
+                    <p>Results will be available after the hackathon concludes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Hackathon Modal -->
+    <div class="modal-overlay" id="editHackathonModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Hackathon</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editHackathonForm">
+                    <div class="form-group">
+                        <label for="editHackathonTitle">Hackathon Title</label>
+                        <input type="text" id="editHackathonTitle" class="form-control"
+                            placeholder="e.g., AI Innovation Challenge" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editHackathonStartDate">Start Date</label>
+                            <input type="date" id="editHackathonStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editHackathonEndDate">End Date</label>
+                            <input type="date" id="editHackathonEndDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editHackathonLocation">Location</label>
+                            <input type="text" id="editHackathonLocation" class="form-control"
+                                placeholder="e.g., Main Campus - Tech Center" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editHackathonMode">Mode</label>
+                            <select id="editHackathonMode" class="form-control" required>
+                                <option value="">Select Mode</option>
+                                <option value="in-person">In-Person</option>
+                                <option value="virtual">Virtual</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editHackathonDescription">Description</label>
+                        <textarea id="editHackathonDescription" class="form-control" rows="3"
+                            placeholder="Describe the hackathon theme, goals, and expectations..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editTeamSizeMin">Minimum Team Size</label>
+                            <input type="number" id="editTeamSizeMin" class="form-control" min="1" max="10" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="editTeamSizeMax">Maximum Team Size</label>
+                            <input type="number" id="editTeamSizeMax" class="form-control" min="1" max="10" value="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Eligible Branches</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="cs" checked> Computer Science
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="it" checked> Information Technology
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="ece"> Electronics & Communication
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="me"> Mechanical Engineering
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="ce"> Civil Engineering
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="editBranches" value="all"> All Branches
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editHackathonPrize">Prize Information</label>
+                        <textarea id="editHackathonPrize" class="form-control" rows="2"
+                            placeholder="Describe prizes, awards, or recognition for winners..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editHackathonStatus">Status</label>
+                        <select id="editHackathonStatus" class="form-control" required>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelEditHackathon">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Announcement Modal -->
+    <div class="modal-overlay" id="sendAnnouncementModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Send Hackathon Announcement</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sendAnnouncementForm">
+                    <div class="form-group">
+                        <label for="announcementHackathon">Select Hackathon</label>
+                        <select id="announcementHackathon" class="form-control" required>
+                            <option value="">Select Hackathon</option>
+                            <option value="1">AI Innovation Challenge (Nov 15-17, 2023)</option>
+                            <option value="2">Blockchain Hackathon (Oct 20-22, 2023)</option>
+                            <option value="3">Sustainability Tech Challenge (Sep 5-7, 2023)</option>
+                            <option value="all">All Hackathons</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="announcementSubject">Subject</label>
+                        <input type="text" id="announcementSubject" class="form-control"
+                            placeholder="Announcement subject..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="announcementContent">Message</label>
+                        <textarea id="announcementContent" class="form-control" rows="5"
+                            placeholder="Type your announcement here..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="announcementPriority">Priority</label>
+                            <select id="announcementPriority" class="form-control">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="announcementCopy">
+                                <span class="checkmark"></span>
+                                Send a copy to my email
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelSendAnnouncement">Cancel</button>
+                        <button type="submit" class="btn btn-submit">Send Announcement</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal management functions
+        function setupModal(modalId, openSelectors, submitHandler) {
+            const modal = document.getElementById(modalId);
+            const closeBtn = modal.querySelector('.modal-close');
+
+            // Set up open triggers
+            document.querySelectorAll(openSelectors).forEach(btn => {
+                btn.addEventListener('click', () => modal.style.display = 'flex');
+            });
+
+            // Set up close triggers
+            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) modal.style.display = 'none';
+            });
+
+            // Set up form submission if provided
+            if (submitHandler) {
+                const form = modal.querySelector('form');
+                if (form) form.addEventListener('submit', submitHandler);
+            }
+        }
+
+        // Request Hackathon Modal
+        setupModal('requestHackathonModal', '#requestHackathonBtn, #requestHackathonBtn2', function (e) {
+            e.preventDefault();
+            const title = document.getElementById('hackathonTitle').value;
+            const startDate = document.getElementById('hackathonStartDate').value;
+
+            alert(`Hackathon "${title}" starting on ${startDate} has been requested successfully!`);
+            document.getElementById('requestHackathonModal').style.display = 'none';
+            this.reset();
+        });
+
+        // Hackathon Details Modal
+        setupModal('hackathonDetailsModal', '.view-hackathon');
+
+        // Edit Hackathon Modal
+        setupModal('editHackathonModal', '.edit-hackathon', function (e) {
+            e.preventDefault();
+            const title = document.getElementById('editHackathonTitle').value;
+
+            alert(`Hackathon "${title}" has been updated successfully!`);
+            document.getElementById('editHackathonModal').style.display = 'none';
+        });
+
+        // Send Announcement Modal
+        setupModal('sendAnnouncementModal', '#sendAnnouncementBtn', function (e) {
+            e.preventDefault();
+            const hackathon = document.getElementById('announcementHackathon').value;
+            const subject = document.getElementById('announcementSubject').value;
+
+            alert(`Announcement "${subject}" has been sent for the selected hackathon!`);
+            document.getElementById('sendAnnouncementModal').style.display = 'none';
+        });
+
+        // Tab functionality within modal
+        document.querySelectorAll('.detail-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.detail-tab, .detail-content').forEach(el => el.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Populate hackathon details when viewing
+        document.querySelectorAll('.view-hackathon').forEach(button => {
+            button.addEventListener('click', function () {
+                const card = this.closest('.hackathon-card');
+                const title = card.querySelector('.hackathon-title').textContent;
+                const date = card.querySelector('.hackathon-date').textContent;
+                const status = card.querySelector('.hackathon-status').textContent;
+                const location = card.querySelector('.info-item:nth-child(1) span').textContent;
+                const duration = card.querySelector('.info-item:nth-child(2) span').textContent;
+                const teamSize = card.querySelector('.info-item:nth-child(3) span').textContent;
+                const branches = card.querySelector('.info-item:nth-child(4) span').textContent;
+                const description = card.querySelector('p').textContent;
+
+                // Set details in modal
+                document.getElementById('detail-title').textContent = title;
+                document.getElementById('detail-date').textContent = date;
+                document.getElementById('detail-status').textContent = status;
+                document.getElementById('detail-location').textContent = location;
+                document.getElementById('detail-duration').textContent = duration;
+                document.getElementById('detail-team-size').textContent = teamSize;
+                document.getElementById('detail-branches').textContent = branches;
+                document.getElementById('detail-description').textContent = description;
+                document.getElementById('detail-prize').textContent = "Winning team receives $1000 cash prize and internship opportunities with our partner companies.";
+            });
+        });
+
+        // Populate edit form when editing
+        document.querySelectorAll('.edit-hackathon').forEach(button => {
+            button.addEventListener('click', function () {
+                const card = this.closest('.hackathon-card');
+                const title = card.querySelector('.hackathon-title').textContent;
+                const dateText = card.querySelector('.hackathon-date').textContent;
+                const status = card.querySelector('.hackathon-status').textContent.toLowerCase();
+                const location = card.querySelector('.info-item:nth-child(1) span').textContent;
+                const duration = card.querySelector('.info-item:nth-child(2) span').textContent;
+                const teamSize = card.querySelector('.info-item:nth-child(3) span').textContent;
+                const branches = card.querySelector('.info-item:nth-child(4) span').textContent;
+                const description = card.querySelector('p').textContent;
+
+                // Extract dates from dateText (format: "Nov 15-17, 2023")
+                const dateParts = dateText.split(' ');
+                const year = dateParts[2];
+                const month = new Date(Date.parse(dateParts[0] + " 1, " + year)).getMonth() + 1;
+                const dayRange = dateParts[1].split('-');
+                const startDay = dayRange[0];
+                const endDay = dayRange[1].replace(',', '');
+
+                // Format dates for input fields (YYYY-MM-DD)
+                const startDate = `${year}-${month.toString().padStart(2, '0')}-${startDay.padStart(2, '0')}`;
+                const endDate = `${year}-${month.toString().padStart(2, '0')}-${endDay.padStart(2, '0')}`;
+
+                // Set form values
+                document.getElementById('editHackathonTitle').value = title;
+                document.getElementById('editHackathonStartDate').value = startDate;
+                document.getElementById('editHackathonEndDate').value = endDate;
+                document.getElementById('editHackathonLocation').value = location;
+                document.getElementById('editHackathonMode').value = location === 'Virtual Event' ? 'virtual' : 'in-person';
+                document.getElementById('editHackathonDescription').value = description;
+
+                // Extract team size
+                const teamSizeMatch = teamSize.match(/(\d+)-(\d+)/);
+                if (teamSizeMatch) {
+                    document.getElementById('editTeamSizeMin').value = teamSizeMatch[1];
+                    document.getElementById('editTeamSizeMax').value = teamSizeMatch[2];
+                }
+
+                // Set branches
+                document.querySelectorAll('input[name="editBranches"]').forEach(checkbox => {
+                    checkbox.checked = branches === 'All Branches' ||
+                        (branches.includes('CS') && checkbox.value === 'cs') ||
+                        (branches.includes('IT') && checkbox.value === 'it') ||
+                        (branches.includes('Electronics') && checkbox.value === 'ece');
+                });
+
+                document.getElementById('editHackathonStatus').value = status;
+                document.getElementById('editHackathonPrize').value = "Winning team receives $1000 cash prize and internship opportunities with our partner companies.";
+            });
+        });
+
+        // Cancel buttons for modals
+        document.getElementById('cancelRequestHackathon')?.addEventListener('click', function () {
+            document.getElementById('requestHackathonModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelEditHackathon')?.addEventListener('click', function () {
+            document.getElementById('editHackathonModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelSendAnnouncement')?.addEventListener('click', function () {
+            document.getElementById('sendAnnouncementModal').style.display = 'none';
+        });
+
+        // Export functionality
+        document.getElementById('exportHackathonsBtn')?.addEventListener('click', function () {
+            alert('Exporting hackathon data...');
+        });
+
+        // All branches checkbox functionality
+        document.querySelectorAll('input[name="branches"][value="all"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                const isChecked = this.checked;
+                document.querySelectorAll('input[name="branches"]').forEach(cb => {
+                    if (cb !== this) cb.checked = isChecked;
+                });
+            });
+        });
+
+        document.querySelectorAll('input[name="editBranches"][value="all"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                const isChecked = this.checked;
+                document.querySelectorAll('input[name="editBranches"]').forEach(cb => {
+                    if (cb !== this) cb.checked = isChecked;
+                });
+            });
+        });
+
+        // Ensure "All Branches" is checked when all individual branches are checked
+        function updateAllBranchesCheckbox(branchesName) {
+            const checkboxes = document.querySelectorAll(`input[name="${branchesName}"]`);
+            const allCheckbox = document.querySelector(`input[name="${branchesName}"][value="all"]`);
+            const individualCheckboxes = Array.from(checkboxes).filter(cb => cb.value !== 'all');
+
+            const allIndividualChecked = individualCheckboxes.every(cb => cb.checked);
+            allCheckbox.checked = allIndividualChecked;
+        }
+
+        document.querySelectorAll('input[name="branches"]').forEach(checkbox => {
+            if (checkbox.value !== 'all') {
+                checkbox.addEventListener('change', () => updateAllBranchesCheckbox('branches'));
+            }
+        });
+
+        document.querySelectorAll('input[name="editBranches"]').forEach(checkbox => {
+            if (checkbox.value !== 'all') {
+                checkbox.addEventListener('change', () => updateAllBranchesCheckbox('editBranches'));
+            }
+        });
+
+        // Set minimum date to today for date inputs
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('hackathonStartDate').min = today;
+        document.getElementById('hackathonEndDate').min = today;
+        document.getElementById('editHackathonStartDate').min = today;
+        document.getElementById('editHackathonEndDate').min = today;
+
+        // Ensure end date is after start date
+        document.getElementById('hackathonStartDate').addEventListener('change', function () {
+            document.getElementById('hackathonEndDate').min = this.value;
+        });
+
+        document.getElementById('editHackathonStartDate').addEventListener('change', function () {
+            document.getElementById('editHackathonEndDate').min = this.value;
+        });
+
+        // Ensure max team size is not less than min team size
+        document.getElementById('teamSizeMin').addEventListener('change', function () {
+            const minValue = parseInt(this.value);
+            const maxInput = document.getElementById('teamSizeMax');
+            if (parseInt(maxInput.value) < minValue) {
+                maxInput.value = minValue;
+            }
+            maxInput.min = minValue;
+        });
+
+        document.getElementById('editTeamSizeMin').addEventListener('change', function () {
+            const minValue = parseInt(this.value);
+            const maxInput = document.getElementById('editTeamSizeMax');
+            if (parseInt(maxInput.value) < minValue) {
+                maxInput.value = minValue;
+            }
+            maxInput.min = minValue;
+        });
+    </script>
+</body>
+
+</html>

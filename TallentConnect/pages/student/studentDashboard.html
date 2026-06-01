@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Student Dashboard</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ----------------------------------------------------All btn modals */
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2d3748;
+        }
+
+        .close {
+            color: #718096;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #2d3748;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-group input,
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* Schedule Item Styles */
+        .schedule-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-date {
+            font-weight: 600;
+            color: #4b6cb7;
+            margin-bottom: 5px;
+        }
+
+        .schedule-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .schedule-details {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Drive List Styles */
+        .drive-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .drive-filter input,
+        .drive-filter select {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        .drive-list .drive-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .drive-list .drive-item:last-child {
+            border-bottom: none;
+        }
+
+        .drive-details {
+            color: #718096;
+            font-size: 14px;
+            margin: 5px 0 10px;
+        }
+
+        /* Modules Grid Styles */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .module-icon {
+            font-size: 24px;
+            color: #4b6cb7;
+            margin-bottom: 10px;
+        }
+
+        .module-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .module-progress {
+            margin-bottom: 15px;
+        }
+
+        .module-progress span {
+            font-size: 12px;
+            color: #718096;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Report Styles */
+        .report-section {
+            margin-bottom: 25px;
+        }
+
+        .report-section h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .chart-label {
+            width: 150px;
+            font-size: 14px;
+        }
+
+        .chart-value {
+            height: 25px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 600;
+            min-width: 50px;
+        }
+
+        .skill-comparison .comparison-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .skill-comparison .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ------------------------------------------------------------------ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-weight: 600;
+        }
+
+        .skill-level {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .drive-item,
+        .internship-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .drive-item:last-child,
+        .internship-item:last-child {
+            border-bottom: none;
+        }
+
+        .drive-title,
+        .internship-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .drive-date,
+        .internship-company {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .drive-date i,
+        .internship-company i {
+            margin-right: 5px;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: #f0f4ff;
+            color: #4b6cb7;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .badge i {
+            margin-right: 5px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/pages/student/studentDashboard.html"><i class="fas fa-home"></i>
+                        Dashboard</a></li>
+                <li><a href="/pages/student/coadingChallanges.html"><i class="fas fa-code"></i> Coding Challenges</a>
+                </li>
+                <li><a href="/pages/student/learningModules.html"> <i class="fas fa-graduation-cap"></i> Learning
+                        Modules</a></li>
+                <li><a href="/pages/student/mockInterviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a>
+                </li>
+                <li><a href="/pages/student/resume-builders.html"><i class="fas fa-file-alt"></i> Resume Builder</a>
+                </li>
+                <li><a href="/pages/student/peer-benchmarking.html"><i class="fas fa-chart-bar"></i> Peer
+                        Benchmarking</a></li>
+                <li><a href="/pages/student/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/student/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/student/logout.html" > <i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Student Dashboard</h1>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Welcome back, John!</h2>
+                    <p>You have 3 upcoming drives and 2 pending mock interviews scheduled.</p>
+                </div>
+                <button class="btn" id="viewScheduleBtn">View Schedule</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Resume Score</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">82%</div>
+                    <div class="stat-label">ATS Compatibility</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Coding Skills</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">76%</div>
+                    <div class="stat-label">Based on challenges</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 76%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Peer Ranking</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">Top 25%</div>
+                    <div class="stat-label">In your college</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Modules Completed</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">12/20</div>
+                    <div class="stat-label">Self-paced learning</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Upcoming Drives Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Upcoming Drives</h3>
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="drive-item">
+                            <div class="drive-title">Tech Solutions Inc. - Software Developer</div>
+                            <div class="drive-date"><i class="fas fa-clock"></i> 2 days left to apply</div>
+                        </div>
+                        <div class="drive-item">
+                            <div class="drive-title">DataWorks - Data Analyst</div>
+                            <div class="drive-date"><i class="fas fa-clock"></i> 5 days left to apply</div>
+                        </div>
+                        <div class="drive-item">
+                            <div class="drive-title">Cloud Innovations - DevOps Engineer</div>
+                            <div class="drive-date"><i class="fas fa-clock"></i> 1 week left to apply</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewDrivesBtn">View All Drives</button>
+                    </div>
+                </div>
+
+                <!-- Skill Progress Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Skill Progress</h3>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="skill-item">
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-level">Intermediate</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-name">Python</div>
+                            <div class="skill-level">Advanced</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-name">Data Structures</div>
+                            <div class="skill-level">Intermediate</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-name">Communication</div>
+                            <div class="skill-level">Beginner</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="takeAssessmentBtn">Take Assessment</button>
+                    </div>
+                </div>
+
+                <!-- Recommended Internships -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Recommended Internships</h3>
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="internship-item">
+                            <div class="internship-title">Frontend Developer Intern</div>
+                            <div class="internship-company"><i class="fas fa-building"></i> WebTech Solutions</div>
+                        </div>
+                        <div class="internship-item">
+                            <div class="internship-title">Data Science Intern</div>
+                            <div class="internship-company"><i class="fas fa-building"></i> Analytics Pro</div>
+                        </div>
+                        <div class="internship-item">
+                            <div class="internship-title">Backend Developer Intern</div>
+                            <div class="internship-company"><i class="fas fa-building"></i> ServerStack Inc.</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="requestInternshipBtn">Request Internship</button>
+                    </div>
+                </div>
+
+                <!-- Learning Badges -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Your Learning Badges</h3>
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="badge-container">
+                            <div class="badge"><i class="fas fa-code"></i> JavaScript Basics</div>
+                            <div class="badge"><i class="fas fa-database"></i> SQL Fundamentals</div>
+                            <div class="badge"><i class="fas fa-mobile"></i> Responsive Design</div>
+                            <div class="badge"><i class="fas fa-cloud"></i> Cloud Concepts</div>
+                            <div class="badge"><i class="fas fa-shield-alt"></i> Security Principles</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="exploreModulesBtn">Explore Modules</button>
+                    </div>
+                </div>
+
+                <!-- Mock Interview Feedback -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Mock Interview Feedback</h3>
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="skill-item">
+                            <div class="skill-name">Technical Knowledge</div>
+                            <div class="skill-level">8/10</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Communication</div>
+                            <div class="skill-level">6/10</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Problem Solving</div>
+                            <div class="skill-level">7/10</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Confidence</div>
+                            <div class="skill-level">6/10</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="scheduleInterviewBtn">Schedule Another</button>
+                    </div>
+                </div>
+
+                <!-- Peer Benchmarking -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Peer Benchmarking</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="skill-item">
+                            <div class="skill-name">Aptitude Test Score</div>
+                            <div class="skill-level">Top 30%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Coding Challenges</div>
+                            <div class="skill-level">Top 25%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Communication</div>
+                            <div class="skill-level">Top 40%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Module Completion</div>
+                            <div class="skill-level">Top 20%</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="seeReportBtn">See Detailed Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- View Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Schedule</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-item">
+                    <div class="schedule-date">Tomorrow, 10:00 AM</div>
+                    <div class="schedule-title">Mock Interview - Technical Round</div>
+                    <div class="schedule-details">With Industry Expert: Sarah Johnson</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-date">Day After Tomorrow, 2:00 PM</div>
+                    <div class="schedule-title">Coding Challenge Submission</div>
+                    <div class="schedule-details">Data Structures & Algorithms</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-date">This Friday, 11:00 AM</div>
+                    <div class="schedule-title">Career Counseling Session</div>
+                    <div class="schedule-details">With Career Advisor: Dr. Robert Chen</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="swal('Downloading...')">Export Calendar</button>
+                <button class="btn btn-view" onclick="swal('Added...')">Add to Google Calendar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View All Drives Modal -->
+    <div id="drivesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>All Placement Drives</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="drive-filter">
+                    <input type="text" placeholder="Search drives...">
+                    <select>
+                        <option>All Roles</option>
+                        <option>Software Developer</option>
+                        <option>Data Analyst</option>
+                        <option>DevOps Engineer</option>
+                    </select>
+                </div>
+                <div class="drive-list">
+                    <div class="drive-item">
+                        <div class="drive-title">Tech Solutions Inc. - Software Developer</div>
+                        <div class="drive-details">Location: Remote | Package: $80,000 | Deadline: 2 days</div>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-title">DataWorks - Data Analyst</div>
+                        <div class="drive-details">Location: New York | Package: $75,000 | Deadline: 5 days</div>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-title">Cloud Innovations - DevOps Engineer</div>
+                        <div class="drive-details">Location: San Francisco | Package: $95,000 | Deadline: 1 week</div>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Take Assessment Modal -->
+    <div id="assessmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Skill Assessment</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="assessmentForm">
+                    <div class="form-group">
+                        <label>Select Assessment Type:</label>
+                        <select required>
+                            <option value="">Choose an assessment</option>
+                            <option value="coding">Coding Skills</option>
+                            <option value="aptitude">Aptitude Test</option>
+                            <option value="communication">Communication Skills</option>
+                            <option value="technical">Technical Knowledge</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Difficulty Level:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="difficulty" value="beginner" required> Beginner</label>
+                            <label><input type="radio" name="difficulty" value="intermediate"> Intermediate</label>
+                            <label><input type="radio" name="difficulty" value="advanced"> Advanced</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Time Limit (minutes):</label>
+                        <input type="number" min="10" max="120" value="30" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="assessmentForm" class="btn btn-primary">Start Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Internship Modal -->
+    <div id="internshipModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request Internship</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="internshipForm">
+                    <div class="form-group">
+                        <label>Select Internship Role:</label>
+                        <select required>
+                            <option value="">Choose a role</option>
+                            <option value="frontend">Frontend Developer</option>
+                            <option value="backend">Backend Developer</option>
+                            <option value="data">Data Science</option>
+                            <option value="devops">DevOps Engineer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Start Date:</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (months):</label>
+                        <input type="number" min="1" max="12" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cover Letter:</label>
+                        <textarea placeholder="Briefly explain why you're interested in this internship..."
+                            rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="internshipForm" class="btn btn-primary">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explore Modules Modal -->
+    <div id="modulesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Learning Modules</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <div class="module-icon"><i class="fas fa-code"></i></div>
+                        <div class="module-title">JavaScript Fundamentals</div>
+                        <div class="module-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                            <span>65% Complete</span>
+                        </div>
+                        <button class="btn btn-primary">Continue</button>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon"><i class="fas fa-database"></i></div>
+                        <div class="module-title">Database Management</div>
+                        <div class="module-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%;"></div>
+                            </div>
+                            <span>30% Complete</span>
+                        </div>
+                        <button class="btn btn-primary">Start</button>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon"><i class="fas fa-cloud"></i></div>
+                        <div class="module-title">Cloud Computing</div>
+                        <div class="module-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <span>Not Started</span>
+                        </div>
+                        <button class="btn btn-primary">Enroll</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Mock Interview Modal -->
+    <div id="interviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Mock Interview</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="interviewForm">
+                    <div class="form-group">
+                        <label>Interview Type:</label>
+                        <select required>
+                            <option value="">Select interview type</option>
+                            <option value="technical">Technical Interview</option>
+                            <option value="hr">HR Interview</option>
+                            <option value="mixed">Mixed (Technical + HR)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date:</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time:</label>
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration:</label>
+                        <select required>
+                            <option value="30">30 minutes</option>
+                            <option value="45" selected>45 minutes</option>
+                            <option value="60">60 minutes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Focus Areas:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="focus" value="dsa"> Data Structures & Algorithms</label>
+                            <label><input type="checkbox" name="focus" value="system"> System Design</label>
+                            <label><input type="checkbox" name="focus" value="behavioral"> Behavioral Questions</label>
+                            <label><input type="checkbox" name="focus" value="communication"> Communication
+                                Skills</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="interviewForm" class="btn btn-primary">Schedule Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Peer Benchmarking Report Modal -->
+    <div id="benchmarkingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Peer Benchmarking Report</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="report-section">
+                    <h3>Overall Performance</h3>
+                    <div class="performance-chart">
+                        <!-- This would typically be a chart, using simplified representation -->
+                        <div class="chart-bar">
+                            <div class="chart-label">You</div>
+                            <div class="chart-value" style="width: 75%; background: #4b6cb7;">75%</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">College Average</div>
+                            <div class="chart-value" style="width: 60%; background: #718096;">60%</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">Top Performer</div>
+                            <div class="chart-value" style="width: 92%; background: #2d3748;">92%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-section">
+                    <h3>Skill Comparison</h3>
+                    <div class="skill-comparison">
+                        <div class="comparison-item">
+                            <div class="skill-name">Coding Skills</div>
+                            <div class="skill-rank">Top 25%</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="skill-name">Aptitude</div>
+                            <div class="skill-rank">Top 30%</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="skill-name">Communication</div>
+                            <div class="skill-rank">Top 40%</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="skill-name">Technical Knowledge</div>
+                            <div class="skill-rank">Top 20%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Download PDF Report</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                if (!this.id.includes('viewScheduleBtn') && 
+                !this.id.includes('viewDrivesBtn') &&
+                !this.id.includes('takeAssessmentBtn') && 
+                !this.id.includes('requestInternshipBtn') && 
+                !this.id.includes('exploreModulesBtn') && 
+                !this.id.includes('scheduleInterviewBtn') &&
+                !this.id.includes('seeReportBtn')) {
+                    swal(`Developing Soon...`);
+                    // Action: ${buttonText}
+                }
+            });
+        });
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                if (!this.id.includes('addStudent') && !["welcome-banner", "btn","btn-schedule", "btn-view", "btn-primary"]
+                    .some(cls => this.classList.contains(cls))) {
+                    swal(`Action: ${buttonText}`);
+                }
+            });
+        });
+        // Modal functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get all modal elements
+            const modals = {
+                schedule: document.getElementById('scheduleModal'),
+                drives: document.getElementById('drivesModal'),
+                assessment: document.getElementById('assessmentModal'),
+                internship: document.getElementById('internshipModal'),
+                modules: document.getElementById('modulesModal'),
+                interview: document.getElementById('interviewModal'),
+                benchmarking: document.getElementById('benchmarkingModal')
+            };
+
+            // Get all close buttons
+            const closeButtons = document.querySelectorAll('.close');
+
+            // Function to open a modal
+            function openModal(modalId) {
+                modals[modalId].style.display = 'block';
+            }
+
+            // Function to close a modal
+            function closeModal(modalId) {
+                modals[modalId].style.display = 'none';
+            }
+
+            // Add click events to buttons to open corresponding modals
+            // document.querySelector('.welcome-banner .btn').addEventListener('click', function () {
+            //     openModal('schedule');
+            // });
+
+            // document.querySelector('.content-card .btn-view').addEventListener('click', function () {
+            //     openModal('drives');
+            // });
+
+            // document.querySelector('.skill-progress-card .btn-primary').addEventListener('click', function () {
+            //     openModal('assessment');
+            // });
+
+            // document.querySelector('.internship-card .btn-view').addEventListener('click', function () {
+            //     openModal('internship');
+            // });
+
+            // document.querySelector('.badges-card .btn-primary').addEventListener('click', function () {
+            //     openModal('modules');
+            // });
+
+            // document.querySelector('.interview-card .btn-view').addEventListener('click', function () {
+            //     openModal('interview');
+            // });
+
+            // document.querySelector('.benchmarking-card .btn-view').addEventListener('click', function () {
+            //     openModal('benchmarking');
+            // });
+
+            // Specific button IDs approach
+            document.getElementById('viewScheduleBtn').addEventListener('click', function () {
+                openModal('schedule');
+            });
+
+            document.getElementById('viewDrivesBtn').addEventListener('click', function () {
+                openModal('drives');
+            });
+
+            document.getElementById('takeAssessmentBtn').addEventListener('click', function () {
+                openModal('assessment');
+            });
+
+            document.getElementById('requestInternshipBtn').addEventListener('click', function () {
+                openModal('internship');
+            });
+
+            document.getElementById('exploreModulesBtn').addEventListener('click', function () {
+                openModal('modules');
+            });
+
+            document.getElementById('scheduleInterviewBtn').addEventListener('click', function () {
+                openModal('interview');
+            });
+
+            document.getElementById('seeReportBtn').addEventListener('click', function () {
+                openModal('benchmarking');
+            });
+
+            // Close modals when clicking on close button
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside of it
+            window.addEventListener('click', function (event) {
+                for (const modalId in modals) {
+                    if (event.target === modals[modalId]) {
+                        modals[modalId].style.display = 'none';
+                    }
+                }
+            });
+
+            // Form submission handlers
+            document.getElementById('assessmentForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                swal('Assessment started! Good luck!');
+                closeModal('assessment');
+            });
+
+            document.getElementById('internshipForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                swal('Internship request submitted successfully!');
+                closeModal('internship');
+            });
+
+            document.getElementById('interviewForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                swal('Mock interview scheduled successfully!');
+                closeModal('interview');
+            });
+        });
+    </script>
+</body>
+
+</html>

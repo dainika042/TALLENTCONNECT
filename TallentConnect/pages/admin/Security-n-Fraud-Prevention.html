@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Security & Fraud Prevention</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .security-item, .verification-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .security-item:last-child, .verification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .security-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .security-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .security-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .security-details i {
+            margin-right: 5px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #ed8c00;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .badge-warning {
+            background: #fff8e1;
+            color: #ffa000;
+        }
+        
+        .badge-danger {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .badge-info {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+        
+        /* Security Specific Styles */
+        .security-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .security-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-header h3 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header h3 i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #4b6cb7;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+        
+        .toggle-label {
+            font-weight: 500;
+        }
+        
+        .plagiarism-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .plagiarism-item:last-child {
+            border-bottom: none;
+        }
+        
+        .plagiarism-score {
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .score-high {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .score-medium {
+            background: #fff8e1;
+            color: #ff9800;
+        }
+        
+        .score-low {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .message-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .message-item:last-child {
+            border-bottom: none;
+        }
+        
+        .message-content {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .message-content::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 15px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #f9fafb;
+        }
+        
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .verification-status {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f9fafb;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .status-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4caf50;
+            margin-right: 10px;
+        }
+        
+        .status-icon.inactive {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+            color: #2d3748;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .close-btn:hover {
+            color: #2d3748;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .user-details {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .user-info-text h4 {
+            margin-bottom: 5px;
+        }
+        
+        .user-info-text p {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .security-log {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f9fafb;
+        }
+        
+        .log-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+        }
+        
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .log-type {
+            font-weight: 600;
+        }
+        
+        .log-time {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .log-details {
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .scan-progress {
+            margin: 20px 0;
+        }
+        
+        .progress-container {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar-animated {
+            height: 100%;
+            background: linear-gradient(90deg, #4b6cb7, #3a559d);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .scan-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-box .value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid, .security-panel {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-user-shield"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Security Admin</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li class="active"><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Security & Fraud Prevention</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="refreshLogs"><i class="fas fa-sync-alt"></i> Refresh Logs</button>
+                </div>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Security Monitoring Center</h2>
+                    <p>Monitor suspicious activities, manage verifications, and prevent fraudulent actions.</p>
+                </div>
+                <button class="btn" id="viewSecurityReport">View Security Report</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Suspicious Accounts</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">14</div>
+                    <div class="stat-label">Flagged for review</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Plagiarism Cases</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-copy"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">Resumes detected</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Blocked Content</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Messages blocked</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Verification Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">Accounts verified</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Panel -->
+            <div class="security-panel">
+                <!-- Suspicious Activity -->
+                <div class="security-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-flag"></i> Suspicious Activity</h3>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-info">
+                            <div class="security-name">Rahul Sharma</div>
+                            <div class="security-details"><i class="fas fa-user"></i> Multiple account attempts</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-view review-btn" data-user="Rahul Sharma" data-type="user" data-reason="Multiple account attempts">Review</button>
+                            <button class="btn btn-danger block-btn" data-user="Rahul Sharma" data-type="user">Block</button>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-info">
+                            <div class="security-name">TechVision Inc.</div>
+                            <div class="security-details"><i class="fas fa-building"></i> Unverified company</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-view review-btn" data-user="TechVision Inc." data-type="company" data-reason="Unverified company">Review</button>
+                            <button class="btn btn-danger block-btn" data-user="TechVision Inc." data-type="company">Block</button>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-info">
+                            <div class="security-name">Neha Gupta</div>
+                            <div class="security-details"><i class="fas fa-user"></i> Suspicious profile changes</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-view review-btn" data-user="Neha Gupta" data-type="user" data-reason="Suspicious profile changes">Review</button>
+                            <button class="btn btn-warning watch-btn" data-user="Neha Gupta" data-type="user">Watch</button>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-info">
+                            <div class="security-name">DataWorks Co.</div>
+                            <div class="security-details"><i class="fas fa-building"></i> Fake job postings reported</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-view review-btn" data-user="DataWorks Co." data-type="company" data-reason="Fake job postings reported">Review</button>
+                            <button class="btn btn-danger block-btn" data-user="DataWorks Co." data-type="company">Block</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="viewAllFlags" style="width: 100%; margin-top: 15px;">View All Flags</button>
+                </div>
+                
+                <!-- Plagiarism Detection -->
+                <div class="security-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-copy"></i> Plagiarism Detection</h3>
+                    </div>
+                    <div class="form-group">
+                        <label for="plagiarismThreshold">Similarity Threshold</label>
+                        <input type="range" id="plagiarismThreshold" class="form-control" min="0" max="100" value="75">
+                        <div class="stat-label">Current threshold: 75% similarity</div>
+                    </div>
+                    <div class="plagiarism-item">
+                        <div class="security-info">
+                            <div class="security-name">Amit Kumar</div>
+                            <div class="security-details"><i class="fas fa-file-alt"></i> Software Developer Resume</div>
+                        </div>
+                        <span class="plagiarism-score score-high">88%</span>
+                    </div>
+                    <div class="plagiarism-item">
+                        <div class="security-info">
+                            <div class="security-name">Priya Patel</div>
+                            <div class="security-details"><i class="fas fa-file-alt"></i> Data Analyst Resume</div>
+                        </div>
+                        <span class="plagiarism-score score-medium">65%</span>
+                    </div>
+                    <div class="plagiarism-item">
+                        <div class="security-info">
+                            <div class="security-name">Sandeep Mishra</div>
+                            <div class="security-details"><i class="fas fa-file-alt"></i> Frontend Developer Resume</div>
+                        </div>
+                        <span class="plagiarism-score score-low">32%</span>
+                    </div>
+                    <div class="plagiarism-item">
+                        <div class="security-info">
+                            <div class="security-name">Anjali Singh</div>
+                            <div class="security-details"><i class="fas fa-file-alt"></i> UX Designer Resume</div>
+                        </div>
+                        <span class="plagiarism-score score-high">91%</span>
+                    </div>
+                    <button class="btn btn-primary" id="runNewScan" style="width: 100%; margin-top: 15px;">Run New Scan</button>
+                </div>
+                
+                <!-- Verification Systems -->
+                <div class="security-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-check-circle"></i> Verification Systems</h3>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Email Verification</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">SMS OTP Verification</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Document Verification</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px;">Verification Status</h4>
+                    <div class="verification-status">
+                        <div class="status-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="security-info">
+                            <div class="security-name">Email Verification</div>
+                            <div class="security-details">Active for all users</div>
+                        </div>
+                    </div>
+                    <div class="verification-status">
+                        <div class="status-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="security-info">
+                            <div class="security-name">SMS OTP Verification</div>
+                            <div class="security-details">Active for all users</div>
+                        </div>
+                    </div>
+                    <div class="verification-status">
+                        <div class="status-icon inactive">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="security-info">
+                            <div class="security-name">Document Verification</div>
+                            <div class="security-details">Inactive - enable for companies</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="configureSettings" style="width: 100%; margin-top: 15px;">Configure Settings</button>
+                </div>
+                
+                <!-- Content Moderation -->
+                <div class="security-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-ban"></i> Content Moderation</h3>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Auto-Moderation</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Profanity Filter</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Spam Detection</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px;">Recent Blocked Messages</h4>
+                    <div class="message-item">
+                        <div class="security-info">
+                            <div class="security-name">Rajiv Mehta</div>
+                            <div class="security-details"><i class="fas fa-comment"></i> To: Kavita Reddy</div>
+                        </div>
+                        <div class="message-content">
+                            This message was blocked for inappropriate content.
+                        </div>
+                        <div class="message-meta">
+                            <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                            <span>Auto-flagged</span>
+                        </div>
+                    </div>
+                    <div class="message-item">
+                        <div class="security-info">
+                            <div class="security-name">Vikram Singh</div>
+                            <div class="security-details"><i class="fas fa-comment"></i> To: Recruitment Team</div>
+                        </div>
+                        <div class="message-content">
+                            This message was blocked for spam content.
+                        </div>
+                        <div class="message-meta">
+                            <span><i class="fas fa-clock"></i> 5 hours ago</span>
+                            <span>Auto-flagged</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="moderationLog" style="width: 100%; margin-top: 15px;">Moderation Log</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Review Suspicious Activity</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User" class="user-avatar">
+                    <div class="user-info-text">
+                        <h4 id="reviewUserName">Rahul Sharma</h4>
+                        <p id="reviewUserType">User</p>
+                        <p id="reviewReason">Multiple account attempts</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewNotes">Review Notes</label>
+                    <textarea id="reviewNotes" class="form-control" placeholder="Add your observations and findings..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reviewAction">Recommended Action</label>
+                    <select id="reviewAction" class="form-control">
+                        <option value="">Select an action</option>
+                        <option value="clear">Clear - No issue found</option>
+                        <option value="watch">Add to watchlist</option>
+                        <option value="restrict">Restrict account</option>
+                        <option value="block">Block account</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="submitReview">Submit Review</button>
+                <button class="btn btn-primary" id="closeReview">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Block Modal -->
+    <div class="modal" id="blockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Block Account</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User" class="user-avatar">
+                    <div class="user-info-text">
+                        <h4 id="blockUserName">Rahul Sharma</h4>
+                        <p id="blockUserType">User</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="blockReason">Reason for Blocking</label>
+                    <select id="blockReason" class="form-control">
+                        <option value="">Select a reason</option>
+                        <option value="suspicious">Suspicious activity</option>
+                        <option value="multiple">Multiple account creation</option>
+                        <option value="fake">Fake profile information</option>
+                        <option value="spam">Spam content</option>
+                        <option value="fraud">Fraudulent activity</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="blockDuration">Block Duration</label>
+                    <select id="blockDuration" class="form-control">
+                        <option value="24">24 hours</option>
+                        <option value="72">3 days</option>
+                        <option value="168">7 days</option>
+                        <option value="720">30 days</option>
+                        <option value="permanent">Permanent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="blockNotes">Additional Notes</label>
+                    <textarea id="blockNotes" class="form-control" placeholder="Add any additional context..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="confirmBlock">Confirm Block</button>
+                <button class="btn btn-primary" id="cancelBlock">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Watch Modal -->
+    <div class="modal" id="watchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add to Watchlist</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="User" class="user-avatar">
+                    <div class="user-info-text">
+                        <h4 id="watchUserName">Neha Gupta</h4>
+                        <p id="watchUserType">User</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="watchReason">Reason for Watchlist</label>
+                    <select id="watchReason" class="form-control">
+                        <option value="">Select a reason</option>
+                        <option value="suspicious">Suspicious activity</option>
+                        <option value="profile">Suspicious profile changes</option>
+                        <option value="behavior">Unusual behavior patterns</option>
+                        <option value="reported">Reported by users</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="watchDuration">Monitoring Duration</label>
+                    <select id="watchDuration" class="form-control">
+                        <option value="7">7 days</option>
+                        <option value="14">14 days</option>
+                        <option value="30">30 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="watchLevel">Monitoring Level</label>
+                    <select id="watchLevel" class="form-control">
+                        <option value="low">Low - Basic monitoring</option>
+                        <option value="medium" selected>Medium - Enhanced monitoring</option>
+                        <option value="high">High - Comprehensive monitoring</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" id="confirmWatch">Add to Watchlist</button>
+                <button class="btn btn-primary" id="cancelWatch">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- View All Flags Modal -->
+    <div class="modal" id="flagsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>All Flagged Accounts</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="security-log">
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Rahul Sharma</span>
+                            <span class="log-time">2 hours ago</span>
+                        </div>
+                        <div class="log-details">Multiple account creation attempts from same IP address</div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">TechVision Inc.</span>
+                            <span class="log-time">5 hours ago</span>
+                        </div>
+                        <div class="log-details">Company verification documents not matching registered details</div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Neha Gupta</span>
+                            <span class="log-time">1 day ago</span>
+                        </div>
+                        <div class="log-details">Multiple suspicious profile updates within short time period</div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">DataWorks Co.</span>
+                            <span class="log-time">1 day ago</span>
+                        </div>
+                        <div class="log-details">Multiple user reports of fake job postings</div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Amit Kumar</span>
+                            <span class="log-time">2 days ago</span>
+                        </div>
+                        <div class="log-details">High plagiarism score detected in resume (88%)</div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Anjali Singh</span>
+                            <span class="log-time">2 days ago</span>
+                        </div>
+                        <div class="log-details">High plagiarism score detected in resume (91%)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeFlags">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Run New Scan Modal -->
+    <div class="modal" id="scanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Run Plagiarism Scan</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="scanType">Scan Type</label>
+                    <select id="scanType" class="form-control">
+                        <option value="all">All Resumes</option>
+                        <option value="recent">Recent Uploads (Last 7 days)</option>
+                        <option value="specific">Specific Category</option>
+                    </select>
+                </div>
+                <div class="form-group" id="categoryGroup" style="display: none;">
+                    <label for="scanCategory">Category</label>
+                    <select id="scanCategory" class="form-control">
+                        <option value="software">Software Development</option>
+                        <option value="data">Data Science</option>
+                        <option value="design">Design</option>
+                        <option value="business">Business & Marketing</option>
+                    </select>
+                </div>
+                <div class="scan-progress">
+                    <h4>Scan Progress</h4>
+                    <div class="progress-container">
+                        <div class="progress-bar-animated" id="scanProgressBar"></div>
+                    </div>
+                    <p id="scanStatus">Ready to start scan</p>
+                </div>
+                <div class="scan-stats" id="scanStats" style="display: none;">
+                    <div class="stat-box">
+                        <div class="value" id="scannedCount">0</div>
+                        <div class="label">Scanned</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="flaggedCount">0</div>
+                        <div class="label">Flagged</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="highRiskCount">0</div>
+                        <div class="label">High Risk</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="completedPercent">0%</div>
+                        <div class="label">Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="startScan">Start Scan</button>
+                <button class="btn btn-primary" id="closeScan">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Configure Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Security Settings Configuration</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="securityLevel">Security Level</label>
+                    <select id="securityLevel" class="form-control">
+                        <option value="low">Low - Minimal verification</option>
+                        <option value="medium" selected>Medium - Standard verification</option>
+                        <option value="high">High - Enhanced verification</option>
+                        <option value="strict">Strict - Maximum verification</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="autoBlock">Auto-Block Threshold</label>
+                    <input type="range" id="autoBlock" class="form-control" min="1" max="10" value="7">
+                    <div class="stat-label">Current threshold: 7/10 risk score</div>
+                </div>
+                <div class="form-group">
+                    <label for="alertEmail">Alert Email</label>
+                    <input type="email" id="alertEmail" class="form-control" value="security@talentconnect.com">
+                </div>
+                <div class="form-group">
+                    <label for="backupFrequency">Backup Frequency</label>
+                    <select id="backupFrequency" class="form-control">
+                        <option value="daily">Daily</option>
+                        <option value="weekly" selected>Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="logRetention">Log Retention Period</label>
+                    <select id="logRetention" class="form-control">
+                        <option value="30">30 days</option>
+                        <option value="90" selected>90 days</option>
+                        <option value="365">1 year</option>
+                        <option value="permanent">Permanent</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="saveSettings">Save Settings</button>
+                <button class="btn btn-primary" id="closeSettings">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Moderation Log Modal -->
+    <div class="modal" id="moderationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Content Moderation Log</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="logDate">Filter by Date</label>
+                        <input type="date" id="logDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="logType">Filter by Type</label>
+                        <select id="logType" class="form-control">
+                            <option value="all">All Types</option>
+                            <option value="spam">Spam</option>
+                            <option value="profanity">Profanity</option>
+                            <option value="inappropriate">Inappropriate</option>
+                            <option value="fraud">Fraud</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="security-log">
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Rajiv Mehta → Kavita Reddy</span>
+                            <span class="log-time">2 hours ago</span>
+                        </div>
+                        <div class="log-details">Message blocked for inappropriate content. Auto-flagged by system.</div>
+                        <div class="action-buttons" style="margin-top: 10px;">
+                            <button class="btn btn-view">View Details</button>
+                            <button class="btn btn-primary">Appeal</button>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Vikram Singh → Recruitment Team</span>
+                            <span class="log-time">5 hours ago</span>
+                        </div>
+                        <div class="log-details">Message blocked for spam content. Auto-flagged by system.</div>
+                        <div class="action-buttons" style="margin-top: 10px;">
+                            <button class="btn btn-view">View Details</button>
+                            <button class="btn btn-primary">Appeal</button>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Priya Patel → HR Manager</span>
+                            <span class="log-time">1 day ago</span>
+                        </div>
+                        <div class="log-details">Message blocked for containing personal contact information. Manual review.</div>
+                        <div class="action-buttons" style="margin-top: 10px;">
+                            <button class="btn btn-view">View Details</button>
+                            <button class="btn btn-primary">Appeal</button>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-header">
+                            <span class="log-type">Anonymous User</span>
+                            <span class="log-time">2 days ago</span>
+                        </div>
+                        <div class="log-details">Profile blocked for fake information. Manual review.</div>
+                        <div class="action-buttons" style="margin-top: 10px;">
+                            <button class="btn btn-view">View Details</button>
+                            <button class="btn btn-primary">Appeal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeModeration">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modals = {
+            review: document.getElementById('reviewModal'),
+            block: document.getElementById('blockModal'),
+            watch: document.getElementById('watchModal'),
+            flags: document.getElementById('flagsModal'),
+            scan: document.getElementById('scanModal'),
+            settings: document.getElementById('settingsModal'),
+            moderation: document.getElementById('moderationModal')
+        };
+        
+        // Open modal function
+        function openModal(modalName) {
+            modals[modalName].style.display = 'flex';
+        }
+        
+        // Close modal function
+        function closeModal(modalName) {
+            modals[modalName].style.display = 'none';
+        }
+        
+        // Close modals when clicking on close button or outside modal
+        document.querySelectorAll('.close-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                Object.keys(modals).forEach(key => {
+                    if (modals[key] === modal) {
+                        closeModal(key);
+                    }
+                });
+            });
+        });
+        
+        // Close modal when clicking outside content
+        Object.keys(modals).forEach(key => {
+            modals[key].addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(key);
+                }
+            });
+        });
+        
+        // Button event listeners
+        document.getElementById('refreshLogs').addEventListener('click', function() {
+            swal("Refreshing Logs", "Security logs have been refreshed.", "success");
+            // In a real application, this would trigger an API call to refresh data
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        });
+        
+        document.getElementById('viewSecurityReport').addEventListener('click', function() {
+            swal("Security Report", "Generating comprehensive security report...", "info");
+            // In a real application, this would generate and download a report
+            setTimeout(() => {
+                swal("Report Generated", "Your security report has been generated and is ready for download.", "success");
+            }, 2000);
+        });
+        
+        document.getElementById('viewAllFlags').addEventListener('click', function() {
+            openModal('flags');
+        });
+        
+        document.getElementById('runNewScan').addEventListener('click', function() {
+            openModal('scan');
+        });
+        
+        document.getElementById('configureSettings').addEventListener('click', function() {
+            openModal('settings');
+        });
+        
+        document.getElementById('moderationLog').addEventListener('click', function() {
+            openModal('moderation');
+        });
+        
+        // Review button functionality
+        document.querySelectorAll('.review-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const userName = this.getAttribute('data-user');
+                const userType = this.getAttribute('data-type');
+                const reason = this.getAttribute('data-reason');
+                
+                document.getElementById('reviewUserName').textContent = userName;
+                document.getElementById('reviewUserType').textContent = userType;
+                document.getElementById('reviewReason').textContent = reason;
+                
+                openModal('review');
+            });
+        });
+        
+        // Block button functionality
+        document.querySelectorAll('.block-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const userName = this.getAttribute('data-user');
+                const userType = this.getAttribute('data-type');
+                
+                document.getElementById('blockUserName').textContent = userName;
+                document.getElementById('blockUserType').textContent = userType;
+                
+                openModal('block');
+            });
+        });
+        
+        // Watch button functionality
+        document.querySelectorAll('.watch-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const userName = this.getAttribute('data-user');
+                const userType = this.getAttribute('data-type');
+                
+                document.getElementById('watchUserName').textContent = userName;
+                document.getElementById('watchUserType').textContent = userType;
+                
+                openModal('watch');
+            });
+        });
+        
+        // Modal button event listeners
+        document.getElementById('submitReview').addEventListener('click', function() {
+            const action = document.getElementById('reviewAction').value;
+            if (!action) {
+                swal("Error", "Please select a recommended action.", "error");
+                return;
+            }
+            
+            swal("Review Submitted", "Your review has been submitted successfully.", "success");
+            closeModal('review');
+        });
+        
+        document.getElementById('closeReview').addEventListener('click', function() {
+            closeModal('review');
+        });
+        
+        document.getElementById('confirmBlock').addEventListener('click', function() {
+            const reason = document.getElementById('blockReason').value;
+            if (!reason) {
+                swal("Error", "Please select a reason for blocking.", "error");
+                return;
+            }
+            
+            swal("Account Blocked", "The account has been blocked successfully.", "success");
+            closeModal('block');
+        });
+        
+        document.getElementById('cancelBlock').addEventListener('click', function() {
+            closeModal('block');
+        });
+        
+        document.getElementById('confirmWatch').addEventListener('click', function() {
+            const reason = document.getElementById('watchReason').value;
+            if (!reason) {
+                swal("Error", "Please select a reason for adding to watchlist.", "error");
+                return;
+            }
+            
+            swal("Added to Watchlist", "The account has been added to the watchlist.", "success");
+            closeModal('watch');
+        });
+        
+        document.getElementById('cancelWatch').addEventListener('click', function() {
+            closeModal('watch');
+        });
+        
+        document.getElementById('closeFlags').addEventListener('click', function() {
+            closeModal('flags');
+        });
+        
+        document.getElementById('closeScan').addEventListener('click', function() {
+            closeModal('scan');
+        });
+        
+        document.getElementById('closeSettings').addEventListener('click', function() {
+            closeModal('settings');
+        });
+        
+        document.getElementById('closeModeration').addEventListener('click', function() {
+            closeModal('moderation');
+        });
+        
+        // Scan functionality
+        document.getElementById('scanType').addEventListener('change', function() {
+            const categoryGroup = document.getElementById('categoryGroup');
+            if (this.value === 'specific') {
+                categoryGroup.style.display = 'block';
+            } else {
+                categoryGroup.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('startScan').addEventListener('click', function() {
+            const scanType = document.getElementById('scanType').value;
+            const scanCategory = document.getElementById('scanCategory').value;
+            const progressBar = document.getElementById('scanProgressBar');
+            const scanStatus = document.getElementById('scanStatus');
+            const scanStats = document.getElementById('scanStats');
+            
+            // Disable button
+            this.disabled = true;
+            
+            // Show stats
+            scanStats.style.display = 'grid';
+            
+            // Simulate scan progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    scanStatus.textContent = 'Scan completed successfully!';
+                    document.getElementById('startScan').disabled = false;
+                    
+                    // Update stats with final values
+                    document.getElementById('scannedCount').textContent = '1,247';
+                    document.getElementById('flaggedCount').textContent = '23';
+                    document.getElementById('highRiskCount').textContent = '5';
+                    document.getElementById('completedPercent').textContent = '100%';
+                    
+                    swal("Scan Complete", "Plagiarism scan has been completed successfully.", "success");
+                } else {
+                    progressBar.style.width = `${progress}%`;
+                    scanStatus.textContent = `Scanning... ${Math.round(progress)}%`;
+                    
+                    // Update stats with simulated values
+                    document.getElementById('scannedCount').textContent = Math.round(1247 * (progress/100));
+                    document.getElementById('flaggedCount').textContent = Math.round(23 * (progress/100));
+                    document.getElementById('highRiskCount').textContent = Math.round(5 * (progress/100));
+                    document.getElementById('completedPercent').textContent = `${Math.round(progress)}%`;
+                }
+            }, 200);
+        });
+        
+        // Settings functionality
+        document.getElementById('saveSettings').addEventListener('click', function() {
+            swal("Settings Saved", "Your security settings have been updated successfully.", "success");
+            closeModal('settings');
+        });
+        
+        // Toggle switch effect
+        document.querySelectorAll('.switch input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const label = this.parentElement.previousElementSibling;
+                swal(`${label.textContent} ${this.checked ? 'enabled' : 'disabled'}`);
+            });
+        });
+        
+        // Range slider value display
+        const thresholdSlider = document.getElementById('plagiarismThreshold');
+        const thresholdLabel = document.querySelector('.stat-label');
+        
+        thresholdSlider.addEventListener('input', function() {
+            thresholdLabel.textContent = `Current threshold: ${this.value}% similarity`;
+        });
+        
+        // Auto-block threshold display
+        const autoBlockSlider = document.getElementById('autoBlock');
+        const autoBlockLabel = document.querySelectorAll('.stat-label')[1];
+        
+        autoBlockSlider.addEventListener('input', function() {
+            autoBlockLabel.textContent = `Current threshold: ${this.value}/10 risk score`;
+        });
+    </script>
+</body>
+</html>

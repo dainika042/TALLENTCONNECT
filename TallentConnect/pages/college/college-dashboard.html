@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - College Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .student-item,
+        .session-item,
+        .feedback-item,
+        .company-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-item:last-child,
+        .session-item:last-child,
+        .feedback-item:last-child,
+        .company-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name,
+        .session-title,
+        .feedback-student,
+        .company-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-name img,
+        .feedback-student img,
+        .company-name img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .student-details,
+        .session-details,
+        .feedback-details,
+        .company-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .session-details,
+        .feedback-details,
+        .company-details {
+            justify-content: flex-start;
+        }
+
+        .session-details i,
+        .feedback-details i,
+        .company-details i {
+            margin-right: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-needs-work {
+            background: #ffe6e6;
+            color: #e53e3e;
+        }
+
+        .status-improving {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+
+        .status-ready {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+
+        /* Tabs for multi-view */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+        }
+
+        .tab.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 20px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .close-modal {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .close-modal:hover {
+            opacity: 0.8;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #4b6cb7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Calendar specific styles */
+        .calendar-view {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-header {
+            grid-column: span 7;
+            text-align: center;
+            padding: 10px;
+            font-weight: 600;
+            background: #f0f4ff;
+            border-radius: 6px;
+        }
+        
+        .calendar-cell {
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            min-height: 60px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+        
+        .calendar-cell:hover {
+            background: #e6eeff;
+        }
+        
+        .calendar-cell.event {
+            background: #e6eeff;
+            border-left: 3px solid #4b6cb7;
+        }
+        
+        .calendar-cell.today {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        /* Company list styles */
+        .company-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .company-filter {
+            margin-bottom: 15px;
+        }
+        
+        /* Report options styles */
+        .report-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .report-option {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .report-option:hover {
+            border-color: #4b6cb7;
+            background: #f0f4ff;
+        }
+        
+        .report-option.selected {
+            border-color: #4b6cb7;
+            background: #e6eeff;
+        }
+        
+        .report-option h4 {
+            margin-bottom: 5px;
+            color: #4b6cb7;
+        }
+        
+        .report-option p {
+            color: #718096;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>TalentConnect College Portal</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Dr. Robert Miller</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/pages/college/college-dashboard.html"><i class="fas fa-home"></i>
+                        Dashboard</a></li>
+                <li><a href="/pages/college/student-management.html"><i class="fas fa-user-graduate"></i> Student
+                        Management</a></li>
+                <li><a href="/pages/college/company-partnerships.html"><i class="fas fa-building"></i> Company
+                        Partnerships</a></li>
+                <li><a href="/pages/college/request-internhsip.html"><i class="fas fa-chalkboard-teacher"></i> Request
+                        Internship</a></li>
+                <li><a href="/pages/college/placement-analytics.html"><i class="fas fa-chart-line"></i> Placement
+                        Analytics</a></li>
+                <li><a href="/pages/college/event-management.html"><i class="fas fa-calendar-alt"></i> Event
+                        Management</a></li>
+                <li><a href="/pages/college/request-hackathon.html"><i class="fas fa-user-graduate"></i>Request Hackathon</a></li>
+                <li><i class="fas fa-briefcase"></i> Job Postings</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+                <li><a href="/pages/college/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>College Administration Dashboard</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students, companies, trainers...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Welcome, Director Miller!</h2>
+                    <p>You have 3 upcoming industry collaboration events and 15 new student registrations this week.</p>
+                </div>
+                <button class="btn">View Calendar</button>
+            </div>
+
+            <!-- Tabs for different views -->
+            <div class="tabs">
+                <div class="tab active" data-tab="overview">Overview</div>
+                <div class="tab" data-tab="students">Students</div>
+                <div class="tab" data-tab="companies">Companies</div>
+                <div class="tab" data-tab="trainers">Trainers</div>
+                <div class="tab" data-tab="placements">Placements</div>
+            </div>
+
+            <!-- Overview Tab Content -->
+            <div class="tab-content active" id="overview">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Students</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,250</div>
+                        <div class="stat-label">Across 12 programs</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Partner Companies</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">86</div>
+                        <div class="stat-label">Active collaborations</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Placement Rate</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">78%</div>
+                        <div class="stat-label">Current academic year</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Skill Gap</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">32%</div>
+                        <div class="stat-label">Needs addressing</div>
+                    </div>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Upcoming Events -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Upcoming Industry Events</h3>
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="session-item">
+                                <div class="session-title">TechCorp Campus Recruitment</div>
+                                <div class="session-details">
+                                    <i class="fas fa-clock"></i> Oct 15, 2023 | 10:00 AM
+                                </div>
+                            </div>
+                            <div class="session-item">
+                                <div class="session-title">Industry-Academia Meet</div>
+                                <div class="session-details">
+                                    <i class="fas fa-clock"></i> Oct 22, 2023 | 9:30 AM
+                                </div>
+                            </div>
+                            <div class="session-item">
+                                <div class="session-title">Soft Skills Workshop</div>
+                                <div class="session-details">
+                                    <i class="fas fa-clock"></i> Oct 28, 2023 | 2:00 PM
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-schedule">Schedule New Event</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Company Registrations -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>New Company Registrations</h3>
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/techinnovate.com" alt="Company">
+                                    TechInnovate Solutions
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 15 openings | IT Services
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/datacore.com" alt="Company">
+                                    DataCore Systems
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 8 openings | Data Analytics
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/clouddynamics.com" alt="Company">
+                                    CloudDynamics
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 12 openings | Cloud Services
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view">View All Companies</button>
+                        </div>
+                    </div>
+
+                    <!-- Skill Development Progress -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Skill Development Progress</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Technical Skills
+                                </div>
+                                <div class="student-details">
+                                    <span>72% Average Proficiency</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Communication Skills
+                                </div>
+                                <div class="student-details">
+                                    <span>65% Average Proficiency</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Problem Solving
+                                </div>
+                                <div class="student-details">
+                                    <span>68% Average Proficiency</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Industry Readiness
+                                </div>
+                                <div class="student-details">
+                                    <span>61% Average Proficiency</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 61%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Tab Content -->
+            <div class="tab-content" id="students">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Students</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,250</div>
+                        <div class="stat-label">Registered students</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Placement Ready</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">68%</div>
+                        <div class="stat-label">Based on skill assessment</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Need Improvement</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">215</div>
+                        <div class="stat-label">Students requiring attention</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Avg. Skill Score</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">72%</div>
+                        <div class="stat-label">Overall proficiency</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Students Needing Attention -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Students Needing Attention</h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                                    Michael Chen
+                                </div>
+                                <div class="student-details">
+                                    <span>Weak in Communication</span>
+                                    <span class="status-badge status-needs-work">Needs Work</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                                    Emily Rodriguez
+                                </div>
+                                <div class="student-details">
+                                    <span>Struggling with Algorithms</span>
+                                    <span class="status-badge status-needs-work">Needs Work</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                    David Wilson
+                                </div>
+                                <div class="student-details">
+                                    <span>Low assignment submission rate</span>
+                                    <span class="status-badge status-improving">Improving</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view">View All Students</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Performing Students -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Performing Students</h3>
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                    Sophia Martinez
+                                </div>
+                                <div class="student-details">
+                                    <span>Skill Score: 92%</span>
+                                    <span class="status-badge status-ready">Ready</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=male&5" alt="Student">
+                                    James Thompson
+                                </div>
+                                <div class="student-details">
+                                    <span>Skill Score: 89%</span>
+                                    <span class="status-badge status-ready">Ready</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    <img src="https://xsgames.co/randomusers/avatar.php?g=female&6" alt="Student">
+                                    Olivia Parker
+                                </div>
+                                <div class="student-details">
+                                    <span>Skill Score: 87%</span>
+                                    <span class="status-badge status-ready">Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">Generate Talent Pool</button>
+                        </div>
+                    </div>
+
+                    <!-- Department-wise Performance -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Department-wise Performance</h3>
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Computer Science
+                                </div>
+                                <div class="student-details">
+                                    <span>Average Score: 78%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Information Technology
+                                </div>
+                                <div class="student-details">
+                                    <span>Average Score: 72%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Electronics & Communication
+                                </div>
+                                <div class="student-details">
+                                    <span>Average Score: 65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Mechanical Engineering
+                                </div>
+                                <div class="student-details">
+                                    <span>Average Score: 68%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view">Detailed Reports</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Companies Tab Content -->
+            <div class="tab-content" id="companies">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Companies</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">86</div>
+                        <div class="stat-label">Partner companies</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Active Drives</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Ongoing recruitment</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Placements This Year</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">342</div>
+                        <div class="stat-label">Students placed</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Avg. Package</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">$48,500</div>
+                        <div class="stat-label">Annual compensation</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Active Recruitment Drives -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Active Recruitment Drives</h3>
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/techinnovate.com" alt="Company">
+                                    TechInnovate Solutions
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 15 openings | Deadline: Oct 20
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/clouddynamics.com" alt="Company">
+                                    CloudDynamics
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 12 openings | Deadline: Oct 25
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/datacore.com" alt="Company">
+                                    DataCore Systems
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 8 openings | Deadline: Oct 18
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">Manage Drives</button>
+                        </div>
+                    </div>
+
+                    <!-- New Partnership Requests -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>New Partnership Requests</h3>
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/fintech solutions.com" alt="Company">
+                                    FinTech Solutions
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 10 openings | Financial Technology
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/ai innovators.com" alt="Company">
+                                    AI Innovators
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 5 openings | Artificial Intelligence
+                                </div>
+                            </div>
+                            <div class="company-item">
+                                <div class="company-name">
+                                    <img src="https://logo.clearbit.com/greentech.com" alt="Company">
+                                    GreenTech Industries
+                                </div>
+                                <div class="company-details">
+                                    <i class="fas fa-briefcase"></i> 7 openings | Sustainable Technology
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view">Review All Requests</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Hiring Companies -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Hiring Companies</h3>
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">
+                                    TechInnovate Solutions
+                                </div>
+                                <div class="student-details">
+                                    <span>42 placements | Avg: $52,000</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    DataCore Systems
+                                </div>
+                                <div class="student-details">
+                                    <span>38 placements | Avg: $48,500</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    CloudDynamics
+                                </div>
+                                <div class="student-details">
+                                    <span>35 placements | Avg: $50,200</span>
+                                </div>
+                            </div>
+                            <div class="student-item">
+                                <div class="student-name">
+                                    SoftWorks Inc
+                                </div>
+                                <div class="student-details">
+                                    <span>28 placements | Avg: $46,800</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view">Full Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Calendar Modal -->
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>College Event Calendar</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-view">
+                    <div class="calendar-header">October 2023</div>
+                    <div class="calendar-cell">Sun</div>
+                    <div class="calendar-cell">Mon</div>
+                    <div class="calendar-cell">Tue</div>
+                    <div class="calendar-cell">Wed</div>
+                    <div class="calendar-cell">Thu</div>
+                    <div class="calendar-cell">Fri</div>
+                    <div class="calendar-cell">Sat</div>
+
+                    <!-- Calendar days -->
+                    <div class="calendar-cell">1</div>
+                    <div class="calendar-cell">2</div>
+                    <div class="calendar-cell">3</div>
+                    <div class="calendar-cell">4</div>
+                    <div class="calendar-cell">5</div>
+                    <div class="calendar-cell">6</div>
+                    <div class="calendar-cell">7</div>
+
+                    <div class="calendar-cell">8</div>
+                    <div class="calendar-cell">9</div>
+                    <div class="calendar-cell">10</div>
+                    <div class="calendar-cell">11</div>
+                    <div class="calendar-cell">12</div>
+                    <div class="calendar-cell">13</div>
+                    <div class="calendar-cell">14</div>
+
+                    <div class="calendar-cell event">15<br><small>TechCorp Recruitment</small></div>
+                    <div class="calendar-cell">16</div>
+                    <div class="calendar-cell">17</div>
+                    <div class="calendar-cell">18</div>
+                    <div class="calendar-cell">19</div>
+                    <div class="calendar-cell">20</div>
+                    <div class="calendar-cell">21</div>
+
+                    <div class="calendar-cell event">22<br><small>Industry Meet</small></div>
+                    <div class="calendar-cell">23</div>
+                    <div class="calendar-cell">24</div>
+                    <div class="calendar-cell">25</div>
+                    <div class="calendar-cell">26</div>
+                    <div class="calendar-cell">27</div>
+                    <div class="calendar-cell event">28<br><small>Soft Skills Workshop</small></div>
+
+                    <div class="calendar-cell">29</div>
+                    <div class="calendar-cell">30</div>
+                    <div class="calendar-cell today">31<br><small>Today</small></div>
+                    <div class="calendar-cell">1</div>
+                    <div class="calendar-cell">2</div>
+                    <div class="calendar-cell">3</div>
+                    <div class="calendar-cell">4</div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3>Upcoming Events</h3>
+                    <div class="session-item">
+                        <div class="session-title">TechCorp Campus Recruitment</div>
+                        <div class="session-details">
+                            <i class="fas fa-clock"></i> Oct 15, 2023 | 10:00 AM
+                        </div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-title">Industry-Academia Meet</div>
+                        <div class="session-details">
+                            <i class="fas fa-clock"></i> Oct 22, 2023 | 9:30 AM
+                        </div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-title">Soft Skills Workshop</div>
+                        <div class="session-details">
+                            <i class="fas fa-clock"></i> Oct 28, 2023 | 2:00 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="addNewEventBtn">Schedule New Event</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule New Event</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle" class="form-control" placeholder="Enter event title"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" class="form-control"
+                            placeholder="Describe the event"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventTime">Time</label>
+                            <input type="time" id="eventTime" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDuration">Duration (hours)</label>
+                        <input type="number" id="eventDuration" class="form-control" min="1" max="8" value="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" class="form-control">
+                            <option value="workshop">Workshop</option>
+                            <option value="recruitment">Recruitment Drive</option>
+                            <option value="seminar">Seminar</option>
+                            <option value="meeting">Industry Meeting</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventParticipants">Participants</label>
+                        <select id="eventParticipants" class="form-control" multiple>
+                            <option value="all">All Students</option>
+                            <option value="cs">Computer Science Department</option>
+                            <option value="it">Information Technology</option>
+                            <option value="ec">Electronics & Communication</option>
+                            <option value="me">Mechanical Engineering</option>
+                            <option value="companies">Company Partners</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple options</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="eventForm" class="btn btn-schedule">Schedule Event</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Companies Modal -->
+    <div id="companiesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>All Partner Companies</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="company-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search companies..." class="form-control">
+                    </div>
+                </div>
+
+                <div class="company-list">
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/techinnovate.com" alt="Company">
+                            TechInnovate Solutions
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 15 openings | IT Services
+                            <span class="status-badge status-ready">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/datacore.com" alt="Company">
+                            DataCore Systems
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 8 openings | Data Analytics
+                            <span class="status-badge status-ready">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/clouddynamics.com" alt="Company">
+                            CloudDynamics
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 12 openings | Cloud Services
+                            <span class="status-badge status-ready">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/softworks.com" alt="Company">
+                            SoftWorks Inc
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 10 openings | Software Development
+                            <span class="status-badge status-ready">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/fintechsolutions.com" alt="Company">
+                            FinTech Solutions
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 7 openings | Financial Technology
+                            <span class="status-badge status-improving">Pending</span>
+                        </div>
+                    </div>
+
+                    <div class="company-item">
+                        <div class="company-name">
+                            <img src="https://logo.clearbit.com/aiinnovators.com" alt="Company">
+                            AI Innovators
+                        </div>
+                        <div class="company-details">
+                            <i class="fas fa-briefcase"></i> 5 openings | Artificial Intelligence
+                            <span class="status-badge status-improving">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">Add New Company</button>
+                <button class="btn btn-view close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Generate Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" class="form-control" required>
+                            <option value="">Select a report type</option>
+                            <option value="placement">Placement Statistics</option>
+                            <option value="skills">Skill Development Progress</option>
+                            <option value="companies">Company Partnerships</option>
+                            <option value="events">Event Participation</option>
+                            <option value="students">Student Performance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportFormat">Format</label>
+                        <select id="reportFormat" class="form-control">
+                            <option value="pdf">PDF</option>
+                            <option value="excel">Excel</option>
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportSections">Include Sections</label>
+                        <select id="reportSections" class="form-control" multiple>
+                            <option value="summary">Executive Summary</option>
+                            <option value="charts">Charts & Graphs</option>
+                            <option value="details">Detailed Data</option>
+                            <option value="recommendations">Recommendations</option>
+                            <option value="comparison">Year-over-Year Comparison</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple options</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportEmail">Email Report To</label>
+                        <input type="email" id="reportEmail" class="form-control" placeholder="Enter email address">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="reportForm" class="btn btn-primary">Generate Report</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const buttonText = this.textContent;
+                if (!this.id.includes('addStudent') && !["welcome-banner", "btn","btn-schedule", "btn-view", "btn-primary"]
+                    .some(cls => this.classList.contains(cls))) {
+                    alert(`Action: ${buttonText}`);
+                }
+            });
+        });
+
+        // Toggle active class for sidebar menu items
+        const menuItems = document.querySelectorAll('.sidebar-menu li');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Modal functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get modal elements
+            const calendarModal = document.getElementById('calendarModal');
+            const eventModal = document.getElementById('eventModal');
+            const companiesModal = document.getElementById('companiesModal');
+            const reportModal = document.getElementById('reportModal');
+
+            // Get buttons that open modals
+            const viewCalendarBtn = document.querySelector('.welcome-banner .btn');
+            const scheduleEventBtn = document.querySelector('.btn-schedule');
+            const viewCompaniesBtn = document.querySelectorAll('.btn-view')[0];
+            const generateReportBtn = document.querySelector('.btn-primary');
+            const addNewEventBtn = document.getElementById('addNewEventBtn');
+
+            // Get close buttons
+            const closeButtons = document.querySelectorAll('.close-modal');
+
+            // Function to open modal
+            function openModal(modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+
+            // Function to close modal
+            function closeModal(modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+
+            // Add event listeners to open modals
+            viewCalendarBtn.addEventListener('click', () => openModal(calendarModal));
+            scheduleEventBtn.addEventListener('click', () => openModal(eventModal));
+            viewCompaniesBtn.addEventListener('click', () => openModal(companiesModal));
+            generateReportBtn.addEventListener('click', () => openModal(reportModal));
+            if (addNewEventBtn) {
+                addNewEventBtn.addEventListener('click', () => {
+                    closeModal(calendarModal);
+                    openModal(eventModal);
+                });
+            }
+
+            // Add event listeners to close modals
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const modal = this.closest('.modal');
+                    closeModal(modal);
+                });
+            });
+
+            // Close modal when clicking outside content
+            window.addEventListener('click', function (event) {
+                if (event.target.classList.contains('modal')) {
+                    closeModal(event.target);
+                }
+            });
+
+            // Form submission handlers
+            document.getElementById('eventForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Event scheduled successfully!');
+                closeModal(eventModal);
+            });
+
+            document.getElementById('reportForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Report generation started! You will receive an email when it is ready.');
+                closeModal(reportModal);
+            });
+
+            // Set today's date as default for event date
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('eventDate').value = formattedDate;
+
+            // Set default date range for reports (current month)
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+            document.getElementById('startDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('endDate').value = lastDay.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+
+</html>

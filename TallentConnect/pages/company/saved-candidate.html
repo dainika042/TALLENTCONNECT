@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profiles | TalentConnect</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        .filter-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .filter-button i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+        
+        /* Candidate List Styles */
+        .candidate-list-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .candidate-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .candidate-count {
+            color: #718096;
+            font-weight: 600;
+        }
+        
+        .view-toggle {
+            display: flex;
+            background: #f7f9fc;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        .view-toggle button {
+            padding: 8px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #718096;
+        }
+        
+        .view-toggle button.active {
+            background: white;
+            color: #4b6cb7;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .candidate-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .candidate-card.active {
+            border: 2px solid #4b6cb7;
+            background: #f8faff;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid #4b6cb7;
+        }
+        
+        .card-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+        
+        .card-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .card-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-meta i {
+            margin-right: 5px;
+            color: #4b6cb7;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .tag-primary {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .tag-success {
+            background: #e6fff4;
+            color: #0ca678;
+        }
+        
+        .tag-warning {
+            background: #fff9db;
+            color: #e67700;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex: 1;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4b6cb7;
+            color: #4b6cb7;
+        }
+        
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+        
+        /* Candidate Detail Styles */
+        .candidate-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .detail-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid #4b6cb7;
+        }
+        
+        .detail-text h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+        
+        .detail-text p {
+            color: #718096;
+            margin-bottom: 10px;
+        }
+        
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            color: #718096;
+        }
+        
+        .meta-item i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+        
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .detail-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 180px;
+        }
+        
+        .detail-actions .btn {
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+        
+        /* Profile Tabs */
+        .profile-tabs {
+            background: white;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #718096;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            color: #4b6cb7;
+            border-bottom: 3px solid #4b6cb7;
+        }
+        
+        .tab-content {
+            padding: 30px;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        /* About Section */
+        .about-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .about-text {
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+        
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4b6cb7;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+        
+        .timeline-subtitle {
+            color: #4b6cb7;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .timeline-date {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            margin-bottom: 25px;
+        }
+        
+        .skill-category h4 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .skill-level {
+            color: #718096;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            background: #f8faff;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #4b6cb7;
+        }
+        
+        .project-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .project-description {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tech-tag {
+            background: #e6eeff;
+            color: #4b6cb7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        /* Contact Info */
+        .contact-list {
+            list-style: none;
+        }
+        
+        .contact-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-list i {
+            width: 24px;
+            margin-right: 15px;
+            color: #4b6cb7;
+        }
+        
+        /* Notes & Activity */
+        .notes-section {
+            background: #f8faff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .notes-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .notes-list {
+            margin-top: 20px;
+        }
+        
+        .note-item {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .note-content {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* Back to List Button */
+        .back-to-list {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #4b6cb7;
+            cursor: pointer;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .back-to-list i {
+            margin-right: 10px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .search-filter {
+                flex-direction: column;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+            }
+            
+            .detail-actions {
+                flex-direction: row;
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .detail-actions .btn {
+                flex: 1;
+            }
+            
+            .candidate-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-filter {
+                width: 100%;
+            }
+            
+            .candidate-list-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .view-toggle {
+                width: 100%;
+            }
+            
+            .view-toggle button {
+                flex: 1;
+            }
+            
+            .detail-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .detail-meta {
+                justify-content: center;
+            }
+            
+            .detail-tags {
+                justify-content: center;
+            }
+            
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .tabs-header {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            header {
+                padding: 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            .user-info span {
+                display: none;
+            }
+            
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .tab {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/company/dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/company/tallent-poll.html"><i class="fas fa-database"></i> Talent Pool</a></li>
+                <li><a href="/pages/company/placement-drives.html"><i class="fas fa-briefcase"></i> Placement Drives</a></li>
+                <li><a href="/pages/company/skill-demand-hiring.html"><i class="fas fa-chart-line"></i> Skill Demand Hiring</a></li>
+                <li class="active"><a href="/pages/company/saved-candidate.html"><i class="fas fa-heart"></i> Saved Candidates</a></li>
+                <li><a href="/pages/company/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/company/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/company/help-n-support.html"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li><a href="/pages/company/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Saved Candidates</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search candidates...">
+                    </div>
+                    <button class="filter-button" id="filterButton">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Back to List Button (shown when viewing details) -->
+            <div class="back-to-list" id="backToList">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Candidate List</span>
+            </div>
+            
+            <!-- Candidate List Container -->
+            <div class="candidate-list-container" id="candidateList">
+                <div class="candidate-list-header">
+                   <h2>Saved Candidates </h2><!-- <span class="candidate-count">(4 candidates)</span> -->
+                    <div class="view-toggle">
+                        <button class="active" id="gridView"><i class="fas fa-th"></i> Grid</button>
+                        <button id="listView"><i class="fas fa-list"></i> List</button>
+                    </div>
+                </div>
+                
+                <div class="candidate-grid" id="candidateGrid">
+                    <!-- Candidate cards will be dynamically loaded here -->
+                </div>
+                
+                <!-- Load More Button -->
+                <div style="text-align: center; margin-top: auto;">
+                    <button class="btn btn-outline" style="width: 200px; margin: 0 auto;" onclick="swal('Loading...')">
+                        <i class="fas fa-redo"></i> Load More Candidates
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Candidate Detail View -->
+            <div class="candidate-detail" id="candidateDetail">
+                <!-- Candidate detail will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Candidate data
+        const candidates = [
+            {
+                id: 1,
+                name: 'Sarah Johnson',
+                title: 'Full Stack Developer',
+                location: 'San Francisco, CA',
+                education: 'Stanford University',
+                gpa: '3.8/4.0',
+                image: 'https://xsgames.co/randomusers/avatar.php?g=female&1',
+                tags: ['JavaScript', 'React', 'Node.js', 'Available Now', '2 Internships'],
+                summary: 'Passionate full-stack developer with expertise in JavaScript, React, and Node.js. Experienced in building responsive web applications with clean, efficient code. Strong problem-solving skills and a keen eye for detail. Looking for opportunities to work in a dynamic environment that encourages learning and growth.',
+                achievements: [
+                    {
+                        title: 'Hackathon Winner',
+                        subtitle: 'Stanford Code Jam 2022',
+                        date: 'November 2022',
+                        description: 'Led a team of 4 to develop a real-time collaborative code editor, winning first place among 50 teams.'
+                    },
+                    {
+                        title: 'Best Capstone Project',
+                        subtitle: 'Computer Science Department',
+                        date: 'May 2022',
+                        description: 'Developed an AI-powered learning platform that adapts to student learning patterns.'
+                    }
+                ],
+                experience: [
+                    {
+                        title: 'Software Engineering Intern',
+                        subtitle: 'Google · Full-time',
+                        date: 'Jun 2022 - Sep 2022 · 4 mos',
+                        description: 'Worked on the Google Cloud Platform team to develop new features for Cloud Storage. Collaborated with senior engineers to optimize database queries, resulting in a 15% performance improvement. Implemented responsive UI components using React and TypeScript.'
+                    },
+                    {
+                        title: 'Web Development Intern',
+                        subtitle: 'Facebook · Internship',
+                        date: 'Jun 2021 - Aug 2021 · 3 mos',
+                        description: 'Developed and maintained internal tools using React and Node.js. Assisted in the migration of legacy systems to modern frameworks. Participated in code reviews and agile development processes.'
+                    }
+                ],
+                education: [
+                    {
+                        title: 'Stanford University',
+                        subtitle: 'Bachelor of Science in Computer Science',
+                        date: '2019 - 2023',
+                        description: 'Relevant coursework: Data Structures, Algorithms, Web Development, Database Systems, Artificial Intelligence, Software Engineering.'
+                    },
+                    {
+                        title: 'Lincoln High School',
+                        subtitle: 'High School Diploma',
+                        date: '2015 - 2019',
+                        description: 'Graduated with honors. President of the Computer Science Club.'
+                    }
+                ],
+                skills: {
+                    'Programming Languages': [
+                        { name: 'JavaScript', level: 'Expert', percentage: 95 },
+                        { name: 'Python', level: 'Advanced', percentage: 85 },
+                        { name: 'Java', level: 'Intermediate', percentage: 70 }
+                    ],
+                    'Frameworks & Libraries': [
+                        { name: 'React', level: 'Expert', percentage: 90 },
+                        { name: 'Node.js', level: 'Advanced', percentage: 88 },
+                        { name: 'Express', level: 'Advanced', percentage: 85 }
+                    ],
+                    'Tools & Technologies': [
+                        { name: 'Git', level: 'Advanced', percentage: 90 },
+                        { name: 'AWS', level: 'Intermediate', percentage: 75 },
+                        { name: 'Docker', level: 'Intermediate', percentage: 70 }
+                    ]
+                },
+                projects: [
+                    {
+                        title: 'E-Commerce Dashboard',
+                        description: 'A full-stack e-commerce dashboard with real-time analytics, inventory management, and customer tracking features.',
+                        tech: ['React', 'Node.js', 'MongoDB']
+                    },
+                    {
+                        title: 'Task Management App',
+                        description: 'A collaborative task management application with drag-and-drop functionality, team assignments, and progress tracking.',
+                        tech: ['Vue.js', 'Express', 'MySQL']
+                    },
+                    {
+                        title: 'AI Learning Platform',
+                        description: 'An adaptive learning platform that uses machine learning to personalize educational content based on student performance.',
+                        tech: ['Python', 'TensorFlow', 'Flask']
+                    }
+                ],
+                contact: [
+                    { icon: 'fas fa-envelope', text: 'sarah.johnson@example.com' },
+                    { icon: 'fas fa-phone', text: '(555) 123-4567' },
+                    { icon: 'fas fa-linkedin', text: 'linkedin.com/in/sarahjohnson' },
+                    { icon: 'fas fa-globe', text: 'sarahjohnson.dev' },
+                    { icon: 'fas fa-map-marker-alt', text: 'San Francisco, California' }
+                ],
+                cvUrl: 'https://example.com/cv/sarah-johnson.pdf'
+            },
+            {
+                id: 2,
+                name: 'Michael Chen',
+                title: 'Data Scientist',
+                location: 'New York, NY',
+                education: 'MIT',
+                gpa: '3.9/4.0',
+                image: 'https://xsgames.co/randomusers/avatar.php?g=male&2',
+                tags: ['Python', 'Machine Learning', 'SQL', 'Available in 2 weeks', '3 Internships'],
+                summary: 'Data scientist with a strong background in statistical modeling and machine learning. Experienced in developing predictive models and data-driven solutions for business problems. Proficient in Python, R, and SQL. Passionate about extracting insights from complex datasets.',
+                achievements: [
+                    {
+                        title: 'Kaggle Competition Finalist',
+                        subtitle: 'Predictive Analytics Challenge',
+                        date: 'March 2023',
+                        description: 'Ranked in the top 5% of participants in a global Kaggle competition with over 10,000 competitors.'
+                    },
+                    {
+                        title: 'Research Publication',
+                        subtitle: 'Journal of Data Science',
+                        date: 'January 2023',
+                        description: 'Co-authored a paper on novel approaches to time-series forecasting using deep learning.'
+                    }
+                ],
+                experience: [
+                    {
+                        title: 'Data Science Intern',
+                        subtitle: 'Amazon · Full-time',
+                        date: 'May 2022 - Aug 2022 · 4 mos',
+                        description: 'Developed recommendation algorithms for Amazon\'s e-commerce platform. Implemented A/B testing frameworks to evaluate model performance. Collaborated with product managers to define key metrics.'
+                    },
+                    {
+                        title: 'Research Assistant',
+                        subtitle: 'MIT Media Lab · Part-time',
+                        date: 'Sep 2021 - May 2022 · 9 mos',
+                        description: 'Conducted research on natural language processing applications. Built models for sentiment analysis and text classification. Published findings in academic journals.'
+                    }
+                ],
+                education: [
+                    {
+                        title: 'Massachusetts Institute of Technology',
+                        subtitle: 'Master of Science in Data Science',
+                        date: '2020 - 2022',
+                        description: 'Thesis: "Deep Learning Approaches for Anomaly Detection in Financial Time Series". Relevant coursework: Machine Learning, Statistical Inference, Big Data Analytics.'
+                    },
+                    {
+                        title: 'University of California, Berkeley',
+                        subtitle: 'Bachelor of Science in Statistics',
+                        date: '2016 - 2020',
+                        description: 'Graduated summa cum laude. Minor in Computer Science.'
+                    }
+                ],
+                skills: {
+                    'Programming Languages': [
+                        { name: 'Python', level: 'Expert', percentage: 95 },
+                        { name: 'R', level: 'Advanced', percentage: 85 },
+                        { name: 'SQL', level: 'Expert', percentage: 90 }
+                    ],
+                    'Machine Learning': [
+                        { name: 'TensorFlow', level: 'Advanced', percentage: 85 },
+                        { name: 'Scikit-learn', level: 'Expert', percentage: 90 },
+                        { name: 'PyTorch', level: 'Intermediate', percentage: 75 }
+                    ],
+                    'Data Tools': [
+                        { name: 'Pandas', level: 'Expert', percentage: 95 },
+                        { name: 'Spark', level: 'Intermediate', percentage: 70 },
+                        { name: 'Tableau', level: 'Advanced', percentage: 80 }
+                    ]
+                },
+                projects: [
+                    {
+                        title: 'Fraud Detection System',
+                        description: 'Developed a machine learning model to detect fraudulent transactions with 95% accuracy.',
+                        tech: ['Python', 'Scikit-learn', 'XGBoost']
+                    },
+                    {
+                        title: 'Customer Segmentation Tool',
+                        description: 'Built a clustering algorithm to segment customers based on purchasing behavior.',
+                        tech: ['Python', 'K-means', 'PCA']
+                    },
+                    {
+                        title: 'Sales Forecasting Dashboard',
+                        description: 'Created an interactive dashboard for sales forecasting using time series analysis.',
+                        tech: ['Python', 'Plotly', 'ARIMA']
+                    }
+                ],
+                contact: [
+                    { icon: 'fas fa-envelope', text: 'michael.chen@example.com' },
+                    { icon: 'fas fa-phone', text: '(555) 987-6543' },
+                    { icon: 'fas fa-linkedin', text: 'linkedin.com/in/michaelchen' },
+                    { icon: 'fas fa-globe', text: 'michaelchen.dev' },
+                    { icon: 'fas fa-map-marker-alt', text: 'New York, New York' }
+                ],
+                cvUrl: 'https://example.com/cv/michael-chen.pdf'
+            },
+            {
+                id: 3,
+                name: 'Emma Wilson',
+                title: 'UX Designer',
+                location: 'Austin, TX',
+                education: 'Rhode Island School of Design',
+                gpa: '3.7/4.0',
+                image: 'https://xsgames.co/randomusers/avatar.php?g=female&3',
+                tags: ['Figma', 'User Research', 'Prototyping', 'Available Now', '2 Internships'],
+                summary: 'Creative UX designer with a passion for creating intuitive and engaging user experiences. Strong background in user research, wireframing, and prototyping. Experienced in collaborating with cross-functional teams to deliver user-centered design solutions.',
+                achievements: [
+                    {
+                        title: 'Design Award Winner',
+                        subtitle: 'Awwwards',
+                        date: 'February 2023',
+                        description: 'Received Site of the Day award for a mobile banking application redesign.'
+                    },
+                    {
+                        title: 'Featured Designer',
+                        subtitle: 'Behance',
+                        date: 'December 2022',
+                        description: 'UX case study featured on Behance\'s homepage, reaching over 50,000 views.'
+                    }
+                ],
+                experience: [
+                    {
+                        title: 'UX Design Intern',
+                        subtitle: 'Adobe · Full-time',
+                        date: 'Jun 2022 - Sep 2022 · 4 mos',
+                        description: 'Designed user interfaces for Adobe Creative Cloud features. Conducted user research and usability testing. Created interactive prototypes using Adobe XD.'
+                    },
+                    {
+                        title: 'Product Design Intern',
+                        subtitle: 'Airbnb · Internship',
+                        date: 'May 2021 - Aug 2021 · 4 mos',
+                        description: 'Redesigned key user flows for the mobile app. Collaborated with engineers to implement design solutions. Created design systems and component libraries.'
+                    }
+                ],
+                education: [
+                    {
+                        title: 'Rhode Island School of Design',
+                        subtitle: 'Bachelor of Fine Arts in Graphic Design',
+                        date: '2018 - 2022',
+                        description: 'Focus on interactive design and user experience. Minor in Human-Computer Interaction.'
+                    },
+                    {
+                        title: 'Design Bootcamp',
+                        subtitle: 'Designlab',
+                        date: 'Summer 2020',
+                        description: 'Intensive 12-week program focused on UX/UI design principles and methodologies.'
+                    }
+                ],
+                skills: {
+                    'Design Tools': [
+                        { name: 'Figma', level: 'Expert', percentage: 95 },
+                        { name: 'Sketch', level: 'Advanced', percentage: 85 },
+                        { name: 'Adobe XD', level: 'Advanced', percentage: 80 }
+                    ],
+                    'Research Methods': [
+                        { name: 'User Interviews', level: 'Expert', percentage: 90 },
+                        { name: 'Usability Testing', level: 'Advanced', percentage: 85 },
+                        { name: 'Persona Development', level: 'Expert', percentage: 90 }
+                    ],
+                    'Prototyping': [
+                        { name: 'Wireframing', level: 'Expert', percentage: 95 },
+                        { name: 'Interactive Prototypes', level: 'Advanced', percentage: 85 },
+                        { name: 'Design Systems', level: 'Intermediate', percentage: 75 }
+                    ]
+                },
+                projects: [
+                    {
+                        title: 'Banking App Redesign',
+                        description: 'Redesigned the mobile banking experience for a major financial institution, improving task completion rates by 30%.',
+                        tech: ['Figma', 'User Testing', 'Prototyping']
+                    },
+                    {
+                        title: 'E-commerce Platform',
+                        description: 'Designed a responsive e-commerce platform with focus on accessibility and conversion optimization.',
+                        tech: ['Sketch', 'InVision', 'HTML/CSS']
+                    },
+                    {
+                        title: 'Health & Wellness App',
+                        description: 'Created a mobile app for tracking fitness goals and nutrition with personalized recommendations.',
+                        tech: ['Figma', 'User Research', 'Iterative Design']
+                    }
+                ],
+                contact: [
+                    { icon: 'fas fa-envelope', text: 'emma.wilson@example.com' },
+                    { icon: 'fas fa-phone', text: '(555) 456-7890' },
+                    { icon: 'fas fa-linkedin', text: 'linkedin.com/in/emmawilson' },
+                    { icon: 'fas fa-globe', text: 'emmawilson.design' },
+                    { icon: 'fas fa-map-marker-alt', text: 'Austin, Texas' }
+                ],
+                cvUrl: 'https://example.com/cv/emma-wilson.pdf'
+            },
+            {
+                id: 4,
+                name: 'David Rodriguez',
+                title: 'DevOps Engineer',
+                location: 'Seattle, WA',
+                education: 'University of Washington',
+                gpa: '3.6/4.0',
+                image: 'https://xsgames.co/randomusers/avatar.php?g=male&4',
+                tags: ['AWS', 'Docker', 'Kubernetes', 'Available in 1 month', '2 Internships'],
+                summary: 'DevOps engineer with expertise in cloud infrastructure, automation, and CI/CD pipelines. Experienced in building scalable and reliable systems on AWS. Strong background in containerization and infrastructure as code. Passionate about optimizing development workflows.',
+                achievements: [
+                    {
+                        title: 'Cost Optimization Award',
+                        subtitle: 'Cloud Infrastructure',
+                        date: 'January 2023',
+                        description: 'Reduced AWS infrastructure costs by 40% through right-sizing and implementing spot instances.'
+                    },
+                    {
+                        title: 'Open Source Contributor',
+                        subtitle: 'Kubernetes',
+                        date: 'November 2022',
+                        description: 'Contributed to Kubernetes documentation and bug fixes, recognized by the community.'
+                    }
+                ],
+                experience: [
+                    {
+                        title: 'DevOps Engineer Intern',
+                        subtitle: 'Microsoft · Full-time',
+                        date: 'Jun 2022 - Sep 2022 · 4 mos',
+                        description: 'Built CI/CD pipelines for Azure services using Jenkins and Terraform. Implemented monitoring and alerting systems. Automated deployment processes for multiple development teams.'
+                    },
+                    {
+                        title: 'Cloud Infrastructure Intern',
+                        subtitle: 'Amazon Web Services · Internship',
+                        date: 'May 2021 - Aug 2021 · 4 mos',
+                        description: 'Assisted in designing and implementing cloud architecture for enterprise clients. Developed automation scripts for resource provisioning. Participated in on-call rotations for production systems.'
+                    }
+                ],
+                education: [
+                    {
+                        title: 'University of Washington',
+                        subtitle: 'Bachelor of Science in Computer Engineering',
+                        date: '2018 - 2022',
+                        description: 'Focus on distributed systems and cloud computing. Relevant coursework: Operating Systems, Networking, Cloud Architecture.'
+                    },
+                    {
+                        title: 'AWS Certified Solutions Architect',
+                        subtitle: 'Amazon Web Services',
+                        date: '2022',
+                        description: 'Professional certification demonstrating expertise in designing distributed systems on AWS.'
+                    }
+                ],
+                skills: {
+                    'Cloud Platforms': [
+                        { name: 'AWS', level: 'Expert', percentage: 90 },
+                        { name: 'Azure', level: 'Intermediate', percentage: 70 },
+                        { name: 'Google Cloud', level: 'Intermediate', percentage: 65 }
+                    ],
+                    'Containerization': [
+                        { name: 'Docker', level: 'Expert', percentage: 90 },
+                        { name: 'Kubernetes', level: 'Advanced', percentage: 85 },
+                        { name: 'Helm', level: 'Intermediate', percentage: 75 }
+                    ],
+                    'Infrastructure as Code': [
+                        { name: 'Terraform', level: 'Advanced', percentage: 85 },
+                        { name: 'CloudFormation', level: 'Intermediate', percentage: 70 },
+                        { name: 'Ansible', level: 'Intermediate', percentage: 65 }
+                    ]
+                },
+                projects: [
+                    {
+                        title: 'Microservices Platform',
+                        description: 'Designed and implemented a Kubernetes-based platform for deploying microservices at scale.',
+                        tech: ['Kubernetes', 'Docker', 'Helm']
+                    },
+                    {
+                        title: 'CI/CD Pipeline',
+                        description: 'Built a fully automated CI/CD pipeline supporting multiple environments and deployment strategies.',
+                        tech: ['Jenkins', 'GitLab CI', 'Terraform']
+                    },
+                    {
+                        title: 'Monitoring Stack',
+                        description: 'Implemented a comprehensive monitoring solution using Prometheus, Grafana, and Alertmanager.',
+                        tech: ['Prometheus', 'Grafana', 'AWS CloudWatch']
+                    }
+                ],
+                contact: [
+                    { icon: 'fas fa-envelope', text: 'david.rodriguez@example.com' },
+                    { icon: 'fas fa-phone', text: '(555) 234-5678' },
+                    { icon: 'fas fa-linkedin', text: 'linkedin.com/in/davidrodriguez' },
+                    { icon: 'fas fa-globe', text: 'davidrodriguez.dev' },
+                    { icon: 'fas fa-map-marker-alt', text: 'Seattle, Washington' }
+                ],
+                cvUrl: 'https://example.com/cv/david-rodriguez.pdf'
+            }
+        ];
+
+        // DOM elements
+        const candidateGrid = document.getElementById('candidateGrid');
+        const candidateList = document.getElementById('candidateList');
+        const candidateDetail = document.getElementById('candidateDetail');
+        const backToList = document.getElementById('backToList');
+        const searchInput = document.getElementById('searchInput');
+        const gridViewBtn = document.getElementById('gridView');
+        const listViewBtn = document.getElementById('listView');
+        const filterButton = document.getElementById('filterButton');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCandidateCards();
+            setupEventListeners();
+        });
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Search functionality
+            searchInput.addEventListener('input', filterCandidates);
+            
+            // View toggle
+            gridViewBtn.addEventListener('click', function() {
+                gridViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+                candidateGrid.style.display = 'grid';
+            });
+            
+            listViewBtn.addEventListener('click', function() {
+                listViewBtn.classList.add('active');
+                gridViewBtn.classList.remove('active');
+                candidateGrid.style.display = 'block';
+                
+                // Convert grid to list view
+                document.querySelectorAll('.candidate-card').forEach(card => {
+                    card.style.display = 'flex';
+                    card.style.flexDirection = 'row';
+                    card.style.alignItems = 'center';
+                });
+            });
+            
+            // Back to list button
+            backToList.addEventListener('click', function() {
+                candidateList.style.display = 'flex';
+                candidateDetail.style.display = 'none';
+                backToList.style.display = 'none';
+                
+                // Remove active class from all cards
+                document.querySelectorAll('.candidate-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+            });
+            
+            // Filter button
+            filterButton.addEventListener('click', function() {
+                swal('Filter Options', 'Filter functionality would be implemented here with various criteria like skills, experience, location, etc.', 'info');
+            });
+        }
+
+        // Render candidate cards
+        function renderCandidateCards() {
+            candidateGrid.innerHTML = '';
+            
+            candidates.forEach(candidate => {
+                const card = document.createElement('div');
+                card.className = 'candidate-card';
+                card.dataset.id = candidate.id;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <img src="${candidate.image}" alt="${candidate.name}" class="card-img">
+                        <div class="card-info">
+                            <h3>${candidate.name}</h3>
+                            <p>${candidate.title}</p>
+                        </div>
+                    </div>
+                    <div class="card-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> ${candidate.location}</span>
+                        <span><i class="fas fa-graduation-cap"></i> ${candidate.education}</span>
+                    </div>
+                    <div class="card-tags">
+                        ${candidate.tags.map(tag => {
+                            let tagClass = 'tag-primary';
+                            if (tag.includes('Available')) tagClass = 'tag-success';
+                            if (tag.includes('Internship')) tagClass = 'tag-warning';
+                            return `<span class="tag ${tagClass}">${tag}</span>`;
+                        }).join('')}
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline view-profile" data-id="${candidate.id}">
+                            <i class="fas fa-eye"></i> View Profile
+                        </button>
+                        <button class="btn btn-primary contact-btn" data-id="${candidate.id}">
+                            <i class="fas fa-envelope"></i> Contact
+                        </button>
+                    </div>
+                `;
+                
+                candidateGrid.appendChild(card);
+            });
+            
+            // Add event listeners to view profile buttons
+            document.querySelectorAll('.view-profile').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const candidateId = parseInt(this.dataset.id);
+                    showCandidateDetail(candidateId);
+                });
+            });
+            
+            // Add event listeners to contact buttons
+            document.querySelectorAll('.contact-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const candidateId = parseInt(this.dataset.id);
+                    const candidate = candidates.find(c => c.id === candidateId);
+                    contactCandidate(candidate);
+                });
+            });
+            
+            // Add event listeners to candidate cards
+            document.querySelectorAll('.candidate-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const candidateId = parseInt(this.dataset.id);
+                    showCandidateDetail(candidateId);
+                });
+            });
+        }
+
+        // Show candidate detail
+        function showCandidateDetail(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+            
+            // Hide list and show detail
+            candidateList.style.display = 'none';
+            candidateDetail.style.display = 'block';
+            backToList.style.display = 'flex';
+            
+            // Set active card
+            document.querySelectorAll('.candidate-card').forEach(card => {
+                card.classList.remove('active');
+                if (parseInt(card.dataset.id) === candidateId) {
+                    card.classList.add('active');
+                }
+            });
+            
+            // Render candidate detail
+            candidateDetail.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-info">
+                        <img src="${candidate.image}" alt="${candidate.name}" class="detail-img">
+                        <div class="detail-text">
+                            <h1>${candidate.name}</h1>
+                            <p>${candidate.title}</p>
+                            <div class="detail-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>${candidate.location}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>${candidate.education}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>GPA: ${candidate.gpa}</span>
+                                </div>
+                            </div>
+                            <div class="detail-tags">
+                                ${candidate.tags.map(tag => {
+                                    let tagClass = 'tag-primary';
+                                    if (tag.includes('Available')) tagClass = 'tag-success';
+                                    if (tag.includes('Internship')) tagClass = 'tag-warning';
+                                    return `<span class="tag ${tagClass}">${tag}</span>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-primary" id="downloadCv">
+                            <i class="fas fa-download"></i> Download CV
+                        </button>
+                        <button class="btn btn-outline" id="contactCandidate">
+                            <i class="fas fa-envelope"></i> Contact
+                        </button>
+                        <button class="btn btn-success" id="scheduleInterview">
+                            <i class="fas fa-calendar"></i> Schedule Interview
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <div class="tabs-header">
+                        <div class="tab active" data-tab="about">About</div>
+                        <div class="tab" data-tab="experience">Experience</div>
+                        <div class="tab" data-tab="education">Education</div>
+                        <div class="tab" data-tab="skills">Skills</div>
+                        <div class="tab" data-tab="projects">Projects</div>
+                        <div class="tab" data-tab="contact">Contact</div>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- About Tab -->
+                        <div class="tab-pane active" id="about">
+                            <div class="about-section">
+                                <h3 class="section-title"><i class="fas fa-user"></i> Summary</h3>
+                                <p class="about-text">${candidate.summary}</p>
+                            </div>
+                            
+                            <div class="about-section">
+                                <h3 class="section-title"><i class="fas fa-trophy"></i> Achievements</h3>
+                                <ul class="timeline">
+                                    ${candidate.achievements.map(achievement => `
+                                        <li class="timeline-item">
+                                            <div class="timeline-title">${achievement.title}</div>
+                                            <div class="timeline-subtitle">${achievement.subtitle}</div>
+                                            <div class="timeline-date">${achievement.date}</div>
+                                            <div class="timeline-description">${achievement.description}</div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div class="notes-section">
+                                <h3 class="section-title"><i class="fas fa-sticky-note"></i> Notes</h3>
+                                <div class="notes-form">
+                                    <textarea placeholder="Add your notes about this candidate..."></textarea>
+                                    <button class="btn btn-primary" id="saveNote">Save Note</button>
+                                </div>
+                                
+                                <div class="notes-list">
+                                    <div class="note-item">
+                                        <div class="note-header">
+                                            <span>John Smith</span>
+                                            <span>May 15, 2023</span>
+                                        </div>
+                                        <div class="note-content">
+                                            Strong technical skills and excellent communication. Should consider for the ${candidate.title.toLowerCase()} position.
+                                        </div>
+                                    </div>
+                                    <div class="note-item">
+                                        <div class="note-header">
+                                            <span>Lisa Brown</span>
+                                            <span>May 10, 2023</span>
+                                        </div>
+                                        <div class="note-content">
+                                            Impressive portfolio projects. Particularly liked the projects in their portfolio.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Experience Tab -->
+                        <div class="tab-pane" id="experience">
+                            <h3 class="section-title"><i class="fas fa-briefcase"></i> Work Experience</h3>
+                            <ul class="timeline">
+                                ${candidate.experience.map(exp => `
+                                    <li class="timeline-item">
+                                        <div class="timeline-title">${exp.title}</div>
+                                        <div class="timeline-subtitle">${exp.subtitle}</div>
+                                        <div class="timeline-date">${exp.date}</div>
+                                        <div class="timeline-description">${exp.description}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        
+                        <!-- Education Tab -->
+                        <div class="tab-pane" id="education">
+                            <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                            <ul class="timeline">
+                                ${candidate.education.map(edu => `
+                                    <li class="timeline-item">
+                                        <div class="timeline-title">${edu.title}</div>
+                                        <div class="timeline-subtitle">${edu.subtitle}</div>
+                                        <div class="timeline-date">${edu.date}</div>
+                                        <div class="timeline-description">${edu.description}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        
+                        <!-- Skills Tab -->
+                        <div class="tab-pane" id="skills">
+                            <h3 class="section-title"><i class="fas fa-code"></i> Technical Skills</h3>
+                            <div class="skills-grid">
+                                ${Object.entries(candidate.skills).map(([category, skills]) => `
+                                    <div class="skill-category">
+                                        <h4>${category}</h4>
+                                        ${skills.map(skill => `
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span class="skill-name">${skill.name}</span>
+                                                    <span class="skill-level">${skill.level}</span>
+                                                </div>
+                                                <div class="skill-bar">
+                                                    <div class="skill-progress" style="width: ${skill.percentage}%"></div>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Projects Tab -->
+                        <div class="tab-pane" id="projects">
+                            <h3 class="section-title"><i class="fas fa-project-diagram"></i> Projects</h3>
+                            <div class="projects-grid">
+                                ${candidate.projects.map(project => `
+                                    <div class="project-card">
+                                        <h4 class="project-title">${project.title}</h4>
+                                        <p class="project-description">${project.description}</p>
+                                        <div class="project-tech">
+                                            ${project.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Tab -->
+                        <div class="tab-pane" id="contact">
+                            <h3 class="section-title"><i class="fas fa-address-card"></i> Contact Information</h3>
+                            <ul class="contact-list">
+                                ${candidate.contact.map(contact => `
+                                    <li>
+                                        <i class="${contact.icon}"></i>
+                                        <span>${contact.text}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners to action buttons
+            document.getElementById('downloadCv').addEventListener('click', () => downloadCV(candidate));
+            document.getElementById('contactCandidate').addEventListener('click', () => contactCandidate(candidate));
+            document.getElementById('scheduleInterview').addEventListener('click', () => scheduleInterview(candidate));
+            document.getElementById('saveNote').addEventListener('click', saveNote);
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and panes
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to current tab and pane
+                    tab.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Filter candidates based on search input
+        function filterCandidates() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            document.querySelectorAll('.candidate-card').forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const title = card.querySelector('p').textContent.toLowerCase();
+                const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase());
+                
+                const matches = name.includes(searchTerm) || 
+                               title.includes(searchTerm) ||
+                               tags.some(tag => tag.includes(searchTerm));
+                
+                card.style.display = matches ? 'flex' : 'none';
+            });
+        }
+
+        // Download CV functionality
+        function downloadCV(candidate) {
+            swal({
+                title: 'Downloading CV',
+                text: `Downloading ${candidate.name}'s CV...`,
+                icon: 'info',
+                button: false,
+                timer: 2000
+            });
+            
+            // Simulate download completion
+            setTimeout(() => {
+                swal('Download Complete', `${candidate.name}'s CV has been downloaded successfully.`, 'success');
+            }, 2000);
+        }
+
+        // Contact candidate functionality
+        function contactCandidate(candidate) {
+            swal({
+                title: `Contact ${candidate.name}`,
+                content: {
+                    element: 'input',
+                    attributes: {
+                        placeholder: 'Type your message here...',
+                        type: 'text',
+                    },
+                },
+                buttons: {
+                    cancel: true,
+                    confirm: {
+                        text: 'Send',
+                        closeModal: false,
+                    },
+                },
+            })
+            .then((message) => {
+                if (!message) throw null;
+                
+                // Simulate sending message
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        swal('Message Sent', `Your message has been sent to ${candidate.name}.`, 'success');
+                        resolve();
+                    }, 1500);
+                });
+            })
+            .catch(() => {
+                // User canceled
+            });
+        }
+
+        // Schedule interview functionality
+        function scheduleInterview(candidate) {
+            swal({
+                title: `Schedule Interview with ${candidate.name}`,
+                text: 'Select preferred date and time:',
+                content: {
+                    element: 'input',
+                    attributes: {
+                        type: 'datetime-local',
+                    },
+                },
+                buttons: {
+                    cancel: true,
+                    confirm: {
+                        text: 'Schedule',
+                        closeModal: false,
+                    },
+                },
+            })
+            .then((datetime) => {
+                if (!datetime) throw null;
+                
+                // Simulate scheduling
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        swal('Interview Scheduled', `Interview with ${candidate.name} scheduled for ${new Date(datetime).toLocaleString()}.`, 'success');
+                        resolve();
+                    }, 1500);
+                });
+            })
+            .catch(() => {
+                // User canceled
+            });
+        }
+
+        // Save note functionality
+        function saveNote() {
+            const noteText = document.querySelector('.notes-form textarea').value;
+            if (noteText.trim() !== '') {
+                swal('Note saved successfully!');
+                document.querySelector('.notes-form textarea').value = '';
+                
+                // In a real application, this would save to a database
+                // For this demo, we'll just add it to the UI
+                const notesList = document.querySelector('.notes-list');
+                const newNote = document.createElement('div');
+                newNote.className = 'note-item';
+                newNote.innerHTML = `
+                    <div class="note-header">
+                        <span>John Smith</span>
+                        <span>${new Date().toLocaleDateString()}</span>
+                    </div>
+                    <div class="note-content">${noteText}</div>
+                `;
+                notesList.insertBefore(newNote, notesList.firstChild);
+            } else {
+                swal('Please enter a note before saving.');
+            }
+        }
+    </script>
+</body>
+</html>

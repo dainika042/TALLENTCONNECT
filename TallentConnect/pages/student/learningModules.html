@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>learning modules Basics - TalentConnect</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .back-button {
+            background: #e6eeff;
+            color: #4b6cb7;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-button i {
+            margin-right: 5px;
+        }
+
+        .module-progress-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .module-title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .module-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #182848;
+        }
+
+        .badge {
+            background: #f0f4ff;
+            color: #4b6cb7;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .badge i {
+            margin-right: 5px;
+        }
+
+        .module-description {
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .progress-container {
+            margin-bottom: 15px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .progress-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-percentage {
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn i {
+            margin-right: 5px;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-secondary {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-secondary:hover {
+            background: #d4e1ff;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .lessons-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .lessons-list {
+            list-style: none;
+        }
+
+        .lesson-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-item:hover {
+            background: #f9fafc;
+        }
+
+        .lesson-item.active {
+            background: #f0f4ff;
+        }
+
+        .lesson-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+
+        .lesson-status.completed {
+            background: #4b6cb7;
+        }
+
+        .lesson-status.current {
+            background: #4b6cb7;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(75, 108, 183, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(75, 108, 183, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(75, 108, 183, 0);
+            }
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .lesson-duration {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .lesson-duration i {
+            margin-right: 5px;
+        }
+
+        .resources-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .resource-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+            margin-right: 15px;
+        }
+
+        .resource-info {
+            flex: 1;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .resource-type {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .resource-download {
+            color: #4b6cb7;
+            cursor: pointer;
+        }
+
+        .lesson-content {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .content-header {
+            margin-bottom: 20px;
+        }
+
+        .content-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #182848;
+            margin-bottom: 10px;
+        }
+
+        .content-meta {
+            display: flex;
+            gap: 15px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .content-meta div {
+            display: flex;
+            align-items: center;
+        }
+
+        .content-meta i {
+            margin-right: 5px;
+        }
+
+        .content-body {
+            line-height: 1.8;
+        }
+
+        .content-body h3 {
+            margin: 20px 0 10px;
+            color: #182848;
+        }
+
+        .content-body p {
+            margin-bottom: 15px;
+        }
+
+        .content-body pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .content-body code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .content-body ul,
+        .content-body ol {
+            margin: 15px 0 15px 20px;
+        }
+
+        .content-body li {
+            margin-bottom: 8px;
+        }
+
+        .content-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #182848;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Coding Challenges Page Styles */
+        .coding-challenges-page {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .challenge-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #182848;
+        }
+
+        .challenge-difficulty {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: #e6f7ee;
+            color: #0a7c42;
+        }
+
+        .difficulty-medium {
+            background: #fff4e6;
+            color: #cc7a00;
+        }
+
+        .difficulty-hard {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        .challenge-description {
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .challenge-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .stat i {
+            margin-right: 5px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .module-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .module-title-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .badge {
+                margin-top: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .content-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            .tab {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/student/studentDashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/student/coadingChallanges.html"><i class="fas fa-code"></i> Coding Challenges</a>
+                </li>
+                <li class="active"><a href="#" onclick="showLearningModulesPage()"> <i
+                            class="fas fa-graduation-cap"></i> Learning Modules</a></li>
+                <li><a href="/pages/student/mockInterviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a>
+                </li>
+                <li><a href="/pages/student/resume-builders.html"><i class="fas fa-file-alt"></i> Resume Builder</a>
+                </li>
+                <li><a href="/pages/student/peer-benchmarking.html"><i class="fas fa-chart-bar"></i> Peer
+                        Benchmarking</a></li>
+                <li><a href="/pages/student/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/student/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/student/logout.html" > <i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Learning Modules Page -->
+        <div class="main-content" id="learning-modules-page">
+            <div class="module-header">
+                <h1>Learning Module</h1>
+                <button class="back-button" onclick="showCodingChallengesPage()">
+                    <i class="fas fa-arrow-left"></i> Back to Modules
+                </button>
+            </div>
+
+            <!-- Module Progress -->
+            <div class="module-progress-container">
+                <div class="module-title-section">
+                    <h2 class="module-title">JavaScript Basics</h2>
+                    <div class="badge"><i class="fas fa-award"></i> Beginner Level</div>
+                </div>
+                <p class="module-description">
+                    Learn the fundamentals of JavaScript, the programming language of the web.
+                    This module covers variables, data types, functions, and control flow to
+                    build a solid foundation for web development.
+                </p>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Your Progress</span>
+                        <span class="progress-percentage">40% Complete</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="showContinueLearningModal()">
+                        <i class="fas fa-play"></i> Continue Learning
+                    </button>
+                    <button class="btn btn-secondary" onclick="showAssessmentModal()">
+                        <i class="fas fa-certificate"></i> Take Assessment
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <!-- Lessons List -->
+                <div class="lessons-container">
+                    <div class="card-header">
+                        <h3>Module Content</h3>
+                        <span>8 Lessons • 2h 30m</span>
+                    </div>
+                    <ul class="lessons-list">
+                        <li class="lesson-item active">
+                            <div class="lesson-status current">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Introduction to JavaScript</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 20 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Variables and Data Types</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 25 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Operators and Expressions</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 18 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status"></div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Control Flow and Conditionals</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 22 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status"></div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Functions and Scope</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 30 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status"></div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Arrays and Objects</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 35 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status"></div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">DOM Manipulation</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 40 min
+                                </div>
+                            </div>
+                        </li>
+                        <li class="lesson-item">
+                            <div class="lesson-status"></div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">Module Assessment</div>
+                                <div class="lesson-duration">
+                                    <i class="fas fa-clock"></i> 20 min
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Resources and Info -->
+                <div>
+                    <!-- Resources Card -->
+                    <div class="resources-container">
+                        <div class="card-header">
+                            <h3>Resources</h3>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-title">JavaScript Cheat Sheet</div>
+                                <div class="resource-type">PDF • 2.4 MB</div>
+                            </div>
+                            <div class="resource-download" onclick="showDownloadModal('JavaScript Cheat Sheet')">
+                                <i class="fas fa-download"></i>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-title">Practice Exercises</div>
+                                <div class="resource-type">DOC • 1.1 MB</div>
+                            </div>
+                            <div class="resource-download" onclick="showDownloadModal('Practice Exercises')">
+                                <i class="fas fa-download"></i>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-title">Additional References</div>
+                                <div class="resource-type">External Links</div>
+                            </div>
+                            <div class="resource-download" onclick="showExternalLinksModal()">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructor Card -->
+                    <div class="resources-container">
+                        <div class="card-header">
+                            <h3>Instructor</h3>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-title">Sarah Johnson</div>
+                                <div class="resource-type">Senior Frontend Developer</div>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-title">WebTech Solutions</div>
+                                <div class="resource-type">5+ years experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="lesson-content">
+                <div class="content-header">
+                    <h2 class="content-title">Introduction to JavaScript</h2>
+                    <div class="content-meta">
+                        <div><i class="fas fa-clock"></i> 20 minutes</div>
+                        <div><i class="fas fa-film"></i> Video + Reading</div>
+                        <div><i class="fas fa-chart-pie"></i> 15% of module</div>
+                    </div>
+                </div>
+
+                <div class="content-body">
+                    <h3>What is JavaScript?</h3>
+                    <p>
+                        JavaScript is a powerful programming language that can add interactivity to a website.
+                        It was invented by Brendan Eich in 1995 and has become one of the core technologies
+                        of the web, alongside HTML and CSS.
+                    </p>
+
+                    <h3>JavaScript Basics</h3>
+                    <p>
+                        JavaScript is a lightweight, interpreted programming language. It is designed for
+                        creating network-centric applications. It is complementary to and integrated with Java.
+                        JavaScript is very easy to implement because it is integrated with HTML.
+                    </p>
+
+                    <pre><code>// Your first JavaScript code
+console.log("Hello, World!");</code></pre>
+
+                    <h3>What can JavaScript do?</h3>
+                    <ul>
+                        <li>Change HTML content</li>
+                        <li>Change HTML attributes</li>
+                        <li>Change CSS styles</li>
+                        <li>Hide and show HTML elements</li>
+                        <li>Validate data inputs</li>
+                    </ul>
+
+                    <p>
+                        JavaScript can be used in browsers to make websites more interactive, interesting,
+                        and user-friendly. It is also used in other environments like Node.js for server-side
+                        programming.
+                    </p>
+                </div>
+
+                <div class="content-navigation">
+                    <button class="btn btn-secondary" onclick="showPreviousLessonModal()">
+                        <i class="fas fa-arrow-left"></i> Previous Lesson
+                    </button>
+                    <button class="btn btn-primary" onclick="showMarkCompleteModal()">
+                        Mark Complete <i class="fas fa-check"></i>
+                    </button>
+                    <button class="btn btn-secondary" onclick="showNextLessonModal()">
+                        Next Lesson <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coding Challenges Page -->
+        <div class="main-content coding-challenges-page" id="coding-challenges-page">
+            <div class="module-header">
+                <h1>Coding Challenges</h1>
+                <button class="back-button" onclick="showLearningModulesPage()">
+                    <i class="fas fa-arrow-left"></i> Back to Learning Modules
+                </button>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('all-challenges')">All Challenges</div>
+                <div class="tab" onclick="switchTab('easy-challenges')">Easy</div>
+                <div class="tab" onclick="switchTab('medium-challenges')">Medium</div>
+                <div class="tab" onclick="switchTab('hard-challenges')">Hard</div>
+                <div class="tab" onclick="switchTab('completed-challenges')">Completed</div>
+            </div>
+
+            <div class="tab-content active" id="all-challenges">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Reverse a String</h3>
+                        <span class="challenge-difficulty difficulty-easy">Easy</span>
+                    </div>
+                    <p class="challenge-description">
+                        Write a function that reverses a string. The input string is given as an array of characters.
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 85% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.2/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 15 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Reverse a String')">Start
+                        Challenge</button>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Two Sum</h3>
+                        <span class="challenge-difficulty difficulty-medium">Medium</span>
+                    </div>
+                    <p class="challenge-description">
+                        Given an array of integers, return indices of the two numbers such that they add up to a
+                        specific target.
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 65% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.5/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 25 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Two Sum')">Start Challenge</button>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Palindrome Checker</h3>
+                        <span class="challenge-difficulty difficulty-easy">Easy</span>
+                    </div>
+                    <p class="challenge-description">
+                        Write a function that checks if a given string is a palindrome (reads the same forwards and
+                        backwards).
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 78% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.0/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 12 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Palindrome Checker')">Start
+                        Challenge</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="easy-challenges">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Reverse a String</h3>
+                        <span class="challenge-difficulty difficulty-easy">Easy</span>
+                    </div>
+                    <p class="challenge-description">
+                        Write a function that reverses a string. The input string is given as an array of characters.
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 85% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.2/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 15 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Reverse a String')">Start
+                        Challenge</button>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Palindrome Checker</h3>
+                        <span class="challenge-difficulty difficulty-easy">Easy</span>
+                    </div>
+                    <p class="challenge-description">
+                        Write a function that checks if a given string is a palindrome (reads the same forwards and
+                        backwards).
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 78% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.0/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 12 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Palindrome Checker')">Start
+                        Challenge</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="medium-challenges">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Two Sum</h3>
+                        <span class="challenge-difficulty difficulty-medium">Medium</span>
+                    </div>
+                    <p class="challenge-description">
+                        Given an array of integers, return indices of the two numbers such that they add up to a
+                        specific target.
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 65% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.5/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 25 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Two Sum')">Start Challenge</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="hard-challenges">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Merge Intervals</h3>
+                        <span class="challenge-difficulty difficulty-hard">Hard</span>
+                    </div>
+                    <p class="challenge-description">
+                        Given a collection of intervals, merge all overlapping intervals.
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-users"></i> 45% solved</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.7/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 40 min avg</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showChallengeModal('Merge Intervals')">Start
+                        Challenge</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="completed-challenges">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">FizzBuzz</h3>
+                        <span class="challenge-difficulty difficulty-easy">Easy</span>
+                    </div>
+                    <p class="challenge-description">
+                        Write a program that prints the numbers from 1 to 100. But for multiples of three print "Fizz"
+                        instead of the number and for the multiples of five print "Buzz".
+                    </p>
+                    <div class="challenge-stats">
+                        <div class="stat"><i class="fas fa-check-circle"></i> Completed</div>
+                        <div class="stat"><i class="fas fa-star"></i> 4.1/5</div>
+                        <div class="stat"><i class="fas fa-clock"></i> 10 min</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="showChallengeModal('FizzBuzz')">Review Solution</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="continue-learning-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Continue Learning</h3>
+                <button class="close-modal" onclick="closeModal('continue-learning-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Resuming your progress in the JavaScript Basics module...</p>
+                <div class="form-group">
+                    <label>Current Lesson: Introduction to JavaScript</label>
+                    <p>You are 40% through this lesson.</p>
+                </div>
+                <div class="form-group">
+                    <label>Would you like to:</label>
+                    <select id="continue-option">
+                        <option value="resume">Resume from where you left off</option>
+                        <option value="restart">Restart this lesson</option>
+                        <option value="next">Skip to next lesson</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('continue-learning-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="startLearning()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="assessment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Module Assessment</h3>
+                <button class="close-modal" onclick="closeModal('assessment-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Ready to test your knowledge of JavaScript Basics?</p>
+                <div class="form-group">
+                    <label>Assessment Details:</label>
+                    <ul>
+                        <li>20 multiple-choice questions</li>
+                        <li>Time limit: 30 minutes</li>
+                        <li>Passing score: 70%</li>
+                        <li>You can retake the assessment up to 3 times</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label>Select Assessment Mode:</label>
+                    <select id="assessment-mode">
+                        <option value="timed">Timed Assessment (30 minutes)</option>
+                        <option value="practice">Practice Mode (unlimited time)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('assessment-modal')">Not Now</button>
+                <button class="btn btn-primary" onclick="startAssessment()">Start Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Download Resource</h3>
+                <button class="close-modal" onclick="closeModal('download-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="download-resource-name">Resource name will appear here</p>
+                <div class="form-group">
+                    <label>Download Options:</label>
+                    <select id="download-format">
+                        <option value="pdf">PDF Format</option>
+                        <option value="doc">DOC Format</option>
+                        <option value="txt">Plain Text</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Email for notifications (optional):</label>
+                    <input type="email" id="download-email" placeholder="your@email.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('download-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="downloadResource()">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="external-links-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Additional References</h3>
+                <button class="close-modal" onclick="closeModal('external-links-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Here are some helpful external resources for learning JavaScript:</p>
+                <div class="form-group">
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN
+                                JavaScript Guide</a></li>
+                        <li><a href="https://javascript.info/" target="_blank">The Modern JavaScript Tutorial</a></li>
+                        <li><a href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/"
+                                target="_blank">freeCodeCamp JavaScript Curriculum</a></li>
+                        <li><a href="https://eloquentjavascript.net/" target="_blank">Eloquent JavaScript (Book)</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label>Suggest a resource:</label>
+                    <input type="text" id="suggested-resource" placeholder="URL of helpful resource">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('external-links-modal')">Close</button>
+                <button class="btn btn-primary" onclick="suggestResource()">Suggest Resource</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="challenge-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="challenge-modal-title">Challenge Title</h3>
+                <button class="close-modal" onclick="closeModal('challenge-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="challenge-modal-description">Challenge description will appear here</p>
+                <div class="form-group">
+                    <label>Select Programming Language:</label>
+                    <select id="programming-language">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="c++">C++</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Time Limit (minutes):</label>
+                    <input type="number" id="time-limit" min="5" max="120" value="30">
+                </div>
+                <div class="form-group">
+                    <label>Enable Hints:</label>
+                    <input type="checkbox" id="enable-hints" checked>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('challenge-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="startChallenge()">Start Challenge</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-complete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Lesson Complete!</h3>
+                <button class="close-modal" onclick="closeModal('lesson-complete-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Congratulations! You've completed the "Introduction to JavaScript" lesson.</p>
+                <div class="form-group">
+                    <label>Your Progress:</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                    <p>Module progress: 50% complete</p>
+                </div>
+                <div class="form-group">
+                    <label>Rate this lesson:</label>
+                    <div>
+                        <i class="fas fa-star" style="color: #ffc107; cursor: pointer;" onclick="rateLesson(1)"></i>
+                        <i class="fas fa-star" style="color: #ffc107; cursor: pointer;" onclick="rateLesson(2)"></i>
+                        <i class="fas fa-star" style="color: #ffc107; cursor: pointer;" onclick="rateLesson(3)"></i>
+                        <i class="fas fa-star" style="color: #ffc107; cursor: pointer;" onclick="rateLesson(4)"></i>
+                        <i class="fas fa-star" style="color: #e2e8f0; cursor: pointer;" onclick="rateLesson(5)"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Feedback (optional):</label>
+                    <textarea id="lesson-feedback" placeholder="What did you think of this lesson?"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('lesson-complete-modal')">Skip</button>
+                <button class="btn btn-primary" onclick="submitLessonFeedback()">Submit & Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Page Navigation Functions
+        function showLearningModulesPage() {
+            document.getElementById('learning-modules-page').style.display = 'block';
+            document.getElementById('coding-challenges-page').style.display = 'none';
+        }
+
+        function showCodingChallengesPage() {
+            document.getElementById('learning-modules-page').style.display = 'none';
+            document.getElementById('coding-challenges-page').style.display = 'block';
+        }
+
+        // Tab Switching for Coding Challenges
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content and mark tab as active
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Modal Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showContinueLearningModal() {
+            showModal('continue-learning-modal');
+        }
+
+        function showAssessmentModal() {
+            showModal('assessment-modal');
+        }
+
+        function showDownloadModal(resourceName) {
+            document.getElementById('download-resource-name').textContent = `Downloading: ${resourceName}`;
+            showModal('download-modal');
+        }
+
+        function showExternalLinksModal() {
+            showModal('external-links-modal');
+        }
+
+        function showChallengeModal(challengeName) {
+            document.getElementById('challenge-modal-title').textContent = challengeName;
+            document.getElementById('challenge-modal-description').textContent = `You are about to start the "${challengeName}" challenge. Configure your settings below.`;
+            // swal(`Starting assessment in `);
+            swal("Are you sure you want to do this?", {
+                buttons: ["No!", "Yes!"],
+            });
+            showModal('challenge-modal');
+        }
+
+        function showMarkCompleteModal() {
+            showModal('lesson-complete-modal');
+        }
+
+        function showPreviousLessonModal() {
+            showModal('Loading previous lesson...');
+        }
+
+        function showNextLessonModal() {
+            showModal('Loading next lesson...');
+        }
+
+        // Action Functions
+        function startLearning() {
+            const option = document.getElementById('continue-option').value;
+            swal(`Starting lesson with option: ${option}`);
+            closeModal('continue-learning-modal');
+        }
+
+        function startAssessment() {
+            const mode = document.getElementById('assessment-mode').value;
+            swal(`Starting assessment in ${mode} mode`);
+            closeModal('assessment-modal');
+        }
+
+        function downloadResource() {
+            const format = document.getElementById('download-format').value;
+            const email = document.getElementById('download-email').value;
+            swal(`Downloading resource in ${format} format. Notification will be sent to: ${email || 'no email provided'}`);
+            closeModal('download-modal');
+        }
+
+        function suggestResource() {
+            const resource = document.getElementById('suggested-resource').value;
+            swal(`Thank you for suggesting: ${resource}`);
+            closeModal('external-links-modal');
+        }
+
+        function startChallenge() {
+            const language = document.getElementById('programming-language').value;
+            const timeLimit = document.getElementById('time-limit').value;
+            const hintsEnabled = document.getElementById('enable-hints').checked;
+
+            swal(`Starting challenge with:\nLanguage: ${language}\nTime Limit: ${timeLimit} minutes\nHints: ${hintsEnabled ? 'Enabled' : 'Disabled'}`);
+            closeModal('challenge-modal');
+        }
+
+        function rateLesson(rating) {
+            // Update star colors based on rating
+            const stars = document.querySelectorAll('#lesson-complete-modal .fa-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.style.color = '#ffc107'; // Gold for selected stars
+                } else {
+                    star.style.color = '#e2e8f0'; // Light gray for unselected stars
+                }
+            });
+        }
+
+        function submitLessonFeedback() {
+            const feedback = document.getElementById('lesson-feedback').value;
+            swal({ text: `Thank you for your feedback! You rated this lesson and provided: ${feedback || 'no feedback'}`, icon: "success" });
+            closeModal('lesson-complete-modal');
+        }
+
+        // Lesson item click functionality
+        document.querySelectorAll('.lesson-item').forEach(item => {
+            item.addEventListener('click', function () {
+                document.querySelectorAll('.lesson-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                const lessonTitle = this.querySelector('.lesson-title').textContent;
+                document.querySelector('.content-title').textContent = lessonTitle;
+
+                // Update the current lesson status
+                document.querySelectorAll('.lesson-status').forEach(status => {
+                    status.classList.remove('current');
+                    status.innerHTML = '';
+                });
+
+                this.querySelector('.lesson-status').classList.add('current');
+                this.querySelector('.lesson-status').innerHTML = '<i class="fas fa-play"></i>';
+            });
+        });
+
+        // Initialize the page with Learning Modules visible
+        window.onload = function () {
+            showLearningModulesPage();
+        };
+    </script>
+</body>
+
+</html>

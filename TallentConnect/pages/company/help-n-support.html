@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Help & Support</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        .filter-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .filter-button i {
+            margin-right: 8px;
+            color: #4b6cb7;
+        }
+        
+        /* Help Content Grid */
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .help-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .help-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .help-icon.faq {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .help-icon.contact {
+            background: #e6fff4;
+            color: #0ca678;
+        }
+        
+        .help-icon.documentation {
+            background: #f3e8ff;
+            color: #9c36b5;
+        }
+        
+        .help-icon.community {
+            background: #fff3e6;
+            color: #f59e0b;
+        }
+        
+        .help-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .help-description {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4b6cb7;
+            color: #4b6cb7;
+        }
+        
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .faq-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            background: #f8fafc;
+            padding: 18px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #f0f4ff;
+        }
+        
+        .faq-question i {
+            color: #4b6cb7;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding: 18px 20px;
+            background: white;
+            color: #4a5568;
+            line-height: 1.6;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        /* Contact Form */
+        .contact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .field {
+            margin-bottom: 20px;
+        }
+        
+        .label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .toast {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .toast.success {
+            background: #e6fff4;
+            color: #0ca678;
+            border: 1px solid #0ca678;
+            display: block;
+        }
+        
+        /* Quick Help */
+        .quick-help {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-help-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .quick-help-item:hover {
+            background: #f8faff;
+            transform: translateY(-2px);
+        }
+        
+        .quick-help-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .quick-help-text {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        /* Documentation Section */
+        .documentation-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .doc-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .doc-category {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .doc-category:hover {
+            background: #f0f4ff;
+            transform: translateY(-3px);
+        }
+        
+        .doc-category-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        
+        .doc-category-title i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .doc-category-description {
+            color: #718096;
+            line-height: 1.5;
+        }
+        
+        .doc-articles {
+            display: none;
+        }
+        
+        .doc-articles.active {
+            display: block;
+        }
+        
+        .doc-article-list {
+            list-style: none;
+        }
+        
+        .doc-article-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .doc-article-item:hover {
+            color: #4b6cb7;
+        }
+        
+        .doc-article-item:last-child {
+            border-bottom: none;
+        }
+        
+        .doc-article-content {
+            display: none;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .doc-article-content.active {
+            display: block;
+        }
+        
+        .doc-article-content h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .doc-article-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .doc-article-content ul, .doc-article-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .doc-article-content li {
+            margin-bottom: 8px;
+        }
+        
+        .back-button {
+            background: transparent;
+            border: none;
+            color: #4b6cb7;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .back-button i {
+            margin-right: 5px;
+        }
+        
+        /* Community Section */
+        .community-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .community-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .community-card:hover {
+            background: #f0f4ff;
+            transform: translateY(-3px);
+        }
+        
+        .community-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        
+        .community-card-title i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .community-card-description {
+            color: #718096;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .community-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .stat i {
+            color: #4b6cb7;
+        }
+        
+        /* Filter Modal */
+        .filter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .filter-modal.active {
+            display: flex;
+        }
+        
+        .filter-content {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .filter-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .close-button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-filter {
+                width: 100%;
+            }
+            
+            .quick-help {
+                flex-direction: column;
+            }
+            
+            .quick-help-item {
+                min-width: auto;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                justify-content: center;
+            }
+            
+            .filter-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            header {
+                padding: 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            .user-info span {
+                display: none;
+            }
+            
+            .faq-section, .contact-section, .documentation-section, .community-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>John Smith</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/company/dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/company/tallent-poll.html"><i class="fas fa-database"></i> Talent Pool</a></li>
+                <li><a href="/pages/company/placement-drives.html"><i class="fas fa-briefcase"></i> Placement Drives</a></li>
+                <li><a href="/pages/company/skill-demand-hiring.html"><i class="fas fa-chart-line"></i> Skill Demand Hiring</a></li>
+                <li><a href="/pages/company/saved-candidate.html"><i class="fas fa-heart"></i> Saved Candidates</a></li>
+                <li><a href="/pages/company/notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="/pages/company/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li class="active"><a href="/pages/company/help-n-support.html"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li><a href="/pages/company/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Help & Support</h1>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="helpSearch" placeholder="Search for help...">
+                    </div>
+                    <!-- <button class="filter-button" id="filter-button">
+                        <i class="fas fa-filter"></i> Filters
+                    </button> -->
+                </div>
+            </div>
+            
+            <!-- Quick Help -->
+            <div class="quick-help">
+                <div class="quick-help-item" data-target="faq">
+                    <div class="quick-help-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="quick-help-text">FAQs</div>
+                </div>
+                <div class="quick-help-item" data-target="contact">
+                    <div class="quick-help-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="quick-help-text">Contact Support</div>
+                </div>
+                <div class="quick-help-item" data-target="documentation">
+                    <div class="quick-help-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="quick-help-text">Documentation</div>
+                </div>
+                <div class="quick-help-item" data-target="community">
+                    <div class="quick-help-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="quick-help-text">Community</div>
+                </div>
+            </div>
+            
+            <!-- Help Cards -->
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon faq">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="help-title">Frequently Asked Questions</h3>
+                    <p class="help-description">
+                        Find quick answers to common questions about using TalentConnect for recruitment and candidate management.
+                    </p>
+                    <button class="btn btn-primary" data-target="faq">
+                        <i class="fas fa-list"></i> Browse FAQs
+                    </button>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon contact">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="help-title">Contact Support</h3>
+                    <p class="help-description">
+                        Can't find what you're looking for? Our support team is here to help with any issues or questions.
+                    </p>
+                    <button class="btn btn-primary" data-target="contact">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </button>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon documentation">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="help-title">Documentation</h3>
+                    <p class="help-description">
+                        Comprehensive guides and tutorials to help you make the most of TalentConnect's features.
+                    </p>
+                    <button class="btn btn-primary" data-target="documentation">
+                        <i class="fas fa-external-link-alt"></i> View Docs
+                    </button>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon community">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="help-title">Community Forum</h3>
+                    <p class="help-description">
+                        Connect with other recruiters, share best practices, and get advice from the TalentConnect community.
+                    </p>
+                    <button class="btn btn-primary" data-target="community">
+                        <i class="fas fa-external-link-alt"></i> Join Community
+                    </button>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section" id="faq-section">
+                <h2 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                <div class="faq-container" id="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How do I schedule an interview?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Go to Placement Drives → Actions → Schedule. Pick a slot and confirm. You can manage interview slots in Settings → HR preferences.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I import candidates in bulk?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes. Use CSV import under Talent Pool (coming soon) or contact support to assist with bulk uploads. We support importing candidate data with name, email, skills, and experience.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Where are my settings saved?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            All changes are stored locally in your browser for this demo (using localStorage). Connect to your backend to persist settings across devices and sessions.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How do I track skill demand?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Use the Skill Demand Hiring section to add skills and track their market demand. You can adjust demand levels and find placement drives that require specific skills.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I export candidate data?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, you can export candidate lists from the Talent Pool section. Export options include CSV and PDF formats with customizable columns.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How do I create a new placement drive?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Navigate to Placement Drives and click the "Create New Drive" button. Fill in the required details such as drive name, description, required skills, and timeline. You can then publish the drive to make it visible to candidates.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What payment methods do you accept?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for enterprise accounts. All transactions are secured with SSL encryption.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Documentation Section -->
+            <div class="documentation-section" id="documentation-section">
+                <h2 class="section-title"><i class="fas fa-book"></i> Documentation & Guides</h2>
+                
+                <div class="doc-categories">
+                    <div class="doc-category" data-category="getting-started">
+                        <h3 class="doc-category-title"><i class="fas fa-play-circle"></i> Getting Started</h3>
+                        <p class="doc-category-description">Learn the basics of TalentConnect and set up your account for success.</p>
+                    </div>
+                    
+                    <div class="doc-category" data-category="talent-pool">
+                        <h3 class="doc-category-title"><i class="fas fa-database"></i> Talent Pool Management</h3>
+                        <p class="doc-category-description">Discover how to effectively manage and engage with your talent pool.</p>
+                    </div>
+                    
+                    <div class="doc-category" data-category="placement-drives">
+                        <h3 class="doc-category-title"><i class="fas fa-briefcase"></i> Placement Drives</h3>
+                        <p class="doc-category-description">Learn how to create, manage, and optimize placement drives.</p>
+                    </div>
+                    
+                    <div class="doc-category" data-category="advanced-features">
+                        <h3 class="doc-category-title"><i class="fas fa-chart-line"></i> Advanced Features</h3>
+                        <p class="doc-category-description">Explore advanced features like skill demand tracking and analytics.</p>
+                    </div>
+                </div>
+                
+                <!-- Getting Started Articles -->
+                <div class="doc-articles" id="getting-started-articles">
+                    <button class="back-button" data-category="getting-started">
+                        <i class="fas fa-arrow-left"></i> Back to Categories
+                    </button>
+                    <h3>Getting Started Guides</h3>
+                    <ul class="doc-article-list">
+                        <li class="doc-article-item" data-article="account-setup">Setting Up Your Account</li>
+                        <li class="doc-article-item" data-article="profile-completion">Completing Your Company Profile</li>
+                        <li class="doc-article-item" data-article="first-drive">Creating Your First Placement Drive</li>
+                        <li class="doc-article-item" data-article="team-invite">Inviting Team Members</li>
+                    </ul>
+                    
+                    <!-- Article Contents -->
+                    <div class="doc-article-content" id="account-setup-content">
+                        <h3>Setting Up Your Account</h3>
+                        <p>Welcome to TalentConnect! Follow these steps to set up your account:</p>
+                        <ol>
+                            <li>Verify your email address by clicking the link in the confirmation email</li>
+                            <li>Complete your company profile with accurate information</li>
+                            <li>Set up your hiring preferences and requirements</li>
+                            <li>Connect your company's social media profiles (optional)</li>
+                            <li>Configure notification settings according to your preferences</li>
+                        </ol>
+                        <p>Once completed, you'll have full access to all TalentConnect features.</p>
+                    </div>
+                    
+                    <div class="doc-article-content" id="profile-completion-content">
+                        <h3>Completing Your Company Profile</h3>
+                        <p>A complete company profile helps attract the right candidates. Here's what to include:</p>
+                        <ul>
+                            <li><strong>Company Description:</strong> Share your mission, values, and culture</li>
+                            <li><strong>Company Size & Industry:</strong> Help candidates understand your organization</li>
+                            <li><strong>Location Information:</strong> Specify where your company operates</li>
+                            <li><strong>Benefits & Perks:</strong> Highlight what makes your company a great place to work</li>
+                            <li><strong>Company Logo & Images:</strong> Add visual elements to make your profile stand out</li>
+                        </ul>
+                        <p>Complete profiles receive 3x more applications than incomplete ones.</p>
+                    </div>
+                </div>
+                
+                <!-- Talent Pool Articles -->
+                <div class="doc-articles" id="talent-pool-articles">
+                    <button class="back-button" data-category="talent-pool">
+                        <i class="fas fa-arrow-left"></i> Back to Categories
+                    </button>
+                    <h3>Talent Pool Management Guides</h3>
+                    <ul class="doc-article-list">
+                        <li class="doc-article-item" data-article="candidate-search">Searching for Candidates</li>
+                        <li class="doc-article-item" data-article="candidate-engagement">Candidate Engagement Strategies</li>
+                        <li class="doc-article-item" data-article="talent-pipeline">Building a Talent Pipeline</li>
+                        <li class="doc-article-item" data-article="candidate-tracking">Tracking Candidate Interactions</li>
+                    </ul>
+                    
+                    <!-- Article Contents -->
+                    <div class="doc-article-content" id="candidate-search-content">
+                        <h3>Searching for Candidates</h3>
+                        <p>TalentConnect offers powerful search capabilities to help you find the perfect candidates:</p>
+                        <ul>
+                            <li><strong>Keyword Search:</strong> Search by skills, job titles, or keywords</li>
+                            <li><strong>Advanced Filters:</strong> Filter by experience level, education, location, and more</li>
+                            <li><strong>Boolean Search:</strong> Use AND, OR, NOT operators for precise searching</li>
+                            <li><strong>Saved Searches:</strong> Save your frequently used search criteria</li>
+                            <li><strong>Search Alerts:</strong> Get notified when new candidates match your criteria</li>
+                        </ul>
+                        <p>Pro Tip: Use specific skill combinations rather than single skills for better results.</p>
+                    </div>
+                </div>
+                
+                <!-- Placement Drives Articles -->
+                <div class="doc-articles" id="placement-drives-articles">
+                    <button class="back-button" data-category="placement-drives">
+                        <i class="fas fa-arrow-left"></i> Back to Categories
+                    </button>
+                    <h3>Placement Drives Guides</h3>
+                    <ul class="doc-article-list">
+                        <li class="doc-article-item" data-article="drive-creation">Creating Effective Placement Drives</li>
+                        <li class="doc-article-item" data-article="drive-promotion">Promoting Your Placement Drives</li>
+                        <li class="doc-article-item" data-article="application-management">Managing Applications</li>
+                        <li class="doc-article-item" data-article="drive-analytics">Drive Performance Analytics</li>
+                    </ul>
+                    
+                    <!-- Article Contents -->
+                    <div class="doc-article-content" id="drive-creation-content">
+                        <h3>Creating Effective Placement Drives</h3>
+                        <p>Follow these best practices when creating placement drives:</p>
+                        <ol>
+                            <li><strong>Clear Job Description:</strong> Be specific about responsibilities and requirements</li>
+                            <li><strong>Required Skills:</strong> List both technical and soft skills needed</li>
+                            <li><strong>Company Information:</strong> Include details about your company culture</li>
+                            <li><strong>Application Process:</strong> Clearly outline the hiring process stages</li>
+                            <li><strong>Timeline:</strong> Set realistic deadlines for each stage of the process</li>
+                        </ol>
+                        <p>Well-structured drives receive 40% more qualified applications.</p>
+                    </div>
+                </div>
+                
+                <!-- Advanced Features Articles -->
+                <div class="doc-articles" id="advanced-features-articles">
+                    <button class="back-button" data-category="advanced-features">
+                        <i class="fas fa-arrow-left"></i> Back to Categories
+                    </button>
+                    <h3>Advanced Features Guides</h3>
+                    <ul class="doc-article-list">
+                        <li class="doc-article-item" data-article="skill-analytics">Skill Demand Analytics</li>
+                        <li class="doc-article-item" data-article="automation">Recruitment Automation</li>
+                        <li class="doc-article-item" data-article="integration">Third-Party Integrations</li>
+                        <li class="doc-article-item" data-article="reporting">Advanced Reporting</li>
+                    </ul>
+                    
+                    <!-- Article Contents -->
+                    <div class="doc-article-content" id="skill-analytics-content">
+                        <h3>Skill Demand Analytics</h3>
+                        <p>TalentConnect's skill demand analytics help you understand market trends:</p>
+                        <ul>
+                            <li><strong>Demand Heatmaps:</strong> Visualize which skills are in high demand</li>
+                            <li><strong>Trend Analysis:</strong> Track how skill demands change over time</li>
+                            <li><strong>Geographic Insights:</strong> See regional variations in skill demand</li>
+                            <li><strong>Competitive Intelligence:</strong> Understand what skills your competitors are seeking</li>
+                        </ul>
+                        <p>Use these insights to adjust your hiring strategy and stay competitive.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Community Section -->
+            <div class="community-section" id="community-section">
+                <h2 class="section-title"><i class="fas fa-users"></i> Community & Resources</h2>
+                
+                <div class="community-grid">
+                    <div class="community-card">
+                        <h3 class="community-card-title"><i class="fas fa-comments"></i> Discussion Forums</h3>
+                        <p class="community-card-description">
+                            Join conversations with other recruiters, ask questions, and share your experiences.
+                        </p>
+                        <div class="community-stats">
+                            <div class="stat">
+                                <i class="fas fa-comment"></i>
+                                <span>1,240+ Topics</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-user"></i>
+                                <span>5,670+ Members</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="swal('Comming Soon')">
+                            <i class="fas fa-external-link-alt"></i> Visit Forums
+                        </button>
+                    </div>
+                    
+                    <div class="community-card">
+                        <h3 class="community-card-title"><i class="fas fa-calendar-alt"></i> Events & Webinars</h3>
+                        <p class="community-card-description">
+                            Attend virtual events and webinars to learn best practices and new features.
+                        </p>
+                        <div class="community-stats">
+                            <div class="stat">
+                                <i class="fas fa-video"></i>
+                                <span>Monthly Webinars</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Upcoming: Oct 15</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="swal('Comming Soon')">
+                            <i class="fas fa-external-link-alt"></i> View Events
+                        </button>
+                    </div>
+                    
+                    <div class="community-card">
+                        <h3 class="community-card-title"><i class="fas fa-graduation-cap"></i> Learning Resources</h3>
+                        <p class="community-card-description">
+                            Access tutorials, case studies, and best practice guides from industry experts.
+                        </p>
+                        <div class="community-stats">
+                            <div class="stat">
+                                <i class="fas fa-book-open"></i>
+                                <span>50+ Resources</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>4.8/5 Rating</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="swal('Comming Soon')">
+                            <i class="fas fa-external-link-alt"></i> Explore Resources
+                        </button>
+                    </div>
+                    
+                    <div class="community-card">
+                        <h3 class="community-card-title"><i class="fas fa-hands-helping"></i> Partner Network</h3>
+                        <p class="community-card-description">
+                            Connect with recruitment agencies, training providers, and HR technology partners.
+                        </p>
+                        <div class="community-stats">
+                            <div class="stat">
+                                <i class="fas fa-handshake"></i>
+                                <span>120+ Partners</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-network-wired"></i>
+                                <span>Global Network</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="swal('Comming Soon')">
+                            <i class="fas fa-external-link-alt"></i> Explore Partners
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px;">Community Spotlight</h3>
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px;">
+                        <h4 style="margin-bottom: 10px;">Featured Discussion: "Remote Hiring Best Practices"</h4>
+                        <p style="margin-bottom: 15px; color: #718096;">Join the conversation with 245 other recruiters sharing their experiences with remote hiring. Learn about effective virtual interviewing techniques, onboarding remote employees, and maintaining company culture in distributed teams.</p>
+                        <button class="btn btn-outline" onclick="swal('Comming Soon')">
+                            <i class="fas fa-comment"></i> Join Discussion
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section" id="contact-section">
+                <h2 class="section-title"><i class="fas fa-headset"></i> Contact Support</h2>
+                <form id="support-form">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label class="label">Full Name</label>
+                            <input class="input" name="name" placeholder="Your full name" required>
+                        </div>
+                        <div class="field">
+                            <label class="label">Email Address</label>
+                            <input class="input" name="email" type="email" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label">Issue Type</label>
+                        <select name="type" class="input">
+                            <option value="general">General Inquiry</option>
+                            <option value="billing">Billing Question</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="technical">Technical Support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label">Priority</label>
+                        <select name="priority" class="input">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label">Message</label>
+                        <textarea name="message" class="input" placeholder="Please describe your issue or question in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-paper-plane"></i> Submit Ticket
+                        </button>
+                        <button class="btn btn-outline" type="reset">
+                            <i class="fas fa-rotate"></i> Clear Form
+                        </button>
+                    </div>
+                    
+                    <div class="toast" id="support-toast"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="filter-modal" id="filter-modal">
+        <div class="filter-content">
+            <div class="filter-header">
+                <h3 class="filter-title">Filter Help Content</h3>
+                <button class="close-button" id="close-filter">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filter-options">
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-faq" checked>
+                    <label for="filter-faq">FAQs</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-docs" checked>
+                    <label for="filter-docs">Documentation</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-community" checked>
+                    <label for="filter-community">Community</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-contact" checked>
+                    <label for="filter-contact">Contact Support</label>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" id="apply-filters">
+                    Apply Filters
+                </button>
+                <button class="btn btn-outline" id="reset-filters">
+                    Reset Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('open');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('open');
+            });
+        });
+        
+        // Support form functionality
+        const supportForm = document.getElementById('support-form');
+        const supportToast = document.getElementById('support-toast');
+        
+        supportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(supportForm);
+            const ticket = {
+                id: Date.now(),
+                name: formData.get('name'),
+                email: formData.get('email'),
+                type: formData.get('type'),
+                priority: formData.get('priority'),
+                message: formData.get('message')
+            };
+            
+            // Save to localStorage (in a real app, this would be sent to a server)
+            const tickets = JSON.parse(localStorage.getItem('supportTickets')) || [];
+            tickets.push(ticket);
+            localStorage.setItem('supportTickets', JSON.stringify(tickets));
+            
+            // Show success message
+            supportToast.textContent = 'Ticket submitted successfully! Our team will contact you within 24 hours.';
+            supportToast.className = 'toast success';
+            
+            // Reset form
+            supportForm.reset();
+            
+            // Hide toast after 5 seconds
+            setTimeout(() => {
+                supportToast.style.display = 'none';
+            }, 5000);
+        });
+        
+        // Quick help navigation
+        const quickHelpItems = document.querySelectorAll('.quick-help-item, .help-card .btn');
+        
+        quickHelpItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                
+                if (target === 'faq') {
+                    document.getElementById('faq-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                } else if (target === 'contact') {
+                    document.getElementById('contact-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                } else if (target === 'documentation') {
+                    document.getElementById('documentation-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                } else if (target === 'community') {
+                    document.getElementById('community-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }
+            });
+        });
+        
+        // Search functionality
+        const helpSearch = document.getElementById('helpSearch');
+        
+        helpSearch.addEventListener('input', () => {
+            const searchTerm = helpSearch.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                // Show all FAQ items if search is empty
+                faqItems.forEach(item => {
+                    item.style.display = 'block';
+                });
+                return;
+            }
+            
+            // Filter FAQ items based on search term
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    // Open matching items
+                    item.classList.add('open');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // Documentation functionality
+        const docCategories = document.querySelectorAll('.doc-category');
+        const docArticles = document.querySelectorAll('.doc-articles');
+        const backButtons = document.querySelectorAll('.back-button');
+        const docArticleItems = document.querySelectorAll('.doc-article-item');
+        const docArticleContents = document.querySelectorAll('.doc-article-content');
+        
+        // Show articles when category is clicked
+        docCategories.forEach(category => {
+            category.addEventListener('click', () => {
+                const categoryId = category.getAttribute('data-category');
+                
+                // Hide all article sections
+                docArticles.forEach(article => {
+                    article.classList.remove('active');
+                });
+                
+                // Show selected category's articles
+                document.getElementById(`${categoryId}-articles`).classList.add('active');
+            });
+        });
+        
+        // Back to categories
+        backButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const categoryId = button.getAttribute('data-category');
+                
+                // Hide all article sections
+                docArticles.forEach(article => {
+                    article.classList.remove('active');
+                });
+            });
+        });
+        
+        // Show article content
+        docArticleItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const articleId = item.getAttribute('data-article');
+                
+                // Hide all article contents
+                docArticleContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show selected article content
+                document.getElementById(`${articleId}-content`).classList.add('active');
+            });
+        });
+        
+        // Filter modal functionality
+        const filterButton = document.getElementById('filter-button');
+        const filterModal = document.getElementById('filter-modal');
+        const closeFilter = document.getElementById('close-filter');
+        const applyFilters = document.getElementById('apply-filters');
+        const resetFilters = document.getElementById('reset-filters');
+        
+        filterButton.addEventListener('click', () => {
+            filterModal.classList.add('active');
+        });
+        
+        closeFilter.addEventListener('click', () => {
+            filterModal.classList.remove('active');
+        });
+        
+        applyFilters.addEventListener('click', () => {
+            // Get filter values
+            const showFaq = document.getElementById('filter-faq').checked;
+            const showDocs = document.getElementById('filter-docs').checked;
+            const showCommunity = document.getElementById('filter-community').checked;
+            const showContact = document.getElementById('filter-contact').checked;
+            
+            // Apply filters
+            document.getElementById('faq-section').style.display = showFaq ? 'block' : 'none';
+            document.getElementById('documentation-section').style.display = showDocs ? 'block' : 'none';
+            document.getElementById('community-section').style.display = showCommunity ? 'block' : 'none';
+            document.getElementById('contact-section').style.display = showContact ? 'block' : 'none';
+            
+            // Close modal
+            filterModal.classList.remove('active');
+        });
+        
+        resetFilters.addEventListener('click', () => {
+            // Reset all checkboxes
+            document.getElementById('filter-faq').checked = true;
+            document.getElementById('filter-docs').checked = true;
+            document.getElementById('filter-community').checked = true;
+            document.getElementById('filter-contact').checked = true;
+            
+            // Show all sections
+            document.getElementById('faq-section').style.display = 'block';
+            document.getElementById('documentation-section').style.display = 'block';
+            document.getElementById('community-section').style.display = 'block';
+            document.getElementById('contact-section').style.display = 'block';
+            
+            // Close modal
+            filterModal.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

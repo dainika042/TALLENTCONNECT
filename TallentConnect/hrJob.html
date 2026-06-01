@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Job Posting Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0; padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 { color: #2c3e50; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    input[type="file"] {
+      border: none;
+    }
+    button {
+      margin-top: 20px;
+      background: #3498db;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #2980b9; }
+    .job-list {
+      margin-top: 30px;
+    }
+    .job-card {
+      background: #ecf0f1;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    .resume-link {
+      color: #e74c3c;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HR / Founder - Post a Job</h1>
+  </header>
+  <div class="container">
+    <h2>Create a Job Posting</h2>
+    <form id="jobForm">
+      <label>Company Name</label>
+      <input type="text" id="companyName" required>
+
+      <label>Job Title</label>
+      <input type="text" id="jobTitle" required>
+
+      <label>Location</label>
+      <input type="text" id="location" required>
+
+      <label>Salary Range</label>
+      <input type="text" id="salaryRange" placeholder="e.g. 5 LPA - 8 LPA" required>
+
+      <label>Key Skills Required</label>
+      <textarea id="skills" rows="3" required></textarea>
+
+      <label>Relevant Projects / Experience Expected</label>
+      <textarea id="projects" rows="3" required></textarea>
+
+      <label>Upload Resume Format (PDF/DOC)</label>
+      <input type="file" id="resumeFormat" accept=".pdf,.doc,.docx" required>
+
+      <button type="submit">Post Job</button>
+    </form>
+
+    <div class="job-list" id="jobList">
+      <h2>Posted Jobs</h2>
+    </div>
+  </div>
+
+  <script>
+    const jobForm = document.getElementById("jobForm");
+    const jobList = document.getElementById("jobList");
+
+    // Load existing jobs from localStorage
+    let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+    function displayJobs() {
+      jobList.innerHTML = "<h2>Posted Jobs</h2>";
+      jobs.forEach((job, index) => {
+        const div = document.createElement("div");
+        div.classList.add("job-card");
+        div.innerHTML = `
+          <h3>${job.jobTitle} at ${job.companyName}</h3>
+          <p><b>Location:</b> ${job.location}</p>
+          <p><b>Salary:</b> ${job.salaryRange}</p>
+          <p><b>Skills:</b> ${job.skills}</p>
+          <p><b>Projects/Experience:</b> ${job.projects}</p>
+          <p><b>Resume Format:</b> <span class="resume-link" onclick="alert('Students must use HR uploaded format to apply')">Download Format</span></p>
+        `;
+        jobList.appendChild(div);
+      });
+    }
+
+    jobForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const companyName = document.getElementById("companyName").value;
+      const jobTitle = document.getElementById("jobTitle").value;
+      const location = document.getElementById("location").value;
+      const salaryRange = document.getElementById("salaryRange").value;
+      const skills = document.getElementById("skills").value;
+      const projects = document.getElementById("projects").value;
+      const resumeFile = document.getElementById("resumeFormat").files[0];
+
+      if (resumeFile) {
+        const jobData = {
+          companyName, jobTitle, location, salaryRange, skills, projects,
+          resumeFileName: resumeFile.name
+        };
+
+        jobs.push(jobData);
+        localStorage.setItem("jobs", JSON.stringify(jobs));
+        displayJobs();
+        jobForm.reset();
+        alert("Job posted successfully!");
+      } else {
+        alert("Please upload a resume format file.");
+      }
+    });
+
+    // Initial load
+    displayJobs();
+  </script>
+</body>
+</html>

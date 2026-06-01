@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect Admin - Drive Scheduling</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .drive-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .drive-item:last-child {
+            border-bottom: none;
+        }
+        
+        .drive-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .drive-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .drive-details i {
+            margin-right: 5px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-upcoming {
+            background-color: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .status-active {
+            background-color: #e6f7ee;
+            color: #28a745;
+        }
+        
+        .status-completed {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .status-draft {
+            background-color: #fff4e5;
+            color: #f90;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-edit {
+            background: #fff4e5;
+            color: #f90;
+        }
+        
+        .btn-edit:hover {
+            background: #ffe6cc;
+        }
+        
+        .btn-delete {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-delete:hover {
+            background: #f1b0b7;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* Calendar Styles */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-header {
+            grid-column: span 7;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+        
+        .calendar-date {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .calendar-date:hover {
+            background: #f0f4ff;
+        }
+        
+        .calendar-date.has-drive {
+            background: #e6eeff;
+            font-weight: 600;
+        }
+        
+        .calendar-date.selected {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .calendar-date.other-month {
+            color: #cbd5e0;
+        }
+        
+        .drive-indicator {
+            position: absolute;
+            bottom: 2px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4b6cb7;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 600px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 18px;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .close {
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        select[multiple] {
+            height: 120px;
+        }
+        
+        /* Drive Details Styles */
+        .drive-detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .drive-detail-section h4 {
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 150px;
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li class="active"><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Drive Scheduling</h1>
+                <button class="btn btn-primary" id="create-drive-btn"><i class="fas fa-plus"></i> Schedule New Drive</button>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Drive Management</h2>
+                    <p>Schedule and manage recruitment drives, assign companies, and notify students.</p>
+                </div>
+                <button class="btn" id="export-calendar-btn"><i class="fas fa-download"></i> Export Drive Calendar</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Upcoming Drives</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="upcoming-count">12</div>
+                    <div class="stat-label">Scheduled for next 30 days</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Drives</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="active-count">5</div>
+                    <div class="stat-label">Currently ongoing</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Companies Participating</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="companies-count">24</div>
+                    <div class="stat-label">In upcoming drives</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Student Applications</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="applications-count">1,245</div>
+                    <div class="stat-label">For upcoming drives</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for Drive Management -->
+            <div class="tabs">
+                <div class="tab active" data-tab="upcoming">Upcoming Drives</div>
+                <div class="tab" data-tab="active">Active Drives</div>
+                <div class="tab" data-tab="completed">Completed Drives</div>
+                <div class="tab" data-tab="calendar">Calendar View</div>
+            </div>
+            
+            <!-- Upcoming Drives Tab -->
+            <div class="tab-content active" id="upcoming-tab">
+                <div class="content-grid">
+                    <!-- This Week's Drives Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>This Week's Drives</h3>
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="card-body" id="this-week-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-this-week-btn">View All This Week's Drives</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Next Week's Drives Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Next Week's Drives</h3>
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="card-body" id="next-week-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-next-week-btn">View All Next Week's Drives</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Drive Planning Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Drive Planning</h3>
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="card-body" id="draft-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="create-draft-btn"><i class="fas fa-plus"></i> Create New Draft</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Active Drives Tab -->
+            <div class="tab-content" id="active-tab">
+                <div class="content-grid">
+                    <!-- Today's Active Drives Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Today's Active Drives</h3>
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="card-body" id="today-active-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-today-active-btn">View All Today's Drives</button>
+                        </div>
+                    </div>
+                    
+                    <!-- This Week's Active Drives Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>This Week's Active Drives</h3>
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="card-body" id="week-active-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-week-active-btn">View All This Week's Drives</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Drive Monitoring Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Drive Monitoring</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="drive-item">
+                                <div class="drive-title">
+                                    Overall Drive Progress
+                                </div>
+                                <div class="drive-details">
+                                    <div class="progress-bar" style="margin-top: 15px;">
+                                        <div class="progress-fill" style="width: 45%;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                        <span>45% Complete</span>
+                                        <span>5 of 12 drives completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="drive-item">
+                                <div class="drive-title">
+                                    Student Participation
+                                </div>
+                                <div class="drive-details">
+                                    <div class="progress-bar" style="margin-top: 15px;">
+                                        <div class="progress-fill" style="width: 68%;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                        <span>68% Participation</span>
+                                        <span>847 of 1245 students</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="drive-item">
+                                <div class="drive-title">
+                                    Company Feedback
+                                </div>
+                                <div class="drive-details">
+                                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                        <span>Pending: 3 companies</span>
+                                        <button class="btn btn-view">Send Reminder</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="generate-report-btn"><i class="fas fa-chart-bar"></i> Generate Progress Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Completed Drives Tab -->
+            <div class="tab-content" id="completed-tab">
+                <div class="content-grid">
+                    <!-- Recently Completed Drives Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recently Completed Drives</h3>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-body" id="recent-completed-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-recent-completed-btn">View All Recent Drives</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Drive Results Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Drive Results</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="drive-item">
+                                <div class="drive-title">
+                                    Placement Statistics
+                                </div>
+                                <div class="drive-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Total Offers:</span>
+                                        <span class="detail-value">187</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Placement Rate:</span>
+                                        <span class="detail-value">15.2%</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Avg. Package:</span>
+                                        <span class="detail-value">₹8.5 LPA</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Highest Package:</span>
+                                        <span class="detail-value">₹22 LPA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="drive-item">
+                                <div class="drive-title">
+                                    Company Feedback Summary
+                                </div>
+                                <div class="drive-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Satisfaction Rate:</span>
+                                        <span class="detail-value">92%</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Would Recur:</span>
+                                        <span class="detail-value">18 of 20 companies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="view-detailed-results-btn"><i class="fas fa-chart-bar"></i> View Detailed Results</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Drive Archive Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Drive Archive</h3>
+                            <i class="fas fa-archive"></i>
+                        </div>
+                        <div class="card-body" id="archive-drives">
+                            <!-- Drive items will be populated by JavaScript -->
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="view-archive-btn">View Full Archive</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calendar View Tab -->
+            <div class="tab-content" id="calendar-tab">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 id="calendar-title">Drive Calendar - September 2023</h3>
+                        <div>
+                            <button class="btn btn-view" id="prev-month-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="btn btn-view" id="next-month-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="calendar-header">
+                            <button class="btn btn-view" id="calendar-prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <h3 id="current-month-year">September 2023</h3>
+                            <button class="btn btn-view" id="calendar-next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        
+                        <div class="calendar" id="calendar-grid">
+                            <!-- Calendar will be populated by JavaScript -->
+                        </div>
+                        
+                        <div id="selected-date-drives">
+                            <!-- Selected date drives will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Drive Modal -->
+    <div class="modal" id="create-drive-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule New Drive</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="drive-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="drive-company">Company</label>
+                            <select class="form-control" id="drive-company">
+                                <option value="">Select a company</option>
+                                <option value="technova">TechNova Solutions</option>
+                                <option value="datainsight">DataInsight Analytics</option>
+                                <option value="cloudscape">CloudScape Technologies</option>
+                                <option value="webcraft">WebCraft Studios</option>
+                                <option value="securenets">SecureNet Systems</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="drive-job-role">Job Role</label>
+                            <input type="text" class="form-control" id="drive-job-role" placeholder="e.g., Software Developer">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="drive-date">Drive Date</label>
+                            <input type="date" class="form-control" id="drive-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="drive-time">Time Slot</label>
+                            <select class="form-control" id="drive-time">
+                                <option value="9-1">9:00 AM - 1:00 PM</option>
+                                <option value="10-2">10:00 AM - 2:00 PM</option>
+                                <option value="11-3">11:00 AM - 3:00 PM</option>
+                                <option value="12-4">12:00 PM - 4:00 PM</option>
+                                <option value="1-5">1:00 PM - 5:00 PM</option>
+                                <option value="9-5">9:00 AM - 5:00 PM (Full Day)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="drive-location">Location</label>
+                        <input type="text" class="form-control" id="drive-location" placeholder="Enter drive location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="drive-description">Description</label>
+                        <textarea class="form-control" id="drive-description" rows="3" placeholder="Enter drive description and requirements"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="drive-eligibility">Eligibility Criteria</label>
+                        <textarea class="form-control" id="drive-eligibility" rows="2" placeholder="e.g., CGPA > 7.5, No backlogs"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="drive-department">Eligible Departments</label>
+                            <select class="form-control" id="drive-department" multiple>
+                                <option value="cse">Computer Science & Engineering</option>
+                                <option value="it">Information Technology</option>
+                                <option value="ece">Electronics & Communication</option>
+                                <option value="eee">Electrical & Electronics</option>
+                                <option value="mech">Mechanical Engineering</option>
+                                <option value="civil">Civil Engineering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="drive-year">Eligible Academic Years</label>
+                            <select class="form-control" id="drive-year" multiple>
+                                <option value="4">Final Year (4th Year)</option>
+                                <option value="3">Pre-Final Year (3rd Year)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="drive-capacity">Maximum Participants</label>
+                        <input type="number" class="form-control" id="drive-capacity" placeholder="Enter maximum number of participants">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="save-draft-btn">Save as Draft</button>
+                <button class="btn btn-primary" id="schedule-drive-btn">Schedule Drive</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Drive Details Modal -->
+    <div class="modal" id="view-drive-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="view-drive-title">Drive Details</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="view-drive-body">
+                <!-- Drive details will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-edit" id="edit-drive-btn">Edit Drive</button>
+                <button class="btn btn-primary" id="close-view-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Drive Modal -->
+    <div class="modal" id="edit-drive-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Drive</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-drive-form">
+                    <!-- Form fields will be populated by JavaScript -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="cancel-edit-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-edit-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal" id="notification-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Notifications</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="notification-form">
+                    <div class="form-group">
+                        <label for="notification-drive">Drive</label>
+                        <input type="text" class="form-control" id="notification-drive" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="notification-subject">Subject</label>
+                        <input type="text" class="form-control" id="notification-subject" placeholder="Enter notification subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="notification-message">Message</label>
+                        <textarea class="form-control" id="notification-message" rows="5" placeholder="Enter notification message"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="notification-recipients">Recipients</label>
+                        <select class="form-control" id="notification-recipients" multiple>
+                            <option value="registered">Registered Students</option>
+                            <option value="eligible">All Eligible Students</option>
+                            <option value="department">Specific Departments</option>
+                            <option value="year">Specific Academic Years</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" id="preview-notification-btn">Preview</button>
+                <button class="btn btn-primary" id="send-notification-btn">Send Notification</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for drives
+        const drivesData = {
+            upcoming: [
+                {
+                    id: 1,
+                    company: "TechNova Solutions",
+                    role: "Software Developer",
+                    date: "2023-09-15",
+                    time: "10:00 AM - 4:00 PM",
+                    location: "Main Campus Auditorium",
+                    registered: 124,
+                    status: "upcoming",
+                    description: "Looking for talented software developers with strong problem-solving skills.",
+                    eligibility: "CGPA > 7.5, No backlogs, Strong in Data Structures and Algorithms",
+                    departments: ["CSE", "IT", "ECE"],
+                    years: [4],
+                    capacity: 150
+                },
+                {
+                    id: 2,
+                    company: "DataInsight Analytics",
+                    role: "Data Scientist",
+                    date: "2023-09-16",
+                    time: "9:00 AM - 3:00 PM",
+                    location: "Tech Building Room 302",
+                    registered: 98,
+                    status: "upcoming",
+                    description: "Seeking data scientists with expertise in machine learning and statistical analysis.",
+                    eligibility: "CGPA > 8.0, Strong in Mathematics and Statistics",
+                    departments: ["CSE", "IT", "ECE", "MECH"],
+                    years: [4, 3],
+                    capacity: 120
+                },
+                {
+                    id: 3,
+                    company: "CloudScape Technologies",
+                    role: "DevOps Engineer",
+                    date: "2023-09-20",
+                    time: "10:00 AM - 5:00 PM",
+                    location: "Engineering Block Room 105",
+                    registered: 87,
+                    status: "upcoming",
+                    description: "Looking for DevOps engineers with experience in cloud platforms and CI/CD pipelines.",
+                    eligibility: "CGPA > 7.0, Knowledge of AWS/Azure, Docker, Kubernetes",
+                    departments: ["CSE", "IT"],
+                    years: [4],
+                    capacity: 100
+                },
+                {
+                    id: 4,
+                    company: "WebCraft Studios",
+                    role: "Frontend Developer",
+                    date: "2023-09-22",
+                    time: "11:00 AM - 4:00 PM",
+                    location: "Design Studio Room 204",
+                    registered: 112,
+                    status: "upcoming",
+                    description: "Seeking frontend developers with expertise in React, Vue, or Angular.",
+                    eligibility: "CGPA > 7.0, Strong portfolio of web projects",
+                    departments: ["CSE", "IT"],
+                    years: [4, 3],
+                    capacity: 130
+                }
+            ],
+            active: [
+                {
+                    id: 5,
+                    company: "SecureNet Systems",
+                    role: "Cybersecurity Analyst",
+                    date: "2023-09-12",
+                    time: "9:00 AM - 5:00 PM",
+                    location: "Cyber Lab Room 101",
+                    registered: 76,
+                    status: "active",
+                    description: "Looking for cybersecurity analysts with knowledge of network security and ethical hacking.",
+                    eligibility: "CGPA > 7.5, Cybersecurity certifications preferred",
+                    departments: ["CSE", "IT"],
+                    years: [4],
+                    capacity: 80
+                },
+                {
+                    id: 6,
+                    company: "InnovateX Labs",
+                    role: "Product Manager",
+                    date: "2023-09-13",
+                    time: "10:00 AM - 4:00 PM",
+                    location: "Business Center Room 205",
+                    registered: 65,
+                    status: "active",
+                    description: "Seeking product managers with strong analytical and communication skills.",
+                    eligibility: "CGPA > 7.5, Leadership experience preferred",
+                    departments: ["CSE", "IT", "ECE", "MECH"],
+                    years: [4],
+                    capacity: 70
+                },
+                {
+                    id: 7,
+                    company: "MobileFirst Tech",
+                    role: "iOS Developer",
+                    date: "2023-09-14",
+                    time: "11:00 AM - 5:00 PM",
+                    location: "Mobile Lab Room 303",
+                    registered: 54,
+                    status: "active",
+                    description: "Looking for iOS developers with experience in Swift and UIKit.",
+                    eligibility: "CGPA > 7.0, Portfolio of iOS apps",
+                    departments: ["CSE", "IT"],
+                    years: [4, 3],
+                    capacity: 60
+                }
+            ],
+            completed: [
+                {
+                    id: 8,
+                    company: "FinTech Solutions",
+                    role: "Software Engineer",
+                    date: "2023-09-05",
+                    time: "9:00 AM - 5:00 PM",
+                    location: "Main Campus Auditorium",
+                    registered: 145,
+                    status: "completed",
+                    description: "Looking for software engineers with strong programming skills.",
+                    eligibility: "CGPA > 7.5, No backlogs",
+                    departments: ["CSE", "IT", "ECE"],
+                    years: [4],
+                    capacity: 150,
+                    offers: 22,
+                    avgPackage: "₹9.5 LPA",
+                    highestPackage: "₹15 LPA"
+                },
+                {
+                    id: 9,
+                    company: "AI Innovations",
+                    role: "Machine Learning Engineer",
+                    date: "2023-09-07",
+                    time: "10:00 AM - 4:00 PM",
+                    location: "AI Lab Room 401",
+                    registered: 98,
+                    status: "completed",
+                    description: "Seeking ML engineers with experience in TensorFlow or PyTorch.",
+                    eligibility: "CGPA > 8.0, Strong in Mathematics",
+                    departments: ["CSE", "IT"],
+                    years: [4],
+                    capacity: 100,
+                    offers: 15,
+                    avgPackage: "₹11 LPA",
+                    highestPackage: "₹18 LPA"
+                },
+                {
+                    id: 10,
+                    company: "Cloud Dynamics",
+                    role: "Cloud Architect",
+                    date: "2023-09-10",
+                    time: "9:00 AM - 5:00 PM",
+                    location: "Cloud Lab Room 202",
+                    registered: 67,
+                    status: "completed",
+                    description: "Looking for cloud architects with AWS/Azure certification.",
+                    eligibility: "CGPA > 7.5, Cloud certifications preferred",
+                    departments: ["CSE", "IT"],
+                    years: [4],
+                    capacity: 70,
+                    offers: 8,
+                    avgPackage: "₹12 LPA",
+                    highestPackage: "₹16 LPA"
+                }
+            ],
+            drafts: [
+                {
+                    id: 11,
+                    company: "SecureNet Systems",
+                    role: "Cybersecurity Analyst",
+                    date: null,
+                    time: null,
+                    location: null,
+                    registered: 0,
+                    status: "draft",
+                    description: "Looking for cybersecurity analysts with knowledge of network security.",
+                    eligibility: "CGPA > 7.5, Cybersecurity certifications preferred",
+                    departments: ["CSE", "IT"],
+                    years: [4],
+                    capacity: 80
+                },
+                {
+                    id: 12,
+                    company: "InnovateX Labs",
+                    role: "Product Manager",
+                    date: null,
+                    time: null,
+                    location: null,
+                    registered: 0,
+                    status: "draft",
+                    description: "Seeking product managers with strong analytical skills.",
+                    eligibility: "CGPA > 7.5, Leadership experience preferred",
+                    departments: ["CSE", "IT", "ECE", "MECH"],
+                    years: [4],
+                    capacity: 70
+                },
+                {
+                    id: 13,
+                    company: "MobileFirst Tech",
+                    role: "iOS Developer",
+                    date: null,
+                    time: null,
+                    location: null,
+                    registered: 0,
+                    status: "draft",
+                    description: "Looking for iOS developers with experience in Swift.",
+                    eligibility: "CGPA > 7.0, Portfolio of iOS apps",
+                    departments: ["CSE", "IT"],
+                    years: [4, 3],
+                    capacity: 60
+                }
+            ]
+        };
+
+        // Current date for reference
+        const currentDate = new Date('2023-09-12'); // Fixed date for demo purposes
+
+        // DOM Elements
+        const modal = document.getElementById('create-drive-modal');
+        const viewModal = document.getElementById('view-drive-modal');
+        const editModal = document.getElementById('edit-drive-modal');
+        const notificationModal = document.getElementById('notification-modal');
+        const closeBtns = document.querySelectorAll('.close');
+        const createDriveBtn = document.getElementById('create-drive-btn');
+        const exportCalendarBtn = document.getElementById('export-calendar-btn');
+        const scheduleDriveBtn = document.getElementById('schedule-drive-btn');
+        const saveDraftBtn = document.getElementById('save-draft-btn');
+        const createDraftBtn = document.getElementById('create-draft-btn');
+        const sendNotificationBtn = document.getElementById('send-notification-btn');
+        const saveEditBtn = document.getElementById('save-edit-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const closeViewBtn = document.getElementById('close-view-btn');
+        const editDriveBtn = document.getElementById('edit-drive-btn');
+        const previewNotificationBtn = document.getElementById('preview-notification-btn');
+
+        // Calendar elements
+        const calendarGrid = document.getElementById('calendar-grid');
+        const calendarTitle = document.getElementById('calendar-title');
+        const currentMonthYear = document.getElementById('current-month-year');
+        const prevMonthBtn = document.getElementById('prev-month-btn');
+        const nextMonthBtn = document.getElementById('next-month-btn');
+        const calendarPrevBtn = document.getElementById('calendar-prev-btn');
+        const calendarNextBtn = document.getElementById('calendar-next-btn');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
+            initializeModals();
+            initializeCalendar();
+            loadDriveData();
+            updateStats();
+        });
+
+        // Tab functionality
+        function initializeTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all tab content
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    // Show the corresponding tab content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    // If calendar tab is selected, refresh the calendar
+                    if (tabId === 'calendar') {
+                        renderCalendar(currentCalendarDate);
+                    }
+                });
+            });
+        }
+
+        // Modal functionality
+        function initializeModals() {
+            // Create Drive Modal
+            createDriveBtn.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                document.getElementById('drive-form').reset();
+            });
+            
+            // Export Calendar Button
+            exportCalendarBtn.addEventListener('click', function() {
+                swal('Calendar exported successfully!', 'The drive calendar has been exported to Excel format.', 'success');
+            });
+            
+            // Schedule Drive Button
+            scheduleDriveBtn.addEventListener('click', function() {
+                const company = document.getElementById('drive-company').value;
+                const jobRole = document.getElementById('drive-job-role').value;
+                const date = document.getElementById('drive-date').value;
+                
+                if (!company || !jobRole || !date) {
+                    swal('Please fill in all required fields');
+                    return;
+                }
+                
+                // Create new drive object
+                const newDrive = {
+                    id: drivesData.upcoming.length + drivesData.active.length + drivesData.completed.length + 1,
+                    company: document.getElementById('drive-company').options[document.getElementById('drive-company').selectedIndex].text,
+                    role: jobRole,
+                    date: date,
+                    time: document.getElementById('drive-time').options[document.getElementById('drive-time').selectedIndex].text,
+                    location: document.getElementById('drive-location').value,
+                    registered: 0,
+                    status: "upcoming",
+                    description: document.getElementById('drive-description').value,
+                    eligibility: document.getElementById('drive-eligibility').value,
+                    departments: Array.from(document.getElementById('drive-department').selectedOptions).map(option => option.value),
+                    years: Array.from(document.getElementById('drive-year').selectedOptions).map(option => parseInt(option.value)),
+                    capacity: parseInt(document.getElementById('drive-capacity').value)
+                };
+                
+                // Add to upcoming drives
+                drivesData.upcoming.push(newDrive);
+                
+                swal('Drive scheduled successfully!', `${company} - ${jobRole} has been scheduled for ${date}`, 'success');
+                modal.style.display = 'none';
+                
+                // Refresh the display
+                loadDriveData();
+                updateStats();
+            });
+            
+            // Save Draft Button
+            saveDraftBtn.addEventListener('click', function() {
+                const company = document.getElementById('drive-company').value;
+                const jobRole = document.getElementById('drive-job-role').value;
+                
+                if (!company || !jobRole) {
+                    swal('Please fill in company and job role fields');
+                    return;
+                }
+                
+                // Create new draft object
+                const newDraft = {
+                    id: drivesData.drafts.length + 1,
+                    company: document.getElementById('drive-company').options[document.getElementById('drive-company').selectedIndex].text,
+                    role: jobRole,
+                    date: null,
+                    time: null,
+                    location: null,
+                    registered: 0,
+                    status: "draft",
+                    description: document.getElementById('drive-description').value,
+                    eligibility: document.getElementById('drive-eligibility').value,
+                    departments: Array.from(document.getElementById('drive-department').selectedOptions).map(option => option.value),
+                    years: Array.from(document.getElementById('drive-year').selectedOptions).map(option => parseInt(option.value)),
+                    capacity: parseInt(document.getElementById('drive-capacity').value) || 0
+                };
+                
+                // Add to drafts
+                drivesData.drafts.push(newDraft);
+                
+                swal('Draft saved successfully!', `${company} - ${jobRole} draft has been saved`, 'success');
+                modal.style.display = 'none';
+                
+                // Refresh the display
+                loadDriveData();
+            });
+            
+            // Create Draft Button
+            createDraftBtn.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                document.getElementById('drive-form').reset();
+            });
+            
+            // Close modals
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                    viewModal.style.display = 'none';
+                    editModal.style.display = 'none';
+                    notificationModal.style.display = 'none';
+                });
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+                if (event.target === viewModal) {
+                    viewModal.style.display = 'none';
+                }
+                if (event.target === editModal) {
+                    editModal.style.display = 'none';
+                }
+                if (event.target === notificationModal) {
+                    notificationModal.style.display = 'none';
+                }
+            });
+            
+            // Close View Modal
+            closeViewBtn.addEventListener('click', function() {
+                viewModal.style.display = 'none';
+            });
+            
+            // Cancel Edit Button
+            cancelEditBtn.addEventListener('click', function() {
+                editModal.style.display = 'none';
+            });
+        }
+
+        // Calendar functionality
+        let currentCalendarDate = new Date(currentDate);
+        
+        function initializeCalendar() {
+            // Set up calendar navigation
+            prevMonthBtn.addEventListener('click', function() {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+                renderCalendar(currentCalendarDate);
+            });
+            
+            nextMonthBtn.addEventListener('click', function() {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+                renderCalendar(currentCalendarDate);
+            });
+            
+            calendarPrevBtn.addEventListener('click', function() {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+                renderCalendar(currentCalendarDate);
+            });
+            
+            calendarNextBtn.addEventListener('click', function() {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+                renderCalendar(currentCalendarDate);
+            });
+            
+            // Initial calendar render
+            renderCalendar(currentCalendarDate);
+        }
+        
+        function renderCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+            
+            // Update calendar title
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            calendarTitle.textContent = `Drive Calendar - ${monthNames[month]} ${year}`;
+            currentMonthYear.textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            
+            // Get day of week for first day (0 = Sunday, 6 = Saturday)
+            const firstDayOfWeek = firstDay.getDay();
+            
+            // Clear previous calendar
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date other-month';
+                const prevMonth = new Date(year, month, 0);
+                emptyCell.textContent = prevMonth.getDate() - firstDayOfWeek + i + 1;
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add cells for each day of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateCell = document.createElement('div');
+                dateCell.className = 'calendar-date';
+                dateCell.textContent = day;
+                
+                // Check if this date has any drives
+                const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasDrive = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed].some(drive => drive.date === dateString);
+                
+                if (hasDrive) {
+                    dateCell.classList.add('has-drive');
+                    const indicator = document.createElement('div');
+                    indicator.className = 'drive-indicator';
+                    dateCell.appendChild(indicator);
+                }
+                
+                // Highlight current date
+                if (year === currentDate.getFullYear() && month === currentDate.getMonth() && day === currentDate.getDate()) {
+                    dateCell.classList.add('selected');
+                    showDrivesForDate(dateString);
+                }
+                
+                dateCell.addEventListener('click', function() {
+                    document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('selected'));
+                    this.classList.add('selected');
+                    showDrivesForDate(dateString);
+                });
+                
+                calendarGrid.appendChild(dateCell);
+            }
+            
+            // Add empty cells for days after the last day of the month
+            const totalCells = 42; // 6 rows x 7 days
+            const remainingCells = totalCells - (firstDayOfWeek + daysInMonth);
+            for (let i = 1; i <= remainingCells; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date other-month';
+                emptyCell.textContent = i;
+                calendarGrid.appendChild(emptyCell);
+            }
+        }
+        
+        function showDrivesForDate(dateString) {
+            const selectedDateDrives = document.getElementById('selected-date-drives');
+            selectedDateDrives.innerHTML = '';
+            
+            // Find drives for the selected date
+            const drivesOnDate = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed].filter(drive => drive.date === dateString);
+            
+            if (drivesOnDate.length === 0) {
+                selectedDateDrives.innerHTML = '<p>No drives scheduled for this date.</p>';
+                return;
+            }
+            
+            const dateHeader = document.createElement('h4');
+            const dateObj = new Date(dateString);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            dateHeader.textContent = dateObj.toLocaleDateString('en-US', options);
+            selectedDateDrives.appendChild(dateHeader);
+            
+            drivesOnDate.forEach(drive => {
+                const driveElement = document.createElement('div');
+                driveElement.className = 'drive-item';
+                
+                let statusClass = '';
+                let statusText = '';
+                if (drive.status === 'upcoming') {
+                    statusClass = 'status-upcoming';
+                    statusText = 'Upcoming';
+                } else if (drive.status === 'active') {
+                    statusClass = 'status-active';
+                    statusText = 'Active';
+                } else if (drive.status === 'completed') {
+                    statusClass = 'status-completed';
+                    statusText = 'Completed';
+                }
+                
+                driveElement.innerHTML = `
+                    <div class="drive-title">
+                        ${drive.company} - ${drive.role}
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="drive-details"><i class="fas fa-clock"></i> ${drive.time}</div>
+                    <div class="drive-details"><i class="fas fa-map-marker-alt"></i> ${drive.location}</div>
+                    <div class="drive-details"><i class="fas fa-users"></i> ${drive.registered} students registered</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-view view-drive-btn" data-id="${drive.id}"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="btn btn-edit edit-drive-btn" data-id="${drive.id}"><i class="fas fa-edit"></i> Edit</button>
+                    </div>
+                `;
+                
+                selectedDateDrives.appendChild(driveElement);
+            });
+            
+            // Add event listeners to the buttons
+            document.querySelectorAll('.view-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    showDriveDetails(driveId);
+                });
+            });
+            
+            document.querySelectorAll('.edit-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    editDrive(driveId);
+                });
+            });
+        }
+
+        // Load drive data into the UI
+        function loadDriveData() {
+            loadUpcomingDrives();
+            loadActiveDrives();
+            loadCompletedDrives();
+            loadDraftDrives();
+        }
+        
+        function loadUpcomingDrives() {
+            const thisWeekContainer = document.getElementById('this-week-drives');
+            const nextWeekContainer = document.getElementById('next-week-drives');
+            
+            // Clear previous content
+            thisWeekContainer.innerHTML = '';
+            nextWeekContainer.innerHTML = '';
+            
+            // Get dates for this week and next week
+            const today = new Date(currentDate);
+            const startOfThisWeek = new Date(today);
+            startOfThisWeek.setDate(today.getDate() - today.getDay());
+            const endOfThisWeek = new Date(startOfThisWeek);
+            endOfThisWeek.setDate(startOfThisWeek.getDate() + 6);
+            
+            const startOfNextWeek = new Date(endOfThisWeek);
+            startOfNextWeek.setDate(endOfThisWeek.getDate() + 1);
+            const endOfNextWeek = new Date(startOfNextWeek);
+            endOfNextWeek.setDate(startOfNextWeek.getDate() + 6);
+            
+            // Filter drives for this week and next week
+            const thisWeekDrives = drivesData.upcoming.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate >= startOfThisWeek && driveDate <= endOfThisWeek;
+            });
+            
+            const nextWeekDrives = drivesData.upcoming.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate >= startOfNextWeek && driveDate <= endOfNextWeek;
+            });
+            
+            // Render this week drives
+            if (thisWeekDrives.length === 0) {
+                thisWeekContainer.innerHTML = '<p>No drives scheduled for this week.</p>';
+            } else {
+                thisWeekDrives.forEach(drive => {
+                    thisWeekContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Render next week drives
+            if (nextWeekDrives.length === 0) {
+                nextWeekContainer.innerHTML = '<p>No drives scheduled for next week.</p>';
+            } else {
+                nextWeekDrives.forEach(drive => {
+                    nextWeekContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Add event listeners to buttons
+            addDriveEventListeners();
+        }
+        
+        function loadActiveDrives() {
+            const todayContainer = document.getElementById('today-active-drives');
+            const weekContainer = document.getElementById('week-active-drives');
+            
+            // Clear previous content
+            todayContainer.innerHTML = '';
+            weekContainer.innerHTML = '';
+            
+            // Get today's date and this week's range
+            const today = new Date(currentDate);
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            // Filter drives for today and this week
+            const todayDrives = drivesData.active.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate.toDateString() === today.toDateString();
+            });
+            
+            const weekDrives = drivesData.active.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate >= startOfWeek && driveDate <= endOfWeek;
+            });
+            
+            // Render today's drives
+            if (todayDrives.length === 0) {
+                todayContainer.innerHTML = '<p>No active drives today.</p>';
+            } else {
+                todayDrives.forEach(drive => {
+                    todayContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Render this week's drives
+            if (weekDrives.length === 0) {
+                weekContainer.innerHTML = '<p>No active drives this week.</p>';
+            } else {
+                weekDrives.forEach(drive => {
+                    weekContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Add event listeners to buttons
+            addDriveEventListeners();
+        }
+        
+        function loadCompletedDrives() {
+            const recentContainer = document.getElementById('recent-completed-drives');
+            const archiveContainer = document.getElementById('archive-drives');
+            
+            // Clear previous content
+            recentContainer.innerHTML = '';
+            archiveContainer.innerHTML = '';
+            
+            // Get date for recent drives (last 30 days)
+            const thirtyDaysAgo = new Date(currentDate);
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            
+            // Filter drives for recent and archive
+            const recentDrives = drivesData.completed.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate >= thirtyDaysAgo;
+            });
+            
+            const archiveDrives = drivesData.completed.filter(drive => {
+                const driveDate = new Date(drive.date);
+                return driveDate < thirtyDaysAgo;
+            });
+            
+            // Render recent drives
+            if (recentDrives.length === 0) {
+                recentContainer.innerHTML = '<p>No recently completed drives.</p>';
+            } else {
+                recentDrives.forEach(drive => {
+                    recentContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Render archive drives
+            if (archiveDrives.length === 0) {
+                archiveContainer.innerHTML = '<p>No drives in archive.</p>';
+            } else {
+                // Show only first 3 archive drives
+                const displayArchiveDrives = archiveDrives.slice(0, 3);
+                displayArchiveDrives.forEach(drive => {
+                    archiveContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Add event listeners to buttons
+            addDriveEventListeners();
+        }
+        
+        function loadDraftDrives() {
+            const draftContainer = document.getElementById('draft-drives');
+            
+            // Clear previous content
+            draftContainer.innerHTML = '';
+            
+            // Render draft drives
+            if (drivesData.drafts.length === 0) {
+                draftContainer.innerHTML = '<p>No draft drives.</p>';
+            } else {
+                drivesData.drafts.forEach(drive => {
+                    draftContainer.appendChild(createDriveElement(drive));
+                });
+            }
+            
+            // Add event listeners to buttons
+            addDriveEventListeners();
+        }
+        
+        function createDriveElement(drive) {
+            const driveElement = document.createElement('div');
+            driveElement.className = 'drive-item';
+            
+            let statusClass = '';
+            let statusText = '';
+            if (drive.status === 'upcoming') {
+                statusClass = 'status-upcoming';
+                statusText = 'Upcoming';
+            } else if (drive.status === 'active') {
+                statusClass = 'status-active';
+                statusText = 'Active';
+            } else if (drive.status === 'completed') {
+                statusClass = 'status-completed';
+                statusText = 'Completed';
+            } else if (drive.status === 'draft') {
+                statusClass = 'status-draft';
+                statusText = 'Draft';
+            }
+            
+            let dateInfo = '';
+            if (drive.date) {
+                const driveDate = new Date(drive.date);
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                dateInfo = `<div class="drive-details"><i class="fas fa-calendar"></i> ${driveDate.toLocaleDateString('en-US', options)} | ${drive.time}</div>`;
+            } else {
+                dateInfo = '<div class="drive-details"><i class="fas fa-calendar"></i> To be scheduled</div>';
+            }
+            
+            let locationInfo = '';
+            if (drive.location) {
+                locationInfo = `<div class="drive-details"><i class="fas fa-map-marker-alt"></i> ${drive.location}</div>`;
+            } else {
+                locationInfo = '<div class="drive-details"><i class="fas fa-building"></i> Company confirmed, date pending</div>';
+            }
+            
+            let registeredInfo = '';
+            if (drive.registered > 0) {
+                registeredInfo = `<div class="drive-details"><i class="fas fa-users"></i> ${drive.registered} students registered</div>`;
+            }
+            
+            driveElement.innerHTML = `
+                <div class="drive-title">
+                    ${drive.company} - ${drive.role}
+                    <span class="status-badge ${statusClass}">${statusText}</span>
+                </div>
+                ${dateInfo}
+                ${locationInfo}
+                ${registeredInfo}
+                <div class="action-buttons">
+                    <button class="btn btn-view view-drive-btn" data-id="${drive.id}"><i class="fas fa-eye"></i> View</button>
+                    <button class="btn btn-edit edit-drive-btn" data-id="${drive.id}"><i class="fas fa-edit"></i> ${drive.status === 'draft' ? 'Schedule' : 'Edit'}</button>
+                    ${drive.status === 'upcoming' ? '<button class="btn btn-success notify-drive-btn" data-id="' + drive.id + '"><i class="fas fa-bell"></i> Notify</button>' : ''}
+                    ${drive.status === 'draft' ? '<button class="btn btn-delete delete-drive-btn" data-id="' + drive.id + '"><i class="fas fa-times"></i> Cancel</button>' : ''}
+                </div>
+            `;
+            
+            return driveElement;
+        }
+        
+        function addDriveEventListeners() {
+            // View drive buttons
+            document.querySelectorAll('.view-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    showDriveDetails(driveId);
+                });
+            });
+            
+            // Edit drive buttons
+            document.querySelectorAll('.edit-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    editDrive(driveId);
+                });
+            });
+            
+            // Notify drive buttons
+            document.querySelectorAll('.notify-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    sendNotification(driveId);
+                });
+            });
+            
+            // Delete drive buttons (for drafts)
+            document.querySelectorAll('.delete-drive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const driveId = parseInt(this.getAttribute('data-id'));
+                    deleteDrive(driveId);
+                });
+            });
+        }
+        
+        function showDriveDetails(driveId) {
+            // Find the drive
+            const allDrives = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed, ...drivesData.drafts];
+            const drive = allDrives.find(d => d.id === driveId);
+            
+            if (!drive) {
+                swal('Error', 'Drive not found!', 'error');
+                return;
+            }
+            
+            // Update modal title
+            document.getElementById('view-drive-title').textContent = `${drive.company} - ${drive.role}`;
+            
+            // Build drive details HTML
+            let detailsHTML = '';
+            
+            // Basic Information
+            detailsHTML += `
+                <div class="drive-detail-section">
+                    <h4>Basic Information</h4>
+                    <div class="detail-row">
+                        <span class="detail-label">Company:</span>
+                        <span class="detail-value">${drive.company}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Job Role:</span>
+                        <span class="detail-value">${drive.role}</span>
+                    </div>
+            `;
+            
+            if (drive.date) {
+                const driveDate = new Date(drive.date);
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Date:</span>
+                        <span class="detail-value">${driveDate.toLocaleDateString('en-US', options)}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Time:</span>
+                        <span class="detail-value">${drive.time}</span>
+                    </div>
+                `;
+            }
+            
+            if (drive.location) {
+                detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Location:</span>
+                        <span class="detail-value">${drive.location}</span>
+                    </div>
+                `;
+            }
+            
+            detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value">
+                            <span class="status-badge ${drive.status === 'upcoming' ? 'status-upcoming' : drive.status === 'active' ? 'status-active' : drive.status === 'completed' ? 'status-completed' : 'status-draft'}">
+                                ${drive.status.charAt(0).toUpperCase() + drive.status.slice(1)}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            `;
+            
+            // Drive Details
+            detailsHTML += `
+                <div class="drive-detail-section">
+                    <h4>Drive Details</h4>
+                    <div class="detail-row">
+                        <span class="detail-label">Description:</span>
+                        <span class="detail-value">${drive.description || 'Not specified'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Eligibility:</span>
+                        <span class="detail-value">${drive.eligibility || 'Not specified'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Eligible Departments:</span>
+                        <span class="detail-value">${drive.departments ? drive.departments.join(', ') : 'Not specified'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Eligible Years:</span>
+                        <span class="detail-value">${drive.years ? drive.years.join(', ') : 'Not specified'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Capacity:</span>
+                        <span class="detail-value">${drive.capacity || 'Not specified'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Registered:</span>
+                        <span class="detail-value">${drive.registered || 0} students</span>
+                    </div>
+            `;
+            
+            // For completed drives, show results
+            if (drive.status === 'completed' && drive.offers) {
+                detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Offers Made:</span>
+                        <span class="detail-value">${drive.offers}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Average Package:</span>
+                        <span class="detail-value">${drive.avgPackage}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Highest Package:</span>
+                        <span class="detail-value">${drive.highestPackage}</span>
+                    </div>
+                `;
+            }
+            
+            detailsHTML += `</div>`;
+            
+            // Update modal body
+            document.getElementById('view-drive-body').innerHTML = detailsHTML;
+            
+            // Set up edit button
+            editDriveBtn.setAttribute('data-id', driveId);
+            
+            // Show modal
+            viewModal.style.display = 'flex';
+        }
+        
+        function editDrive(driveId) {
+            // Find the drive
+            const allDrives = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed, ...drivesData.drafts];
+            const drive = allDrives.find(d => d.id === driveId);
+            
+            if (!drive) {
+                swal('Error', 'Drive not found!', 'error');
+                return;
+            }
+            
+            // Build edit form
+            let editFormHTML = '';
+            
+            // Company and Role
+            editFormHTML += `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-drive-company">Company</label>
+                        <select class="form-control" id="edit-drive-company">
+                            <option value="technova" ${drive.company === 'TechNova Solutions' ? 'selected' : ''}>TechNova Solutions</option>
+                            <option value="datainsight" ${drive.company === 'DataInsight Analytics' ? 'selected' : ''}>DataInsight Analytics</option>
+                            <option value="cloudscape" ${drive.company === 'CloudScape Technologies' ? 'selected' : ''}>CloudScape Technologies</option>
+                            <option value="webcraft" ${drive.company === 'WebCraft Studios' ? 'selected' : ''}>WebCraft Studios</option>
+                            <option value="securenets" ${drive.company === 'SecureNet Systems' ? 'selected' : ''}>SecureNet Systems</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-drive-job-role">Job Role</label>
+                        <input type="text" class="form-control" id="edit-drive-job-role" value="${drive.role}" placeholder="e.g., Software Developer">
+                    </div>
+                </div>
+            `;
+            
+            // Date and Time
+            editFormHTML += `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-drive-date">Drive Date</label>
+                        <input type="date" class="form-control" id="edit-drive-date" value="${drive.date || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-drive-time">Time Slot</label>
+                        <select class="form-control" id="edit-drive-time">
+                            <option value="9-1" ${drive.time === '9:00 AM - 1:00 PM' ? 'selected' : ''}>9:00 AM - 1:00 PM</option>
+                            <option value="10-2" ${drive.time === '10:00 AM - 2:00 PM' ? 'selected' : ''}>10:00 AM - 2:00 PM</option>
+                            <option value="11-3" ${drive.time === '11:00 AM - 3:00 PM' ? 'selected' : ''}>11:00 AM - 3:00 PM</option>
+                            <option value="12-4" ${drive.time === '12:00 PM - 4:00 PM' ? 'selected' : ''}>12:00 PM - 4:00 PM</option>
+                            <option value="1-5" ${drive.time === '1:00 PM - 5:00 PM' ? 'selected' : ''}>1:00 PM - 5:00 PM</option>
+                            <option value="9-5" ${drive.time === '9:00 AM - 5:00 PM (Full Day)' ? 'selected' : ''}>9:00 AM - 5:00 PM (Full Day)</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            
+            // Location
+            editFormHTML += `
+                <div class="form-group">
+                    <label for="edit-drive-location">Location</label>
+                    <input type="text" class="form-control" id="edit-drive-location" value="${drive.location || ''}" placeholder="Enter drive location">
+                </div>
+            `;
+            
+            // Description and Eligibility
+            editFormHTML += `
+                <div class="form-group">
+                    <label for="edit-drive-description">Description</label>
+                    <textarea class="form-control" id="edit-drive-description" rows="3" placeholder="Enter drive description and requirements">${drive.description || ''}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-drive-eligibility">Eligibility Criteria</label>
+                    <textarea class="form-control" id="edit-drive-eligibility" rows="2" placeholder="e.g., CGPA > 7.5, No backlogs">${drive.eligibility || ''}</textarea>
+                </div>
+            `;
+            
+            // Departments and Years
+            editFormHTML += `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-drive-department">Eligible Departments</label>
+                        <select class="form-control" id="edit-drive-department" multiple>
+                            <option value="cse" ${drive.departments && drive.departments.includes('cse') ? 'selected' : ''}>Computer Science & Engineering</option>
+                            <option value="it" ${drive.departments && drive.departments.includes('it') ? 'selected' : ''}>Information Technology</option>
+                            <option value="ece" ${drive.departments && drive.departments.includes('ece') ? 'selected' : ''}>Electronics & Communication</option>
+                            <option value="eee" ${drive.departments && drive.departments.includes('eee') ? 'selected' : ''}>Electrical & Electronics</option>
+                            <option value="mech" ${drive.departments && drive.departments.includes('mech') ? 'selected' : ''}>Mechanical Engineering</option>
+                            <option value="civil" ${drive.departments && drive.departments.includes('civil') ? 'selected' : ''}>Civil Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-drive-year">Eligible Academic Years</label>
+                        <select class="form-control" id="edit-drive-year" multiple>
+                            <option value="4" ${drive.years && drive.years.includes(4) ? 'selected' : ''}>Final Year (4th Year)</option>
+                            <option value="3" ${drive.years && drive.years.includes(3) ? 'selected' : ''}>Pre-Final Year (3rd Year)</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            
+            // Capacity
+            editFormHTML += `
+                <div class="form-group">
+                    <label for="edit-drive-capacity">Maximum Participants</label>
+                    <input type="number" class="form-control" id="edit-drive-capacity" value="${drive.capacity || ''}" placeholder="Enter maximum number of participants">
+                </div>
+            `;
+            
+            // Update modal form
+            document.getElementById('edit-drive-form').innerHTML = editFormHTML;
+            
+            // Set up save button
+            saveEditBtn.setAttribute('data-id', driveId);
+            
+            // Show modal
+            editModal.style.display = 'flex';
+        }
+        
+        function sendNotification(driveId) {
+            // Find the drive
+            const allDrives = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed];
+            const drive = allDrives.find(d => d.id === driveId);
+            
+            if (!drive) {
+                swal('Error', 'Drive not found!', 'error');
+                return;
+            }
+            
+            // Set drive name in form
+            document.getElementById('notification-drive').value = `${drive.company} - ${drive.role}`;
+            
+            // Set default subject and message
+            document.getElementById('notification-subject').value = `Reminder: ${drive.company} Drive on ${new Date(drive.date).toLocaleDateString()}`;
+            document.getElementById('notification-message').value = `Dear Students,\n\nThis is a reminder about the ${drive.company} drive for ${drive.role} positions scheduled for ${new Date(drive.date).toLocaleDateString()} at ${drive.location}.\n\nPlease ensure you meet the eligibility criteria and bring all required documents.\n\nBest regards,\nPlacement Cell`;
+            
+            // Set up send button
+            sendNotificationBtn.setAttribute('data-id', driveId);
+            
+            // Show modal
+            notificationModal.style.display = 'flex';
+        }
+        
+        function deleteDrive(driveId) {
+            swal({
+                title: "Are you sure?",
+                text: "This draft drive will be permanently deleted!",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete) {
+                    // Find and remove the drive from drafts
+                    const driveIndex = drivesData.drafts.findIndex(d => d.id === driveId);
+                    if (driveIndex !== -1) {
+                        drivesData.drafts.splice(driveIndex, 1);
+                        swal("Draft drive has been deleted!", {
+                            icon: "success",
+                        });
+                        loadDriveData();
+                    }
+                }
+            });
+        }
+        
+        // Update statistics
+        function updateStats() {
+            document.getElementById('upcoming-count').textContent = drivesData.upcoming.length;
+            document.getElementById('active-count').textContent = drivesData.active.length;
+            
+            // Count unique companies in upcoming drives
+            const upcomingCompanies = [...new Set(drivesData.upcoming.map(drive => drive.company))];
+            document.getElementById('companies-count').textContent = upcomingCompanies.length;
+            
+            // Calculate total registered students
+            const totalRegistered = drivesData.upcoming.reduce((sum, drive) => sum + drive.registered, 0);
+            document.getElementById('applications-count').textContent = totalRegistered;
+        }
+        
+        // Set up event listeners for save edit and send notification
+        saveEditBtn.addEventListener('click', function() {
+            const driveId = parseInt(this.getAttribute('data-id'));
+            saveDriveChanges(driveId);
+        });
+        
+        sendNotificationBtn.addEventListener('click', function() {
+            const driveId = parseInt(this.getAttribute('data-id'));
+            const subject = document.getElementById('notification-subject').value;
+            const message = document.getElementById('notification-message').value;
+            
+            if (!subject || !message) {
+                swal('Please fill in subject and message fields');
+                return;
+            }
+            
+            // Find the drive
+            const allDrives = [...drivesData.upcoming, ...drivesData.active, ...drivesData.completed];
+            const drive = allDrives.find(d => d.id === driveId);
+            
+            swal('Notifications sent successfully!', `Notifications about ${drive.company} drive have been sent to students.`, 'success');
+            notificationModal.style.display = 'none';
+        });
+        
+        previewNotificationBtn.addEventListener('click', function() {
+            const subject = document.getElementById('notification-subject').value;
+            const message = document.getElementById('notification-message').value;
+            
+            if (!subject || !message) {
+                swal('Please fill in subject and message fields');
+                return;
+            }
+            
+            swal({
+                title: subject,
+                text: message,
+                icon: "info",
+            });
+        });
+        
+        function saveDriveChanges(driveId) {
+            // Find the drive in all arrays
+            let drive = null;
+            let driveArray = null;
+            
+            if (drivesData.upcoming.some(d => d.id === driveId)) {
+                driveArray = drivesData.upcoming;
+            } else if (drivesData.active.some(d => d.id === driveId)) {
+                driveArray = drivesData.active;
+            } else if (drivesData.completed.some(d => d.id === driveId)) {
+                driveArray = drivesData.completed;
+            } else if (drivesData.drafts.some(d => d.id === driveId)) {
+                driveArray = drivesData.drafts;
+            }
+            
+            if (!driveArray) {
+                swal('Error', 'Drive not found!', 'error');
+                return;
+            }
+            
+            drive = driveArray.find(d => d.id === driveId);
+            
+            // Update drive properties
+            drive.company = document.getElementById('edit-drive-company').options[document.getElementById('edit-drive-company').selectedIndex].text;
+            drive.role = document.getElementById('edit-drive-job-role').value;
+            drive.date = document.getElementById('edit-drive-date').value;
+            drive.time = document.getElementById('edit-drive-time').options[document.getElementById('edit-drive-time').selectedIndex].text;
+            drive.location = document.getElementById('edit-drive-location').value;
+            drive.description = document.getElementById('edit-drive-description').value;
+            drive.eligibility = document.getElementById('edit-drive-eligibility').value;
+            drive.departments = Array.from(document.getElementById('edit-drive-department').selectedOptions).map(option => option.value);
+            drive.years = Array.from(document.getElementById('edit-drive-year').selectedOptions).map(option => parseInt(option.value));
+            drive.capacity = parseInt(document.getElementById('edit-drive-capacity').value) || 0;
+            
+            // If it was a draft and now has a date, move it to upcoming
+            if (driveArray === drivesData.drafts && drive.date) {
+                drivesData.drafts = drivesData.drafts.filter(d => d.id !== driveId);
+                drivesData.upcoming.push(drive);
+            }
+            
+            swal('Drive updated successfully!', `${drive.company} - ${drive.role} has been updated.`, 'success');
+            editModal.style.display = 'none';
+            
+            // Refresh the display
+            loadDriveData();
+            updateStats();
+            
+            // If calendar is open, refresh it
+            if (document.getElementById('calendar-tab').classList.contains('active')) {
+                renderCalendar(currentCalendarDate);
+            }
+        }
+    </script>
+</body>
+</html>

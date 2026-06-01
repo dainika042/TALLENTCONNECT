@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentConnect – Enhanced Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --text: #2d3748;
+            --muted: #718096;
+            --primary: #4b6cb7;
+            --primary-2: #182848;
+            --card: #ffffff;
+            --line: #e2e8f0;
+            --good: #0ca678;
+            --warn: #e67700;
+            --danger: #e03131
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif
+        }
+
+        body {
+            background: var(--bg);
+            color: #333
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .2)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            gap: 10px
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #fff
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 68px)
+        }
+
+        .sidebar {
+            width: 265px;
+            background: #fff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, .08)
+        }
+
+        .menu {
+            list-style: none;
+            padding: 8px
+        }
+
+        .menu li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #334155
+        }
+
+        .menu li:hover {
+            background: #f0f4ff
+        }
+
+        .menu li.active {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .menu li i {
+            width: 22px;
+            text-align: center
+        }
+
+        .main {
+            flex: 1;
+            padding: 24px;
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        .h1 {
+            font-size: 22px;
+            color: var(--text)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .06);
+            border: 1px solid var(--line)
+        }
+
+        .card.pad {
+            padding: 18px
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .grid.auto-300 {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: #e6eeff;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .btn:hover {
+            filter: brightness(.95)
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .btn.ghost {
+            background: #fff;
+            border-color: var(--line);
+            color: var(--text)
+        }
+
+        .btn.success {
+            background: var(--good);
+            color: #fff
+        }
+
+        .btn.warn {
+            background: #fff3bf;
+            color: #7f5f01
+        }
+
+        .btn.danger {
+            background: #ffe3e3;
+            color: #7f1d1d
+        }
+
+        .btn.icon {
+            padding: 8px 10px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .input,
+        select,
+        textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            width: 100%
+        }
+
+        .label {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        /* Notification Center */
+        .notif-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #fff
+        }
+
+        .notif-item.unread {
+            background: #f8faff;
+            border-color: #c7d2fe
+        }
+
+        .notif-body {
+            flex: 1
+        }
+
+        .notif-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 12px;
+            border: 1px solid var(--line);
+            background: #fff
+        }
+
+        .chip.good {
+            background: #e6fff4;
+            color: var(--good)
+        }
+
+        .chip.warn {
+            background: #fff9db;
+            color: var(--warn)
+        }
+
+        /* Placement Drives */
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: inline-block
+        }
+
+        .status.open {
+            background: #e6fff4;
+            color: var(--good)
+        }
+
+        .status.closed {
+            background: #ffe3e3;
+            color: var(--danger)
+        }
+
+        .status.upcoming {
+            background: #e6eeff;
+            color: var(--primary)
+        }
+
+        /* Skill Demand */
+        .bar {
+            height: 10px;
+            background: #eaeef5;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .bar>span {
+            display: block;
+            height: 100%;
+            background: var(--primary)
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 70px;
+            gap: 14px;
+            align-items: center
+        }
+
+        /* Settings */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .tab {
+            padding: 12px 16px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary)
+        }
+
+        /* Help */
+        .faq {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .faq-q {
+            background: #f8fafc;
+            padding: 14px 16px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .faq-a {
+            display: none;
+            padding: 14px 16px;
+            background: #fff;
+            color: #475569
+        }
+
+        .faq-item.open .faq-a {
+            display: block
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .modal .dialog {
+            background: #fff;
+            border-radius: 14px;
+            max-width: 560px;
+            width: 100%;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+        }
+
+        .modal.show {
+            display: flex
+        }
+
+        @media (max-width:1024px) {
+            .grid.cols-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .sidebar {
+                width: 100%;
+                position: sticky;
+                top: 0
+            }
+        }
+
+        @media (max-width:768px) {
+
+            .grid.cols-2,
+            .grid.cols-3 {
+                grid-template-columns: 1fr
+            }
+
+            .menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 8px
+            }
+
+            .menu li {
+                white-space: nowrap
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-graduation-cap"></i>TalentConnect</div>
+        <div class="header-actions">
+            <button class="btn icon" id="btnDark" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+            <button class="btn icon" id="btnBell" title="Notifications"><i class="fas fa-bell"></i></button>
+            <img class="avatar" src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User" />
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul class="menu" id="menu">
+                <li class="active" data-view="dashboard"><i class="fas fa-home"></i>Dashboard</li>
+                <li data-view="notifications"><i class="fas fa-bell"></i>Notifications</li>
+                <li data-view="drives"><i class="fas fa-briefcase"></i>Placement Drives</li>
+                <li data-view="skills"><i class="fas fa-chart-line"></i>Skill Demand Hiring</li>
+                <li data-view="settings"><i class="fas fa-cog"></i>Settings</li>
+                <li data-view="help"><i class="fas fa-question-circle"></i>Help & Support</li>
+                <li data-view="logout"><i class="fas fa-sign-out-alt"></i>Logout</li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <!-- DASHBOARD (mini widgets) -->
+            <section class="page active" id="view-dashboard">
+                <div class="page-header">
+                    <div>
+                        <div class="h1">Welcome back 👋</div>
+                        <div class="muted">Quick snapshot of today's activity</div>
+                    </div>
+                    <div class="toolbar">
+                        <button class="btn primary" data-open="modalCreateDrive"><i class="fas fa-plus"></i>Create
+                            Drive</button>
+                        <button class="btn" data-nav="notifications"><i class="fas fa-bell"></i>View Alerts</button>
+                    </div>
+                </div>
+
+                <div class="grid cols-3">
+                    <div class="card pad">
+                        <div class="muted">Unread Notifications</div>
+                        <div style="font-size:34px;font-weight:800" id="statUnread">0</div>
+                        <div class="muted" style="margin-top:6px">Across drives, messages & updates</div>
+                    </div>
+                    <div class="card pad">
+                        <div class="muted">Active Placement Drives</div>
+                        <div style="font-size:34px;font-weight:800" id="statActiveDrives">0</div>
+                        <div class="muted" style="margin-top:6px">Open & upcoming this month</div>
+                    </div>
+                    <div class="card pad">
+                        <div class="muted">Top In‑Demand Skill</div>
+                        <div style="font-size:22px;font-weight:800" id="statTopSkill">—</div>
+                        <div class="bar" style="margin-top:10px"><span id="statTopSkillBar" style="width:0%"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid cols-2" style="margin-top:18px">
+                    <div class="card pad">
+                        <div class="h1" style="font-size:18px;margin-bottom:8px">Upcoming Drives</div>
+                        <table id="tblUpcoming"></table>
+                    </div>
+                    <div class="card pad">
+                        <div class="h1" style="font-size:18px;margin-bottom:8px">Recent Notifications</div>
+                        <div id="recentNotifs" class="grid auto-300"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="page" id="view-notifications">
+                <div class="page-header">
+                    <div class="h1">Notification Center</div>
+                    <div class="toolbar">
+                        <select id="filterNotif">
+                            <option value="all">All</option>
+                            <option value="unread">Unread</option>
+                            <option value="drive">Placement Drives</option>
+                            <option value="message">Messages</option>
+                        </select>
+                        <button class="btn ghost" id="btnMarkAll"><i class="fas fa-envelope-open"></i>Mark all
+                            read</button>
+                        <button class="btn" id="btnSeedNotifs"><i class="fas fa-bolt"></i>Seed Sample</button>
+                    </div>
+                </div>
+                <div class="grid auto-300" id="notifList"></div>
+            </section>
+
+            <!-- PLACEMENT DRIVES -->
+            <section class="page" id="view-drives">
+                <div class="page-header">
+                    <div class="h1">Placement Drives</div>
+                    <div class="toolbar">
+                        <input id="searchDrive" class="input" placeholder="Search company, role or location"
+                            style="min-width:280px" />
+                        <select id="filterDrive">
+                            <option value="all">All</option>
+                            <option value="open">Open</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                        <button class="btn primary" data-open="modalCreateDrive"><i class="fas fa-plus"></i>Create
+                            Drive</button>
+                    </div>
+                </div>
+                <div class="card pad">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driveBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SKILL DEMAND HIRING -->
+            <section class="page" id="view-skills">
+                <div class="page-header">
+                    <div class="h1">Skill Demand – Market Pulse</div>
+                    <div class="toolbar">
+                        <input id="skillSearch" class="input" placeholder="Search/add a skill"
+                            style="min-width:240px" />
+                        <button class="btn" id="btnAddSkill"><i class="fas fa-plus"></i>Add Skill</button>
+                    </div>
+                </div>
+                <div class="card pad">
+                    <div class="grid auto-300" id="skillList"></div>
+                </div>
+            </section>
+
+            <!-- SETTINGS (role based) -->
+            <section class="page" id="view-settings">
+                <div class="page-header">
+                    <div class="h1">Settings</div>
+                </div>
+                <div class="card">
+                    <div class="tabs" id="roleTabs">
+                        <div class="tab active" data-role="student"><i class="fas fa-user-graduate"></i> Student</div>
+                        <div class="tab" data-role="hr"><i class="fas fa-user-tie"></i> HR</div>
+                        <div class="tab" data-role="founder"><i class="fas fa-user-astronaut"></i> Founder</div>
+                    </div>
+                    <div class="pad">
+                        <form id="form-student" class="role-form">
+                            <div class="grid cols-2">
+                                <div class="field"><label class="label">Full Name</label><input class="input"
+                                        name="name" placeholder="Jane Doe" /></div>
+                                <div class="field"><label class="label">Email</label><input class="input" name="email"
+                                        placeholder="jane@college.edu" /></div>
+                                <div class="field"><label class="label">Graduation Year</label><input class="input"
+                                        name="gradYear" type="number" placeholder="2026" /></div>
+                                <div class="field"><label class="label">Primary Skills (comma separated)</label><input
+                                        class="input" name="skills" placeholder="React, Node, SQL" /></div>
+                                <div class="field"><label class="label">Job Alerts</label><select name="alerts">
+                                        <option>Weekly</option>
+                                        <option>Daily</option>
+                                        <option>Off</option>
+                                    </select></div>
+                                <div class="field"><label class="label">Portfolio URL</label><input class="input"
+                                        name="portfolio" placeholder="https://..." /></div>
+                            </div>
+                            <div class="toolbar" style="margin-top:12px"><button class="btn primary"
+                                    data-save="student"><i class="fas fa-save"></i>Save</button><button
+                                    class="btn ghost" data-reset="student"><i class="fas fa-rotate"></i>Reset</button>
+                            </div>
+                        </form>
+
+                        <form id="form-hr" class="role-form" style="display:none">
+                            <div class="grid cols-2">
+                                <div class="field"><label class="label">Company</label><input class="input"
+                                        name="company" placeholder="Acme Corp" /></div>
+                                <div class="field"><label class="label">Work Email</label><input class="input"
+                                        name="email" placeholder="recruiter@acme.com" /></div>
+                                <div class="field"><label class="label">Hiring Focus</label><input class="input"
+                                        name="focus" placeholder="Backend, Data, Mobile" /></div>
+                                <div class="field"><label class="label">Interview Slots / week</label><input
+                                        class="input" name="slots" type="number" placeholder="10" /></div>
+                                <div class="field"><label class="label">Auto‑reply Template</label><textarea
+                                        name="template" placeholder="Thanks for applying..."></textarea></div>
+                            </div>
+                            <div class="toolbar" style="margin-top:12px"><button class="btn primary" data-save="hr"><i
+                                        class="fas fa-save"></i>Save</button><button class="btn ghost"
+                                    data-reset="hr"><i class="fas fa-rotate"></i>Reset</button></div>
+                        </form>
+
+                        <form id="form-founder" class="role-form" style="display:none">
+                            <div class="grid cols-2">
+                                <div class="field"><label class="label">Organization</label><input class="input"
+                                        name="org" placeholder="Startup Inc." /></div>
+                                <div class="field"><label class="label">Contact Email</label><input class="input"
+                                        name="email" placeholder="founder@startup.com" /></div>
+                                <div class="field"><label class="label">Hiring Plan (next 6 mo)</label><input
+                                        class="input" name="plan" placeholder="2 FE, 1 DS, 1 QA" /></div>
+                                <div class="field"><label class="label">Budget Range (₹/mo)</label><input class="input"
+                                        name="budget" placeholder="150k–300k" /></div>
+                                <div class="field"><label class="label">JD Default Notes</label><textarea name="notes"
+                                        placeholder="We value grit, impact, and ownership."></textarea></div>
+                            </div>
+                            <div class="toolbar" style="margin-top:12px"><button class="btn primary"
+                                    data-save="founder"><i class="fas fa-save"></i>Save</button><button
+                                    class="btn ghost" data-reset="founder"><i class="fas fa-rotate"></i>Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HELP -->
+            <section class="page" id="view-help">
+                <div class="page-header">
+                    <div class="h1">Help & Support</div>
+                </div>
+                <div class="grid cols-2">
+                    <div class="card pad">
+                        <div class="h1" style="font-size:18px;margin-bottom:8px">FAQs</div>
+                        <div class="faq" id="faq">
+                            <div class="faq-item">
+                                <div class="faq-q">How do I schedule an interview?</div>
+                                <div class="faq-a">Go to Placement Drives → Actions → Schedule. Pick a slot and confirm.
+                                    You can manage slots in Settings → HR.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-q">Can I import candidates?</div>
+                                <div class="faq-a">Yes. Use CSV import under Talent Pool (coming soon) or contact
+                                    support to assist bulk uploads.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-q">Where are my settings saved?</div>
+                                <div class="faq-a">All changes are stored locally in your browser for this demo
+                                    (localStorage). Connect to your backend to persist across devices.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card pad">
+                        <div class="h1" style="font-size:18px;margin-bottom:8px">Contact Support</div>
+                        <form id="form-support">
+                            <div class="grid cols-2">
+                                <div class="field"><label class="label">Name</label><input class="input" name="name"
+                                        required /></div>
+                                <div class="field"><label class="label">Email</label><input class="input" name="email"
+                                        type="email" required /></div>
+                            </div>
+                            <div class="field"><label class="label">Issue Type</label><select name="type">
+                                    <option>General</option>
+                                    <option>Billing</option>
+                                    <option>Bug</option>
+                                    <option>Feature Request</option>
+                                </select></div>
+                            <div class="field"><label class="label">Message</label><textarea name="message" rows="5"
+                                    placeholder="Describe the issue..."></textarea></div>
+                            <div class="toolbar" style="margin-top:8px"><button class="btn primary" type="submit"><i
+                                        class="fas fa-paper-plane"></i>Submit Ticket</button></div>
+                            <div id="supportToast" class="muted" style="margin-top:10px"></div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOGOUT -->
+            <section class="page" id="view-logout">
+                <div class="card pad" style="max-width:680px">
+                    <div class="h1" style="margin-bottom:8px">Sign out of TalentConnect?</div>
+                    <p class="muted">You will be logged out on this device. Unsaved changes may be lost.</p>
+                    <div class="toolbar" style="margin-top:14px">
+                        <button class="btn ghost" data-nav="dashboard"><i class="fas fa-arrow-left"></i>Cancel</button>
+                        <button class="btn danger" id="btnLogout"><i class="fas fa-sign-out-alt"></i>Logout</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create/Edit Drive Modal -->
+    <div class="modal" id="modalCreateDrive">
+        <div class="dialog">
+            <div class="page-header" style="margin-bottom:10px">
+                <div class="h1">Create Placement Drive</div><button class="btn ghost" data-close="modalCreateDrive"><i
+                        class="fas fa-times"></i>Close</button>
+            </div>
+            <form id="formDrive">
+                <div class="grid cols-2">
+                    <div class="field"><label class="label">Company</label><input class="input" name="company" required
+                            placeholder="Acme Corp" /></div>
+                    <div class="field"><label class="label">Role</label><input class="input" name="role" required
+                            placeholder="Frontend Engineer" /></div>
+                    <div class="field"><label class="label">Date</label><input class="input" type="date" name="date"
+                            required /></div>
+                    <div class="field"><label class="label">Location</label><input class="input" name="location"
+                            placeholder="Remote / City" /></div>
+                    <div class="field"><label class="label">Status</label><select name="status">
+                            <option value="upcoming">Upcoming</option>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                        </select></div>
+                    <div class="field"><label class="label">Skills (comma separated)</label><input class="input"
+                            name="skills" placeholder="React, Node" /></div>
+                </div>
+                <div class="toolbar" style="margin-top:12px">
+                    <button class="btn primary" type="submit"><i class="fas fa-save"></i>Save Drive</button>
+                    <button class="btn ghost" type="button" data-close="modalCreateDrive">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Notification Modal -->
+    <div class="modal" id="modalNotif">
+        <div class="dialog">
+            <div class="page-header" style="margin-bottom:10px">
+                <div class="h1">Notification</div><button class="btn ghost" data-close="modalNotif"><i
+                        class="fas fa-times"></i>Close</button>
+            </div>
+            <div id="modalNotifBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Utilities & Storage ---
+        const $ = (sel, root = document) => root.querySelector(sel);
+        const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+        const store = {
+            get: k => JSON.parse(localStorage.getItem(k) || "null"),
+            set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+            del: k => localStorage.removeItem(k)
+        };
+
+        // --- Demo Data (seed if empty) ---
+        const seedData = () => {
+            if (!store.get('notifs')) store.set('notifs', [
+                { id: 1, type: 'drive', title: 'New Drive: Acme Corp', body: 'Frontend Engineer – 12 Sept', time: '2h', read: false },
+                { id: 2, type: 'message', title: 'Message from Sarah Johnson', body: 'Thanks for the interview!', time: '5h', read: false },
+                { id: 3, type: 'drive', title: 'Drive Update: Innotech', body: 'Status changed to Open', time: '1d', read: true }
+            ]);
+            if (!store.get('drives')) store.set('drives', [
+                { id: 1, company: 'Acme Corp', role: 'Frontend Engineer', date: '2025-09-12', location: 'Remote', status: 'upcoming', skills: ['React', 'TypeScript'] },
+                { id: 2, company: 'Innotech', role: 'Data Scientist', date: '2025-08-30', location: 'Bengaluru', status: 'open', skills: ['Python', 'ML'] },
+                { id: 3, company: 'BlueRocket', role: 'QA Engineer', date: '2025-08-28', location: 'Hyderabad', status: 'closed', skills: ['Selenium', 'API'] }
+            ]);
+            if (!store.get('skills')) store.set('skills', [
+                { name: 'React', demand: 92 }, { name: 'Node.js', demand: 86 }, { name: 'Python', demand: 90 }, { name: 'AWS', demand: 74 }, { name: 'Selenium', demand: 66 }
+            ]);
+        };
+        seedData();
+
+        // --- Navigation ---
+        const setActiveView = (view) => {
+            $$('#menu li').forEach(li => li.classList.toggle('active', li.dataset.view === view));
+            $$('.page').forEach(pg => pg.classList.toggle('active', pg.id === `view-${view}`));
+            if (view === 'notifications') renderNotifications();
+            if (view === 'drives') renderDrives();
+            if (view === 'skills') renderSkills();
+            if (view === 'dashboard') renderDashboard();
+        };
+        $('#menu').addEventListener('click', (e) => {
+            const li = e.target.closest('li[data-view]');
+            if (!li) return;
+            setActiveView(li.dataset.view);
+        });
+        $$('[data-nav]')?.forEach(btn => btn.addEventListener('click', () => setActiveView(btn.dataset.nav)));
+
+        // --- Dark Mode (demo) ---
+        const darkToggle = $('#btnDark');
+        const applyTheme = () => document.documentElement.classList.toggle('dark', store.get('theme') === 'dark');
+        applyTheme();
+        darkToggle.addEventListener('click', () => { store.set('theme', store.get('theme') === 'dark' ? 'light' : 'dark'); applyTheme(); });
+
+        // --- Modal helpers ---
+        $$('#menu [data-open], [data-open]').forEach(btn => btn.addEventListener('click', () => {
+            const id = btn.dataset.open; $('#' + id).classList.add('show');
+        }));
+        $$('[data-close]').forEach(btn => btn.addEventListener('click', () => $('#' + btn.dataset.close).classList.remove('show')));
+        $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target.classList.contains('modal')) m.classList.remove('show'); }));
+
+        // --- Notifications ---
+        const renderNotifications = () => {
+            const filter = $('#filterNotif').value;
+            let notifs = store.get('notifs') || [];
+            if (filter === 'unread') notifs = notifs.filter(n => !n.read);
+            if (filter === 'drive') notifs = notifs.filter(n => n.type === 'drive');
+            if (filter === 'message') notifs = notifs.filter(n => n.type === 'message');
+            const wrap = $('#notifList');
+            wrap.innerHTML = '';
+            notifs.forEach(n => {
+                const el = document.createElement('div');
+                el.className = 'notif-item ' + (n.read ? '' : 'unread');
+                el.innerHTML = `
+          <div><i class="fas ${n.type === 'drive' ? 'fa-briefcase' : 'fa-message'}" style="color:${n.type === 'drive' ? '#4b6cb7' : '#0ea5e9'};font-size:22px;margin-top:4px"></i></div>
+          <div class="notif-body">
+            <div style="font-weight:700;color:var(--text)">${n.title}</div>
+            <div class="muted" style="margin:4px 0 8px">${n.body}</div>
+            <div class="notif-meta">
+              <span class="chip"><i class="far fa-clock"></i>${n.time} ago</span>
+              ${n.type === 'drive' ? '<span class="chip good"><i class="fas fa-bolt"></i>Drive</span>' : '<span class="chip warn"><i class="fas fa-envelope"></i>Message</span>'}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn ghost" data-act="toggle">${n.read ? 'Mark Unread' : 'Mark Read'}</button>
+            <button class="btn" data-act="open">Open</button>
+          </div>`;
+                el.querySelector('[data-act="toggle"]').addEventListener('click', () => {
+                    const all = store.get('notifs');
+                    const idx = all.findIndex(x => x.id === n.id); all[idx].read = !all[idx].read; store.set('notifs', all); renderNotifications(); renderDashboard();
+                });
+                el.querySelector('[data-act="open"]').addEventListener('click', () => {
+                    $('#modalNotifBody').innerHTML = `<h3 style="margin-bottom:8px">${n.title}</h3><p class="muted" style="margin-bottom:8px">${n.body}</p>`;
+                    $('#modalNotif').classList.add('show');
+                });
+                wrap.appendChild(el);
+            });
+        };
+        $('#filterNotif').addEventListener('change', renderNotifications);
+        $('#btnMarkAll').addEventListener('click', () => { const all = store.get('notifs') || []; all.forEach(n => n.read = true); store.set('notifs', all); renderNotifications(); renderDashboard(); });
+        $('#btnSeedNotifs').addEventListener('click', () => { store.del('notifs'); seedData(); renderNotifications(); renderDashboard(); });
+        $('#btnBell').addEventListener('click', () => setActiveView('notifications'));
+
+        // --- Drives ---
+        const driveRow = (d) => `<tr>
+      <td>${d.company}</td><td>${d.role}</td><td>${d.date}</td><td>${d.location || '-'}</td>
+      <td><span class="status ${d.status}">${d.status}</span></td>
+      <td style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-drive="${d.id}" data-act="view"><i class="fas fa-eye"></i>View</button>
+        <button class="btn success" data-drive="${d.id}" data-act="schedule"><i class="fas fa-calendar"></i>Schedule</button>
+        <button class="btn ghost" data-drive="${d.id}" data-act="invite"><i class="fas fa-user-plus"></i>Invite</button>
+      </td>
+    </tr>`;
+
+        const renderDrives = () => {
+            const q = ($('#searchDrive').value || '').toLowerCase();
+            const f = $('#filterDrive').value;
+            let list = store.get('drives') || [];
+            if (f !== 'all') list = list.filter(d => d.status === f);
+            if (q) list = list.filter(d => [d.company, d.role, d.location].join(' ').toLowerCase().includes(q));
+            $('#driveBody').innerHTML = list.map(driveRow).join('') || '<tr><td colspan="6" class="muted">No drives found.</td></tr>';
+            // attach actions
+            $$('#driveBody [data-act]').forEach(btn => btn.addEventListener('click', (e) => {
+                const id = +btn.dataset.drive; const act = btn.dataset.act;
+                if (act === 'schedule') alert('Open calendar to schedule for Drive #' + id);
+                if (act === 'invite') alert('Invite eligible candidates for Drive #' + id);
+                if (act === 'view') alert('Open details for Drive #' + id);
+            }));
+
+            // Update dashboard stat
+            const active = (store.get('drives') || []).filter(d => ['open', 'upcoming'].includes(d.status)).length;
+            $('#statActiveDrives').textContent = active;
+
+            // Upcoming preview table on dashboard
+            const upcoming = (store.get('drives') || []).filter(d => d.status === 'upcoming').slice(0, 5);
+            const tbl = $('#tblUpcoming');
+            if (tbl) { tbl.innerHTML = `<tr><th>Company</th><th>Role</th><th>Date</th><th>Location</th></tr>` + upcoming.map(d => `<tr><td>${d.company}</td><td>${d.role}</td><td>${d.date}</td><td>${d.location || '-'}</td></tr>`).join(''); }
+        };
+        $('#filterDrive').addEventListener('change', renderDrives);
+        $('#searchDrive').addEventListener('input', renderDrives);
+
+        // Create Drive
+        $('#formDrive').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const drive = {
+                id: Date.now(),
+                company: fd.get('company'),
+                role: fd.get('role'),
+                date: fd.get('date'),
+                location: fd.get('location'),
+                status: fd.get('status'),
+                skills: (fd.get('skills') || '').split(',').map(s => s.trim()).filter(Boolean)
+            };
+            const list = store.get('drives') || []; list.unshift(drive); store.set('drives', list);
+            $('#modalCreateDrive').classList.remove('show'); e.target.reset(); renderDrives();
+            // create a notification
+            const notifs = store.get('notifs') || []; notifs.unshift({ id: Date.now(), type: 'drive', title: `New Drive: ${drive.company}`, body: `${drive.role} – ${drive.date}`, time: 'now', read: false }); store.set('notifs', notifs); renderNotifications(); renderDashboard();
+        });
+
+        // --- Skills Demand ---
+        const renderSkills = () => {
+            const q = ($('#skillSearch').value || '').toLowerCase();
+            let skills = store.get('skills') || [];
+            if (q) skills = skills.filter(s => s.name.toLowerCase().includes(q));
+            const el = $('#skillList'); el.innerHTML = '';
+            skills.forEach(s => {
+                const row = document.createElement('div');
+                row.className = 'card pad';
+                row.innerHTML = `
+          <div class="skill-row">
+            <div style="font-weight:800;color:var(--text)"><i class="fas fa-code"></i> ${s.name}</div>
+            <div class="bar"><span style="width:${s.demand}%"></span></div>
+            <div style="text-align:right;font-weight:700">${s.demand}%</div>
+          </div>
+          <div class="toolbar" style="margin-top:10px">
+            <button class="btn ghost" data-act="dec">-5%</button>
+            <button class="btn ghost" data-act="inc">+5%</button>
+            <button class="btn warn" data-act="tag"><i class="fas fa-briefcase"></i>Find Drives</button>
+            <button class="btn danger" data-act="del"><i class="fas fa-trash"></i>Remove</button>
+          </div>`;
+                row.querySelector('[data-act="inc"]').addEventListener('click', () => { s.demand = Math.min(100, s.demand + 5); saveSkills(); renderSkills(); renderDashboard(); });
+                row.querySelector('[data-act="dec"]').addEventListener('click', () => { s.demand = Math.max(0, s.demand - 5); saveSkills(); renderSkills(); renderDashboard(); });
+                row.querySelector('[data-act="del"]').addEventListener('click', () => { let list = store.get('skills'); list = list.filter(x => x.name !== s.name); store.set('skills', list); renderSkills(); renderDashboard(); });
+                row.querySelector('[data-act="tag"]').addEventListener('click', () => {
+                    const drives = (store.get('drives') || []).filter(d => (d.skills || []).some(sk => sk.toLowerCase().includes(s.name.toLowerCase())));
+                    alert(drives.length ? `Found ${drives.length} drive(s) requiring ${s.name}.` : `No active drive tagged with ${s.name}.`);
+                });
+                el.appendChild(row);
+            });
+        };
+        const saveSkills = () => store.set('skills', store.get('skills'));
+        $('#btnAddSkill').addEventListener('click', () => {
+            const name = ($('#skillSearch').value || '').trim(); if (!name) return alert('Enter a skill name');
+            const list = store.get('skills') || []; if (list.some(s => s.name.toLowerCase() === name.toLowerCase())) return alert('Skill already exists');
+            list.unshift({ name, demand: Math.floor(60 + Math.random() * 35) }); store.set('skills', list); $('#skillSearch').value = ''; renderSkills(); renderDashboard();
+        });
+        $('#skillSearch').addEventListener('input', renderSkills);
+
+        // --- Settings (role tabs + persistence) ---
+        const showRole = (role) => {
+            $$('#roleTabs .tab').forEach(t => t.classList.toggle('active', t.dataset.role === role));
+            $$('.role-form').forEach(f => f.style.display = f.id === 'form-' + role ? 'block' : 'none');
+        };
+        $('#roleTabs').addEventListener('click', (e) => {
+            const t = e.target.closest('.tab'); if (!t) return; showRole(t.dataset.role);
+        });
+        const loadForm = (id) => { const data = store.get('settings_' + id) || {}; const form = $('#form-' + id); if (!form) return;[...form.elements].forEach(el => { if (el.name && data[el.name] !== undefined) el.value = data[el.name]; }); };
+        const saveForm = (id) => { const form = $('#form-' + id); const data = {};[...form.elements].forEach(el => { if (el.name) data[el.name] = el.value; }); store.set('settings_' + id, data); alert('Saved ' + id + ' settings.'); };
+        const resetForm = (id) => { store.del('settings_' + id); loadForm(id); };
+        $$('[data-save]')?.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); saveForm(btn.dataset.save); }));
+        $$('[data-reset]')?.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); resetForm(btn.dataset.reset); }));
+        ['student', 'hr', 'founder'].forEach(loadForm);
+
+        // --- Help & Support ---
+        $('#faq').addEventListener('click', (e) => {
+            const q = e.target.closest('.faq-q'); if (!q) return; q.parentElement.classList.toggle('open');
+        });
+        $('#form-support').addEventListener('submit', (e) => {
+            e.preventDefault(); const fd = new FormData(e.target);
+            const ticket = { id: Date.now(), name: fd.get('name'), email: fd.get('email'), type: fd.get('type'), message: fd.get('message') };
+            const tickets = store.get('tickets') || []; tickets.push(ticket); store.set('tickets', tickets);
+            $('#supportToast').textContent = 'Ticket submitted. Our team will contact you shortly.'; e.target.reset();
+            const notifs = store.get('notifs') || []; notifs.unshift({ id: Date.now(), type: 'message', title: 'Support ticket created', body: ticket.type + ' – ' + ticket.message.slice(0, 40) + '...', time: 'now', read: false }); store.set('notifs', notifs); renderDashboard();
+        });
+
+        // --- Logout ---
+        $('#btnLogout').addEventListener('click', () => {
+            localStorage.clear();
+            alert('You have been logged out. (Demo clears localStorage)');
+            location.reload();
+        });
+
+        // --- Dashboard rendering ---
+        const renderDashboard = () => {
+            const notifs = store.get('notifs') || []; const unread = notifs.filter(n => !n.read).length; $('#statUnread').textContent = unread;
+            // top skill
+            const skills = store.get('skills') || []; const top = skills.reduce((a, b) => a.demand > b.demand ? a : b, { name: '—', demand: 0 });
+            $('#statTopSkill').textContent = top.name + (top.demand ? ` (${top.demand}%)` : '');
+            $('#statTopSkillBar').style.width = top.demand + '%';
+            // recent notifications
+            const recent = notifs.slice(0, 4);
+            const wrap = $('#recentNotifs'); wrap.innerHTML = '';
+            recent.forEach(n => {
+                const c = document.createElement('div'); c.className = 'notif-item ' + (n.read ? '' : 'unread');
+                c.innerHTML = `<div><i class="fas ${n.type === 'drive' ? 'fa-briefcase' : 'fa-message'}"></i></div><div class="notif-body"><div style="font-weight:700">${n.title}</div><div class="muted">${n.body}</div></div>`;
+                wrap.appendChild(c);
+            });
+            renderDrives();
+        };
+
+        // Initial render
+        renderDashboard();
+    </script>
+</body>
+
+</html>

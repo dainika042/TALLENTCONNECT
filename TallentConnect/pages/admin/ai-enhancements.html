@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect Admin - AI Enhancements</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .student-item, .job-item, .match-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .student-item:last-child, .job-item:last-child, .match-item:last-child {
+            border-bottom: none;
+        }
+        
+        .student-name, .job-title, .match-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .student-details, .job-details, .match-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .student-details i, .job-details i, .match-details i {
+            margin-right: 5px;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .score-high {
+            background-color: #e6f7ee;
+            color: #28a745;
+        }
+        
+        .score-medium {
+            background-color: #fff4e5;
+            color: #f90;
+        }
+        
+        .score-low {
+            background-color: #f8d7da;
+            color: #dc3545;
+        }
+        
+        .trend-up {
+            color: #28a745;
+        }
+        
+        .trend-down {
+            color: #dc3545;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-success {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Resume Preview Styles */
+        .resume-preview {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .resume-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .resume-section {
+            margin-bottom: 20px;
+        }
+        
+        .resume-section h4 {
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+        
+        .resume-item {
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a></li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company Management</a></li>
+                <li><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a></li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security & Fraud Prevention</a></li>
+                <li class="active"><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a></li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a></li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>AI-Powered Enhancements</h1>
+                <button class="btn btn-primary" id="refresh-models-btn"><i class="fas fa-sync-alt"></i> Refresh AI Models</button>
+            </div>
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>AI Intelligence Dashboard</h2>
+                    <p>Leverage artificial intelligence to enhance recruitment processes and improve outcomes.</p>
+                </div>
+                <button class="btn" id="ai-performance-btn"><i class="fas fa-info-circle"></i> AI Performance</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>AI Match Accuracy</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">94.3%</div>
+                    <div class="stat-label">Based on placement results</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 94.3%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Resumes Analyzed</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">2,548</div>
+                    <div class="stat-label">+124 this week</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Successful Matches</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1,245</div>
+                    <div class="stat-label">AI-recommended placements</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%;"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Prediction Confidence</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">88.7%</div>
+                    <div class="stat-label">Placement prediction accuracy</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88.7%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for AI Features -->
+            <div class="tabs">
+                <div class="tab active" data-tab="resume">AI Resume Scoring</div>
+                <div class="tab" data-tab="matching">AI Job Matching</div>
+                <div class="tab" data-tab="trends">Predictive Hiring Trends</div>
+                <div class="tab" data-tab="placement">Placement Prediction</div>
+            </div>
+            
+            <!-- AI Resume Scoring Tab -->
+            <div class="tab-content active" id="resume-tab">
+                <div class="content-grid">
+                    <!-- Resume Analysis Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Resume Score Analysis</h3>
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Select Job Role to Analyze Against</label>
+                                <select class="form-control" id="job-role-select">
+                                    <option value="software">Software Developer</option>
+                                    <option value="data">Data Scientist</option>
+                                    <option value="devops">DevOps Engineer</option>
+                                    <option value="ux">UX Designer</option>
+                                    <option value="qa">QA Engineer</option>
+                                </select>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Rajesh Kumar
+                                    <span class="score-badge score-high">92% Match</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> Computer Science, Final Year</div>
+                                <div class="student-details"><i class="fas fa-star"></i> Skills: JavaScript, React, Node.js, MongoDB</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-resume-btn" data-student="Rajesh Kumar"><i class="fas fa-eye"></i> View Resume</button>
+                                    <button class="btn btn-success download-report-btn" data-student="Rajesh Kumar"><i class="fas fa-download"></i> Download Report</button>
+                                </div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Priya Sharma
+                                    <span class="score-badge score-high">88% Match</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> IT Engineering, Final Year</div>
+                                <div class="student-details"><i class="fas fa-star"></i> Skills: Python, Django, Data Analysis, SQL</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-resume-btn" data-student="Priya Sharma"><i class="fas fa-eye"></i> View Resume</button>
+                                    <button class="btn btn-success download-report-btn" data-student="Priya Sharma"><i class="fas fa-download"></i> Download Report</button>
+                                </div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Amit Patel
+                                    <span class="score-badge score-medium">76% Match</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> Electronics Engineering, Final Year</div>
+                                <div class="student-details"><i class="fas fa-star"></i> Skills: Java, Spring Boot, AWS, Docker</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view view-resume-btn" data-student="Amit Patel"><i class="fas fa-eye"></i> View Resume</button>
+                                    <button class="btn btn-success download-report-btn" data-student="Amit Patel"><i class="fas fa-download"></i> Download Report</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="analyze-more-btn"><i class="fas fa-sync"></i> Analyze More Resumes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Resume Score Factors Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Score Factors for Software Developer</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="scoreFactorsChart"></canvas>
+                            </div>
+                            <div class="student-details"><i class="fas fa-info-circle"></i> Key factors: Technical skills (35%), Experience (25%), Education (20%), Projects (15%), Certifications (5%)</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" id="customize-scoring-btn">Customize Scoring Algorithm</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Resume Gap Analysis Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Resume Gap Analysis</h3>
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">Common Missing Skills</div>
+                                <div class="student-details"><i class="fas fa-times-circle"></i> 42% of applicants lack cloud experience</div>
+                                <div class="student-details"><i class="fas fa-times-circle"></i> 38% need better version control knowledge</div>
+                                <div class="student-details"><i class="fas fa-times-circle"></i> 31% lack testing framework experience</div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">Recommendations</div>
+                                <div class="student-details"><i class="fas fa-lightbulb"></i> Add AWS/GCP module to curriculum</div>
+                                <div class="student-details"><i class="fas fa-lightbulb"></i> Offer Git advanced workshop</div>
+                                <div class="student-details"><i class="fas fa-lightbulb"></i> Introduce Jest testing framework course</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" id="generate-detailed-report-btn">Generate Detailed Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Job Matching Tab -->
+            <div class="tab-content" id="matching-tab">
+                <div class="content-grid">
+                    <!-- Student-Job Matching Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Top Student-Job Matches</h3>
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Filter by Job Role</label>
+                                <select class="form-control">
+                                    <option value="all">All Roles</option>
+                                    <option value="developer">Software Developer</option>
+                                    <option value="data">Data Scientist</option>
+                                    <option value="devops">DevOps Engineer</option>
+                                    <option value="designer">UX Designer</option>
+                                </select>
+                            </div>
+                            
+                            <div class="match-item">
+                                <div class="match-title">
+                                    TechNova Solutions - Software Developer
+                                </div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Top Match:</strong> Rajesh Kumar (92%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Priya Sharma (88%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Amit Patel (76%)</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Notify Candidates</button>
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Details</button>
+                                </div>
+                            </div>
+                            
+                            <div class="match-item">
+                                <div class="match-title">
+                                    DataInsight Analytics - Data Scientist
+                                </div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Top Match:</strong> Priya Sharma (95%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Sneha Gupta (89%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Rajesh Kumar (82%)</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Notify Candidates</button>
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Details</button>
+                                </div>
+                            </div>
+                            
+                            <div class="match-item">
+                                <div class="match-title">
+                                    CloudScape Technologies - DevOps Engineer
+                                </div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Top Match:</strong> Amit Patel (91%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Rahul Verma (85%)</div>
+                                <div class="match-details"><i class="fas fa-user"></i> <strong>Alternative:</strong> Neha Singh (79%)</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Notify Candidates</button>
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon...')">Generate All Matches</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Company-Candidate Recommendations Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Company-Candidate Recommendations</h3>
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="match-item">
+                                <div class="match-title">
+                                    TechNova Solutions
+                                </div>
+                                <div class="match-details"><i class="fas fa-briefcase"></i> <strong>Open Roles:</strong> Software Developer (5), UX Designer (2)</div>
+                                <div class="match-details"><i class="fas fa-lightbulb"></i> <strong>AI Recommendation:</strong> Focus on JavaScript/React developers</div>
+                                <div class="match-details"><i class="fas fa-users"></i> <strong>Suggested Candidates:</strong> 12 highly matches profiles</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Candidates</button>
+                                    <button class="btn btn-success"><i class="fas fa-share"></i> Share with Company</button>
+                                </div>
+                            </div>
+                            
+                            <div class="match-item">
+                                <div class="match-title">
+                                    DataInsight Analytics
+                                </div>
+                                <div class="match-details"><i class="fas fa-briefcase"></i> <strong>Open Roles:</strong> Data Scientist (3), Data Analyst (4)</div>
+                                <div class="match-details"><i class="fas fa-lightbulb"></i> <strong>AI Recommendation:</strong> Prioritize Python and SQL skills</div>
+                                <div class="match-details"><i class="fas fa-users"></i> <strong>Suggested Candidates:</strong> 9 highly matches profiles</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Candidates</button>
+                                    <button class="btn btn-success"><i class="fas fa-share"></i> Share with Company</button>
+                                </div>
+                            </div>
+                            
+                            <div class="match-item">
+                                <div class="match-title">
+                                    CloudScape Technologies
+                                </div>
+                                <div class="match-details"><i class="fas fa-briefcase"></i> <strong>Open Roles:</strong> DevOps Engineer (2), Cloud Architect (1)</div>
+                                <div class="match-details"><i class="fas fa-lightbulb"></i> <strong>AI Recommendation:</strong> Look for AWS/GCP certification</div>
+                                <div class="match-details"><i class="fas fa-users"></i> <strong>Suggested Candidates:</strong> 7 highly matches profiles</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon...')"><i class="fas fa-eye"></i> View Candidates</button>
+                                    <button class="btn btn-success"><i class="fas fa-share"></i> Share with Company</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Comming Soon...')">View All Company Recommendations</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Matching Algorithm Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Matching Algorithm Performance</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="matchingAlgorithmChart"></canvas>
+                            </div>
+                            <div class="match-details"><i class="fas fa-info-circle"></i> Current algorithm shows 94% accuracy in successful placements</div>
+                            <div class="match-details"><i class="fas fa-sync"></i> Last updated: September 15, 2023</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon...')">Optimize Algorithm</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Predictive Hiring Trends Tab -->
+            <div class="tab-content" id="trends-tab">
+                <div class="content-grid">
+                    <!-- Industry Hiring Trends Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Industry Hiring Trends</h3>
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="industryTrendsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="action-buttons">
+                                <button class="btn btn-success"><i class="fas fa-file-excel"></i> Export Data</button>
+                                <button class="btn btn-primary" onclick="swal('Comming Soon ...')">Generate Projection Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Regional Hiring Heatmap Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Regional Hiring Demand</h3>
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="card-body">
+                            <div style="text-align: center; padding: 20px;">
+                                <img src="https://via.placeholder.com/400x250?text=India+Hiring+Heatmap" alt="Hiring Heatmap" style="max-width: 100%; border-radius: 8px;">
+                            </div>
+                            <div class="match-details"><i class="fas fa-map-pin"></i> <strong>High demand regions:</strong> Bangalore, Hyderabad, Pune, Gurgaon</div>
+                            <div class="match-details"><i class="fas fa-arrow-up"></i> <strong>Emerging regions:</strong> Chennai, Ahmedabad, Jaipur</div>
+                            <div class="match-details"><i class="fas fa-arrow-down"></i> <strong>Declining regions:</strong> Kolkata, Chandigarh</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Comming Soon ...')" >View Interactive Map</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill Demand Forecast Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Skill Demand Forecast</h3>
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="skillDemandChart"></canvas>
+                            </div>
+                            <div class="match-details"><i class="fas fa-lightbulb"></i> <strong>Recommendation:</strong> Focus training on cloud technologies and data science</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon ...')">Update Curriculum Recommendations</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Placement Prediction Tab -->
+            <div class="tab-content" id="placement-tab">
+                <div class="content-grid">
+                    <!-- High Potential Students Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>High Potential Students</h3>
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Filter by Department</label>
+                                <select class="form-control">
+                                    <option value="all">All Departments</option>
+                                    <option value="cse">Computer Science</option>
+                                    <option value="it">Information Technology</option>
+                                    <option value="ece">Electronics & Communication</option>
+                                    <option value="eee">Electrical Engineering</option>
+                                </select>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Rajesh Kumar
+                                    <span class="score-badge score-high">95% Placement Chance</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> CSE, Final Year | CGPA: 9.2/10</div>
+                                <div class="student-details"><i class="fas fa-star"></i> <strong>Strengths:</strong> Full-stack development, Problem solving</div>
+                                <div class="student-details"><i class="fas fa-briefcase"></i> <strong>Recommended Roles:</strong> Software Developer, Frontend Engineer</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon ...')"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Recommend to Companies</button>
+                                </div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Priya Sharma
+                                    <span class="score-badge score-high">92% Placement Chance</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> IT, Final Year | CGPA: 9.0/10</div>
+                                <div class="student-details"><i class="fas fa-star"></i> <strong>Strengths:</strong> Data analysis, Machine learning</div>
+                                <div class="student-details"><i class="fas fa-briefcase"></i> <strong>Recommended Roles:</strong> Data Scientist, Business Analyst</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon ...')"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Recommend to Companies</button>
+                                </div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">
+                                    Amit Patel
+                                    <span class="score-badge score-high">89% Placement Chance</span>
+                                </div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> ECE, Final Year | CGPA: 8.8/10</div>
+                                <div class="student-details"><i class="fas fa-star"></i> <strong>Strengths:</strong> Cloud computing, System design</div>
+                                <div class="student-details"><i class="fas fa-briefcase"></i> <strong>Recommended Roles:</strong> DevOps Engineer, Cloud Architect</div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-view" onclick="swal('Comming Soon ...')"><i class="fas fa-eye"></i> View Profile</button>
+                                    <button class="btn btn-success"><i class="fas fa-paper-plane"></i> Recommend to Companies</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon ...')">Generate Full Report</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Placement Probability Factors Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Placement Probability Factors</h3>
+                            <i class="fas fa-analytics"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="placementFactorsChart"></canvas>
+                            </div>
+                            <div class="student-details"><i class="fas fa-info-circle"></i> Key factors: Technical skills (30%), CGPA (25%), Projects (20%), Internships (15%), Soft skills (10%)</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-view" onclick="swal('Comming Soon ...')">Adjust Prediction Model</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Intervention Recommendations Card -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Intervention Recommendations</h3>
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="student-item">
+                                <div class="student-name">Students Needing Support</div>
+                                <div class="student-details"><i class="fas fa-user"></i> <strong>42 students</strong> with placement probability below 40%</div>
+                                <div class="student-details"><i class="fas fa-lightbulb"></i> <strong>Common issues:</strong> Lack of technical skills, Poor communication, Low CGPA</div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">Recommended Interventions</div>
+                                <div class="student-details"><i class="fas fa-graduation-cap"></i> Technical training program for 28 students</div>
+                                <div class="student-details"><i class="fas fa-comments"></i> Communication workshop for 19 students</div>
+                                <div class="student-details"><i class="fas fa-briefcase"></i> Internship opportunities for 15 students</div>
+                            </div>
+                            
+                            <div class="student-item">
+                                <div class="student-name">Expected Outcomes</div>
+                                <div class="student-details"><i class="fas fa-arrow-up"></i> <strong>75%</strong> of at-risk students could improve placement chances with intervention</div>
+                                <div class="student-details"><i class="fas fa-chart-line"></i> Potential to increase overall placement rate by <strong>8-12%</strong></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="swal('Comming Soon ...')">Implement Interventions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- AI Performance Modal -->
+    <div class="modal" id="ai-performance-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AI Performance Metrics</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Model Accuracy</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">94.3%</div>
+                        <div class="stat-label">Based on placement results</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 94.3%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Training Data</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12,458</div>
+                        <div class="stat-label">Historical records used</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Processing Speed</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">2.3s</div>
+                        <div class="stat-label">Average analysis time</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Model Version</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">v3.2.1</div>
+                        <div class="stat-label">Last updated: Sep 15, 2023</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="performanceTrendChart"></canvas>
+                </div>
+                
+                <div class="form-group">
+                    <label>Performance Report Period</label>
+                    <select class="form-control">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="365">Last year</option>
+                    </select>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+                <button class="btn btn-view">Export Report</button>
+                <button class="btn btn-primary">Optimize Performance</button>
+            </div>
+        </div> -->
+    </div>
+
+    <!-- View Resume Modal -->
+    <div class="modal" id="view-resume-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resume-modal-title">Resume Preview</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="resume-preview">
+                    <div class="resume-header">
+                        <h2 id="resume-name">Rajesh Kumar</h2>
+                        <p id="resume-title">Computer Science Engineering Student</p>
+                        <p id="resume-contact">Email: rajesh.kumar@example.com | Phone: +91 98765 43210</p>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>Education</h4>
+                        <div class="resume-item">
+                            <strong>Bachelor of Technology in Computer Science</strong>
+                            <p>ABC University, 2020-2024</p>
+                            <p>CGPA: 9.2/10</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>Skills</h4>
+                        <div class="resume-item">
+                            <strong>Programming Languages:</strong> JavaScript, Python, Java, C++
+                        </div>
+                        <div class="resume-item">
+                            <strong>Web Technologies:</strong> React, Node.js, Express, MongoDB
+                        </div>
+                        <div class="resume-item">
+                            <strong>Tools & Platforms:</strong> Git, Docker, AWS, VS Code
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>Projects</h4>
+                        <div class="resume-item">
+                            <strong>E-Commerce Platform</strong>
+                            <p>Developed a full-stack e-commerce application using MERN stack</p>
+                        </div>
+                        <div class="resume-item">
+                            <strong>Task Management App</strong>
+                            <p>Created a React-based task management application with drag-and-drop functionality</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>AI Analysis</h4>
+                        <div class="resume-item">
+                            <strong>Overall Score:</strong> <span class="score-badge score-high">92%</span>
+                        </div>
+                        <div class="resume-item">
+                            <strong>Technical Skills:</strong> <span class="score-badge score-high">95%</span>
+                        </div>
+                        <div class="resume-item">
+                            <strong>Experience:</strong> <span class="score-badge score-medium">78%</span>
+                        </div>
+                        <div class="resume-item">
+                            <strong>Recommendations:</strong> Add more internship experience, Include certifications
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="download-resume-btn">Download Resume</button>
+                <button class="btn btn-primary" id="share-resume-btn">Share with Companies</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customize Scoring Algorithm Modal -->
+    <div class="modal" id="customize-scoring-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customize Scoring Algorithm</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select Job Role</label>
+                    <select class="form-control" id="scoring-job-role">
+                        <option value="software">Software Developer</option>
+                        <option value="data">Data Scientist</option>
+                        <option value="devops">DevOps Engineer</option>
+                        <option value="ux">UX Designer</option>
+                        <option value="qa">QA Engineer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Technical Skills Weight</label>
+                    <input type="range" class="form-control" id="tech-skills-range" min="0" max="50" value="35">
+                    <div class="student-details">Current value: <span id="tech-skills-value">35</span>%</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Experience Weight</label>
+                    <input type="range" class="form-control" id="experience-range" min="0" max="40" value="25">
+                    <div class="student-details">Current value: <span id="experience-value">25</span>%</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Education Weight</label>
+                    <input type="range" class="form-control" id="education-range" min="0" max="30" value="20">
+                    <div class="student-details">Current value: <span id="education-value">20</span>%</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Projects Weight</label>
+                    <input type="range" class="form-control" id="projects-range" min="0" max="25" value="15">
+                    <div class="student-details">Current value: <span id="projects-value">15</span>%</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Certifications Weight</label>
+                    <input type="range" class="form-control" id="certifications-range" min="0" max="15" value="5">
+                    <div class="student-details">Current value: <span id="certifications-value">5</span>%</div>
+                </div>
+                
+                <div class="student-details">
+                    <strong>Total Weight:</strong> <span id="total-weight">100</span>%
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Factors</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-view">Add Soft Skills</button>
+                        <button class="btn btn-view">Add Communication Score</button>
+                        <button class="btn btn-view">Add Cultural Fit</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view">Reset to Default</button>
+                <button class="btn btn-primary" id="save-scoring-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Detailed Report Modal -->
+    <div class="modal" id="generate-report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generate Detailed Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Report Type</label>
+                    <select class="form-control" id="report-type">
+                        <option value="gap-analysis">Resume Gap Analysis</option>
+                        <option value="skill-assessment">Skill Assessment</option>
+                        <option value="placement-prediction">Placement Prediction</option>
+                        <option value="comprehensive">Comprehensive Analysis</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Student Selection</label>
+                    <select class="form-control" id="student-selection" multiple size="5">
+                        <option value="all" selected>All Students</option>
+                        <option value="rajesh">Rajesh Kumar</option>
+                        <option value="priya">Priya Sharma</option>
+                        <option value="amit">Amit Patel</option>
+                        <option value="sneha">Sneha Gupta</option>
+                    </select>
+                    <div class="student-details">Hold Ctrl to select multiple students</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Report Format</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-view active-format" data-format="pdf">PDF</button>
+                        <button class="btn btn-view" data-format="excel">Excel</button>
+                        <button class="btn btn-view" data-format="html">HTML</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Include Charts and Visualizations</label>
+                    <input type="checkbox" id="include-charts" checked>
+                </div>
+                
+                <div class="form-group">
+                    <label>Report Sections</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-view active-section" data-section="executive">Executive Summary</button>
+                        <button class="btn btn-view active-section" data-section="detailed">Detailed Analysis</button>
+                        <button class="btn btn-view active-section" data-section="recommendations">Recommendations</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view">Preview Report</button>
+                <button class="btn btn-primary" id="generate-report-btn">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analyze More Resumes Modal -->
+    <div class="modal" id="analyze-more-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Analyze More Resumes</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Upload Resumes</label>
+                    <input type="file" class="form-control" id="resume-upload" multiple accept=".pdf,.doc,.docx">
+                    <div class="student-details">Supported formats: PDF, DOC, DOCX. Maximum 10 files at once.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Job Role for Analysis</label>
+                    <select class="form-control" id="analysis-job-role">
+                        <option value="software">Software Developer</option>
+                        <option value="data">Data Scientist</option>
+                        <option value="devops">DevOps Engineer</option>
+                        <option value="ux">UX Designer</option>
+                        <option value="qa">QA Engineer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Analysis Depth</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-view active-depth" data-depth="basic">Basic</button>
+                        <button class="btn btn-view" data-depth="standard">Standard</button>
+                        <button class="btn btn-view" data-depth="comprehensive">Comprehensive</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Include Skill Gap Analysis</label>
+                    <input type="checkbox" id="include-gap-analysis" checked>
+                </div>
+                
+                <div class="form-group">
+                    <label>Priority</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-view" data-priority="low">Low</button>
+                        <button class="btn btn-view active-priority" data-priority="normal">Normal</button>
+                        <button class="btn btn-view" data-priority="high">High</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view">Cancel</button>
+                <button class="btn btn-primary" id="start-analysis-btn">Start Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Function to open modal
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        // Function to close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Close modal when clicking on close button
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.classList.remove('active');
+            });
+        });
+        
+        // Close modal when clicking outside modal content
+        modals.forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+        
+        // Button event listeners
+        document.getElementById('refresh-models-btn').addEventListener('click', function() {
+            swal({
+                title: "Refreshing AI Models",
+                text: "This will update all AI models with the latest data. This process may take a few minutes.",
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Continue",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Success!", "AI models have been refreshed successfully.", "success");
+                    // In a real application, you would trigger an API call here
+                    // For demo purposes, we'll just show a success message
+                }
+            });
+        });
+        
+        document.getElementById('ai-performance-btn').addEventListener('click', function() {
+            openModal('ai-performance-modal');
+        });
+        
+        // View Resume buttons
+        document.querySelectorAll('.view-resume-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const studentName = this.getAttribute('data-student');
+                document.getElementById('resume-modal-title').textContent = `${studentName} - Resume`;
+                document.getElementById('resume-name').textContent = studentName;
+                openModal('view-resume-modal');
+            });
+        });
+        
+        // Download Report buttons
+        document.querySelectorAll('.download-report-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const studentName = this.getAttribute('data-student');
+                swal({
+                    title: "Download Report",
+                    text: `Download AI analysis report for ${studentName}?`,
+                    icon: "info",
+                    buttons: {
+                        cancel: "Cancel",
+                        confirm: {
+                            text: "Download",
+                            value: true
+                        }
+                    }
+                }).then((value) => {
+                    if (value) {
+                        swal("Success!", `Report for ${studentName} has been downloaded.`, "success");
+                        // In a real application, you would trigger a file download here
+                    }
+                });
+            });
+        });
+        
+        document.getElementById('analyze-more-btn').addEventListener('click', function() {
+            openModal('analyze-more-modal');
+        });
+        
+        document.getElementById('customize-scoring-btn').addEventListener('click', function() {
+            openModal('customize-scoring-modal');
+        });
+        
+        document.getElementById('generate-detailed-report-btn').addEventListener('click', function() {
+            openModal('generate-report-modal');
+        });
+        
+        // Customize Scoring Algorithm functionality
+        const rangeInputs = document.querySelectorAll('#customize-scoring-modal input[type="range"]');
+        const valueSpans = document.querySelectorAll('#customize-scoring-modal .student-details span');
+        const totalWeightSpan = document.getElementById('total-weight');
+        
+        function updateTotalWeight() {
+            let total = 0;
+            rangeInputs.forEach(input => {
+                total += parseInt(input.value);
+            });
+            totalWeightSpan.textContent = total;
+            
+            // Update the value spans
+            rangeInputs.forEach((input, index) => {
+                valueSpans[index].textContent = input.value;
+            });
+        }
+        
+        rangeInputs.forEach(input => {
+            input.addEventListener('input', updateTotalWeight);
+        });
+        
+        // Initialize total weight
+        updateTotalWeight();
+        
+        // Save scoring algorithm
+        document.getElementById('save-scoring-btn').addEventListener('click', function() {
+            swal({
+                title: "Save Changes",
+                text: "Save the customized scoring algorithm?",
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Save",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Success!", "Scoring algorithm has been updated successfully.", "success");
+                    closeModal('customize-scoring-modal');
+                }
+            });
+        });
+        
+        // Generate Report functionality
+        const formatButtons = document.querySelectorAll('[data-format]');
+        const sectionButtons = document.querySelectorAll('[data-section]');
+        
+        formatButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                formatButtons.forEach(btn => btn.classList.remove('active-format'));
+                this.classList.add('active-format');
+            });
+        });
+        
+        sectionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.toggle('active-section');
+            });
+        });
+        
+        document.getElementById('generate-report-btn').addEventListener('click', function() {
+            const reportType = document.getElementById('report-type').value;
+            const selectedStudents = Array.from(document.getElementById('student-selection').selectedOptions)
+                .map(option => option.text);
+            const format = document.querySelector('.active-format').getAttribute('data-format');
+            const includeCharts = document.getElementById('include-charts').checked;
+            
+            swal({
+                title: "Generating Report",
+                text: `Creating ${reportType} report for ${selectedStudents.length} students in ${format.toUpperCase()} format.`,
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Generate",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Success!", "Report has been generated and is ready for download.", "success");
+                    closeModal('generate-report-modal');
+                }
+            });
+        });
+        
+        // Analyze More Resumes functionality
+        const depthButtons = document.querySelectorAll('[data-depth]');
+        const priorityButtons = document.querySelectorAll('[data-priority]');
+        
+        depthButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                depthButtons.forEach(btn => btn.classList.remove('active-depth'));
+                this.classList.add('active-depth');
+            });
+        });
+        
+        priorityButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                priorityButtons.forEach(btn => btn.classList.remove('active-priority'));
+                this.classList.add('active-priority');
+            });
+        });
+        
+        document.getElementById('start-analysis-btn').addEventListener('click', function() {
+            const jobRole = document.getElementById('analysis-job-role').value;
+            const depth = document.querySelector('.active-depth').getAttribute('data-depth');
+            const priority = document.querySelector('.active-priority').getAttribute('data-priority');
+            const includeGapAnalysis = document.getElementById('include-gap-analysis').checked;
+            
+            swal({
+                title: "Starting Analysis",
+                text: `Analyzing resumes for ${jobRole} roles with ${depth} depth and ${priority} priority.`,
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Start",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Analysis Started!", "Resume analysis is in progress. You will be notified when complete.", "success");
+                    closeModal('analyze-more-modal');
+                }
+            });
+        });
+        
+        // Download Resume button in modal
+        document.getElementById('download-resume-btn').addEventListener('click', function() {
+            const studentName = document.getElementById('resume-name').textContent;
+            swal({
+                title: "Download Resume",
+                text: `Download resume for ${studentName}?`,
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Download",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Success!", `Resume for ${studentName} has been downloaded.`, "success");
+                closeModal('view-resume-modal');
+                // In a real application, you would trigger a file download here
+                // For demo purposes, we'll just show a success message
+                setTimeout(() => {
+                    // Simulate download completion
+                    swal.close();
+                }, 1500);
+                }
+            });
+        });
+        
+        // Share Resume button in modal
+        document.getElementById('share-resume-btn').addEventListener('click', function() {
+            const studentName = document.getElementById('resume-name').textContent;
+            swal({
+                title: "Share Resume",
+                text: `Share ${studentName}'s resume with companies?`,
+                icon: "info",
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Share",
+                        value: true
+                    }
+                }
+            }).then((value) => {
+                if (value) {
+                    swal("Success!", `${studentName}'s resume has been shared with selected companies.`, "success");
+                    closeModal('view-resume-modal');
+                }
+            });
+        });
+        
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Resume Score Factors Chart
+            const scoreFactorsCtx = document.getElementById('scoreFactorsChart').getContext('2d');
+            const scoreFactorsChart = new Chart(scoreFactorsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Technical Skills', 'Experience', 'Education', 'Projects', 'Certifications'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#4b6cb7',
+                            '#38a169',
+                            '#dd6b20',
+                            '#e53e3e',
+                            '#805ad5'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Resume Scoring Factors'
+                        }
+                    }
+                }
+            });
+            
+            // Matching Algorithm Chart
+            const matchingAlgorithmCtx = document.getElementById('matchingAlgorithmChart').getContext('2d');
+            const matchingAlgorithmChart = new Chart(matchingAlgorithmCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                    datasets: [{
+                        label: 'Matching Accuracy',
+                        data: [88, 89, 91, 90, 92, 93, 94, 94.3],
+                        borderColor: '#4b6cb7',
+                        backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Matching Algorithm Improvement'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 85,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // Industry Trends Chart
+            const industryTrendsCtx = document.getElementById('industryTrendsChart').getContext('2d');
+            const industryTrendsChart = new Chart(industryTrendsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['IT Services', 'E-Commerce', 'FinTech', 'HealthTech', 'EdTech', 'Manufacturing'],
+                    datasets: [
+                        {
+                            label: 'Current Demand',
+                            data: [65, 45, 38, 32, 28, 22],
+                            backgroundColor: '#4b6cb7'
+                        },
+                        {
+                            label: 'Projected Growth',
+                            data: [72, 58, 49, 45, 39, 25],
+                            backgroundColor: '#38a169'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Hiring Trends by Industry (%)'
+                        }
+                    }
+                }
+            });
+            
+            // Skill Demand Chart
+            const skillDemandCtx = document.getElementById('skillDemandChart').getContext('2d');
+            const skillDemandChart = new Chart(skillDemandCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Cloud Computing', 'Data Science', 'AI/ML', 'Cybersecurity', 'DevOps', 'UI/UX'],
+                    datasets: [{
+                        label: 'Demand Growth (%)',
+                        data: [35, 32, 28, 25, 22, 20],
+                        backgroundColor: '#4b6cb7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Skill Demand Projection (Next 12 Months)'
+                        }
+                    }
+                }
+            });
+            
+            // Placement Factors Chart
+            const placementFactorsCtx = document.getElementById('placementFactorsChart').getContext('2d');
+            const placementFactorsChart = new Chart(placementFactorsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Technical Skills', 'CGPA', 'Projects', 'Internships', 'Soft Skills'],
+                    datasets: [{
+                        data: [30, 25, 20, 15, 10],
+                        backgroundColor: [
+                            '#4b6cb7',
+                            '#38a169',
+                            '#dd6b20',
+                            '#e53e3e',
+                            '#805ad5'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Placement Probability Factors'
+                        }
+                    }
+                }
+            });
+            
+            // Performance Trend Chart
+            const performanceTrendCtx = document.getElementById('performanceTrendChart').getContext('2d');
+            const performanceTrendChart = new Chart(performanceTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [
+                        {
+                            label: 'Accuracy',
+                            data: [91.2, 92.5, 93.8, 94.3],
+                            borderColor: '#4b6cb7',
+                            backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Processing Speed (s)',
+                            data: [3.2, 2.8, 2.5, 2.3],
+                            borderColor: '#38a169',
+                            backgroundColor: 'rgba(56, 161, 105, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'AI Performance Trends (Last 30 Days)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Button actions for other success buttons
+        document.querySelectorAll('.btn-success:not(.download-report-btn)').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.textContent;
+                swal(`Action: ${action}`);
+            });
+        });
+    </script>
+</body>
+</html>

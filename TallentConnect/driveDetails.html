@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drive Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+      text-align: center;
+    }
+    .detail {
+      margin: 15px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    .detail strong {
+      color: #111;
+    }
+    .btn-apply {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #007bff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-apply:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Drive Details</h2>
+
+    <div class="detail"><strong>Company:</strong> Appticode Pvt Ltd</div>
+    <div class="detail"><strong>Location:</strong> Bhubaneswar, Odisha</div>
+    <div class="detail"><strong>Salary Range:</strong> ₹3.6 – ₹6 LPA</div>
+    <div class="detail"><strong>Interview Mode:</strong> Online (Zoom)</div>
+
+    <button class="btn-apply" onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <script>
+    function submitApplication() {
+      alert("✅ Your application has been submitted successfully!");
+      // You could also redirect to a dashboard page or save status in localStorage
+    }
+  </script>
+</body>
+</html>

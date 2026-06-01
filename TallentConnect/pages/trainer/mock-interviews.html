@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Mock Interviews</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+        
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        .filter-dropdown {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        /* View Options */
+        .view-options {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            padding: 5px;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+        
+        .view-option {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .view-option.active {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .interview-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .interview-item:last-child {
+            border-bottom: none;
+        }
+        
+        .interview-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .interview-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .interview-details i {
+            margin-right: 5px;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fefcbf;
+            color: #d69e2e;
+        }
+        
+        .status-scheduled {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .status-completed {
+            background: #c6f6d5;
+            color: #38a169;
+        }
+        
+        .status-cancelled {
+            background: #e2e8f0;
+            color: #718096;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+        
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+        
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+        
+        .btn-schedule {
+            background: #38a169;
+            color: white;
+        }
+        
+        .btn-schedule:hover {
+            background: #2f855a;
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-table tr:hover {
+            background: #f7fafc;
+        }
+        
+        .student-profile {
+            display: flex;
+            align-items: center;
+        }
+        
+        .student-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .student-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .student-info .name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .student-info .batch {
+            font-size: 12px;
+            color: #718096;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .table-actions .btn {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .pagination-btn {
+            padding: 8px 15px;
+            background: #e6eeff;
+            color: #4b6cb7;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+        }
+        
+        .pagination-info {
+            color: #718096;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Tabs for Interview Details */
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .detail-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .detail-tab.active {
+            border-bottom: 3px solid #4b6cb7;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .detail-content {
+            display: none;
+        }
+        
+        .detail-content.active {
+            display: block;
+        }
+        
+        /* Calendar View Styles */
+        .calendar-view {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .calendar-nav button {
+            background: #e6eeff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #4b6cb7;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .calendar-day-header {
+            background: #f8fafc;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 10px;
+            min-height: 120px;
+            position: relative;
+        }
+        
+        .calendar-day.other-month {
+            background: #f7fafc;
+            color: #a0aec0;
+        }
+        
+        .calendar-day-number {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .calendar-event {
+            background: #e6eeff;
+            border-left: 3px solid #4b6cb7;
+            padding: 5px 8px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .calendar-event.completed {
+            background: #c6f6d5;
+            border-left-color: #38a169;
+        }
+        
+        .calendar-event.cancelled {
+            background: #e2e8f0;
+            border-left-color: #718096;
+        }
+        
+        .list-view {
+            display: block;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                overflow-x: auto;
+            }
+            
+            .calendar-day {
+                min-height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>TalentConnect Trainer</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="User">
+            <span>Sarah Johnson</span>
+        </div>
+    </header>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/trainer/trainer-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/trainer/student-analytics.html"><i class="fas fa-user-graduate"></i> Student Analytics</a></li>
+                <li><a href="/pages/trainer/session-management.html"><i class="fas fa-calendar-alt"></i> Session Management</a></li>
+                <li><a href="/pages/trainer/assignments.html"><i class="fas fa-clipboard-check"></i> Assignments</a></li>
+                <li class="active"><a href="/pages//trainer/mock-interviews.html"><i class="fas fa-microphone"></i> Mock Interviews</a></li>
+                <li><a href="/pages/trainer/performance-tracking.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Payments</a></li>
+                <li><a href="#"><i class="fas fa-building"></i> Ask a Question</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/trainer/logout.html" ><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Mock Interviews View -->
+            <div id="interviewsView">
+                <div class="dashboard-header">
+                    <h1>Mock Interviews</h1>
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search interviews...">
+                        </div>
+                        <select class="filter-dropdown">
+                            <option>All Status</option>
+                            <option>Scheduled</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <button class="btn btn-schedule" id="scheduleInterviewBtn"><i class="fas fa-plus"></i> Schedule Interview</button>
+                    </div>
+                </div>
+                
+                <!-- View Options -->
+                <div class="view-options">
+                    <div class="view-option active" data-view="list">List View</div>
+                    <div class="view-option" data-view="calendar">Calendar View</div>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Interviews</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">This semester</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Avg. Performance</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">76%</div>
+                        <div class="stat-label">Average score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 76%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Scheduled</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Upcoming interviews</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Need Feedback</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Pending evaluation</div>
+                    </div>
+                </div>
+                
+                <!-- List View -->
+                <div class="list-view" id="listView">
+                    <!-- Interviews Table -->
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Date & Time</th>
+                                <th>Interview Type</th>
+                                <th>Performance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&1" alt="Student">
+                                        <div class="student-info">
+                                            <span class="name">Michael Chen</span>
+                                            <span class="batch">Batch A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Oct 26, 2023 | 10:30 AM</td>
+                                <td>Technical</td>
+                                <td>-</td>
+                                <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view view-interview" data-id="1">View</button>
+                                        <button class="btn btn-primary start-interview" data-id="1">Start</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&2" alt="Student">
+                                        <div class="student-info">
+                                            <span class="name">Emily Rodriguez</span>
+                                            <span class="batch">Batch B</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Oct 26, 2023 | 11:45 AM</td>
+                                <td>Behavioral</td>
+                                <td>-</td>
+                                <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view view-interview" data-id="2">View</button>
+                                        <button class="btn btn-primary start-interview" data-id="2">Start</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&3" alt="Student">
+                                        <div class="student-info">
+                                            <span class="name">David Wilson</span>
+                                            <span class="batch">Batch C</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Oct 25, 2023 | 2:00 PM</td>
+                                <td>Technical</td>
+                                <td>82%</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view view-interview" data-id="3">View</button>
+                                        <button class="btn btn-primary feedback-interview" data-id="3">Feedback</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=female&4" alt="Student">
+                                        <div class="student-info">
+                                            <span class="name">Sophia Martinez</span>
+                                            <span class="batch">Batch A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Oct 24, 2023 | 9:15 AM</td>
+                                <td>HR</td>
+                                <td>78%</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view view-interview" data-id="4">View</button>
+                                        <button class="btn btn-primary feedback-interview" data-id="4">Feedback</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-profile">
+                                        <img src="https://xsgames.co/randomusers/avatar.php?g=male&5" alt="Student">
+                                        <div class="student-info">
+                                            <span class="name">James Thompson</span>
+                                            <span class="batch">Batch B</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Oct 23, 2023 | 3:30 PM</td>
+                                <td>Technical</td>
+                                <td>65%</td>
+                                <td><span class="status-badge status-completed">Needs Improvement</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-view view-interview" data-id="5">View</button>
+                                        <button class="btn btn-primary reschedule-interview" data-id="5">Reschedule</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <span class="pagination-info">Page 1 of 4</span>
+                        <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <!-- Content Grid -->
+                    <div class="content-grid">
+                        <!-- Today's Interviews -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Today's Interviews</h3>
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Michael Chen - Technical
+                                    </div>
+                                    <div class="interview-details">
+                                        <span><i class="fas fa-clock"></i> 10:30 AM - 11:15 AM</span>
+                                        <span class="status-badge status-scheduled">Upcoming</span>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Emily Rodriguez - Behavioral
+                                    </div>
+                                    <div class="interview-details">
+                                        <span><i class="fas fa-clock"></i> 11:45 AM - 12:30 PM</span>
+                                        <span class="status-badge status-scheduled">Upcoming</span>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Olivia Parker - HR
+                                    </div>
+                                    <div class="interview-details">
+                                        <span><i class="fas fa-clock"></i> 2:00 PM - 2:45 PM</span>
+                                        <span class="status-badge status-scheduled">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-view" id="viewFullScheduleBtn">View Full Schedule</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Interview Performance -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Performance Trends</h3>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Technical Interviews
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>Average Score: 74%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 74%;"></div>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Behavioral Interviews
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>Average Score: 68%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%;"></div>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        HR Interviews
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>Average Score: 72%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 72%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary" id="generateReportBtn">Generate Report</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Feedback Needed -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Feedback Needed</h3>
+                                <i class="fas fa-comment-dots"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        David Wilson
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>Technical Interview | Oct 25</span>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        Sophia Martinez
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>HR Interview | Oct 24</span>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-title">
+                                        James Thompson
+                                    </div>
+                                    <div class="interview-details">
+                                        <span>Technical Interview | Oct 23</span>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary" id="provideFeedbackBtn">Provide Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calendar View -->
+                <div class="calendar-view" id="calendarView">
+                    <div class="calendar-header">
+                        <div class="calendar-nav">
+                            <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <h2 id="currentMonth">October 2023</h2>
+                            <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <button class="btn btn-schedule" id="scheduleInterviewBtnCalendar"><i class="fas fa-plus"></i> Schedule Interview</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Interview Modal -->
+    <div class="modal" id="scheduleInterviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Schedule Mock Interview</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="interviewForm">
+                <div class="form-group">
+                    <label for="interviewStudent">Student</label>
+                    <select id="interviewStudent" required>
+                        <option value="">Select a student</option>
+                        <option value="student1">Michael Chen - Batch A</option>
+                        <option value="student2">Emily Rodriguez - Batch B</option>
+                        <option value="student3">David Wilson - Batch C</option>
+                        <option value="student4">Sophia Martinez - Batch A</option>
+                        <option value="student5">James Thompson - Batch B</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interviewType">Interview Type</label>
+                    <select id="interviewType" required>
+                        <option value="">Select interview type</option>
+                        <option value="technical">Technical Interview</option>
+                        <option value="behavioral">Behavioral Interview</option>
+                        <option value="hr">HR Interview</option>
+                        <option value="mixed">Mixed (Technical + HR)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interviewDate">Date</label>
+                    <input type="date" id="interviewDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interviewTime">Time</label>
+                    <input type="time" id="interviewTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interviewDuration">Duration (minutes)</label>
+                    <input type="number" id="interviewDuration" min="30" step="15" value="45" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interviewer">Interviewer</label>
+                    <input type="text" id="interviewer" placeholder="Enter interviewer name">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelInterview">Cancel</button>
+                    <button type="submit" class="btn btn-schedule">Schedule Interview</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interview Detail Modal -->
+    <div class="modal" id="interviewDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Interview Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-tabs">
+                    <div class="detail-tab active" data-tab="overview">Overview</div>
+                    <div class="detail-tab" data-tab="feedback">Feedback</div>
+                    <div class="detail-tab" data-tab="recording">Recording</div>
+                </div>
+                
+                <div class="detail-content active" id="overview-tab">
+                    <h3 id="detail-interview-title">Technical Interview - Michael Chen</h3>
+                    
+                    <div class="form-group">
+                        <label>Date & Time</label>
+                        <p id="detail-date-time">October 26, 2023 at 10:30 AM</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <p id="detail-duration">45 minutes</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Interview Type</label>
+                        <p id="detail-type">Technical Interview</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Interviewer</label>
+                        <p id="detail-interviewer">John Smith (Tech Lead, ABC Company)</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Status</label>
+                        <p id="detail-status"><span class="status-badge status-scheduled">Scheduled</span></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Student Preparation</label>
+                        <p id="detail-preparation">Michael has completed the technical prep materials and submitted his resume.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-content" id="feedback-tab">
+                    <h3>Interview Feedback</h3>
+                    <div class="form-group">
+                        <label for="feedback-technical">Technical Skills (0-10)</label>
+                        <input type="number" id="feedback-technical" min="0" max="10" value="8">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-communication">Communication Skills (0-10)</label>
+                        <input type="number" id="feedback-communication" min="0" max="10" value="7">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-problemsolving">Problem Solving (0-10)</label>
+                        <input type="number" id="feedback-problemsolving" min="0" max="10" value="9">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-overall">Overall Score (0-100)</label>
+                        <input type="number" id="feedback-overall" min="0" max="100" value="82">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-notes">Additional Notes</label>
+                        <textarea id="feedback-notes">Michael demonstrated strong technical knowledge but needs to work on articulating his thought process more clearly.</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelFeedback">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="saveFeedback">Save Feedback</button>
+                    </div>
+                </div>
+                
+                <div class="detail-content" id="recording-tab">
+                    <h3>Interview Recording</h3>
+                    <div class="form-group">
+                        <p>If recorded, the interview video would be accessible here.</p>
+                        <div style="background: #f5f7fa; padding: 20px; border-radius: 8px; text-align: center; margin-top: 15px;">
+                            <i class="fas fa-video" style="font-size: 48px; color: #4b6cb7; margin-bottom: 15px;"></i>
+                            <p>Recording would appear here</p>
+                            <button class="btn btn-primary" style="margin-top: 10px;">Play Recording</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Interview Modal -->
+    <div class="modal" id="startInterviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Start Interview</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Interview Details</label>
+                    <p id="start-interview-details">Technical Interview with Michael Chen</p>
+                </div>
+                <div class="form-group">
+                    <label>Interview Link</label>
+                    <input type="text" value="https://meet.talentconnect.com/mock-interview-123" readonly>
+                    <button class="btn btn-view" style="margin-top: 10px;" id="copyLinkBtn">Copy Link</button>
+                </div>
+                <div class="form-group">
+                    <label>Interview Questions</label>
+                    <textarea readonly style="min-height: 150px;">
+1. Tell me about yourself and your experience.
+2. Explain the concept of object-oriented programming.
+3. How would you handle a situation where you disagree with your manager?
+4. Describe a challenging project you worked on and how you overcame obstacles.
+                    </textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelStartInterview">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmStartInterview">Start Interview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reschedule Interview Modal -->
+    <div class="modal" id="rescheduleInterviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Reschedule Interview</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="rescheduleForm">
+                <div class="form-group">
+                    <label for="rescheduleStudent">Student</label>
+                    <input type="text" id="rescheduleStudent" value="James Thompson" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rescheduleDate">New Date</label>
+                    <input type="date" id="rescheduleDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rescheduleTime">New Time</label>
+                    <input type="time" id="rescheduleTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rescheduleReason">Reason for Rescheduling</label>
+                    <textarea id="rescheduleReason" placeholder="Provide a reason for rescheduling..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelReschedule">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Reschedule Interview</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div class="modal" id="generateReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Generate Performance Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="reportPeriod">Report Period</label>
+                    <select id="reportPeriod" required>
+                        <option value="">Select period</option>
+                        <option value="last-week">Last Week</option>
+                        <option value="last-month">Last Month</option>
+                        <option value="last-quarter">Last Quarter</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="customRangeGroup" style="display: none;">
+                    <label for="customStartDate">Start Date</label>
+                    <input type="date" id="customStartDate">
+                    <label for="customEndDate" style="margin-top: 10px;">End Date</label>
+                    <input type="date" id="customEndDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reportType">Report Type</label>
+                    <select id="reportType" required>
+                        <option value="">Select type</option>
+                        <option value="performance">Performance Summary</option>
+                        <option value="detailed">Detailed Analysis</option>
+                        <option value="comparative">Comparative Analysis</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reportFormat">Format</label>
+                    <select id="reportFormat" required>
+                        <option value="pdf">PDF</option>
+                        <option value="excel">Excel</option>
+                        <option value="csv">CSV</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelReport">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock interview data
+        const interviews = [
+            {
+                id: 1,
+                student: "Michael Chen",
+                batch: "Batch A",
+                date: "2023-10-26",
+                time: "10:30",
+                type: "Technical",
+                status: "scheduled",
+                performance: null,
+                interviewer: "John Smith (Tech Lead, ABC Company)",
+                duration: 45,
+                preparation: "Michael has completed the technical prep materials and submitted his resume."
+            },
+            {
+                id: 2,
+                student: "Emily Rodriguez",
+                batch: "Batch B",
+                date: "2023-10-26",
+                time: "11:45",
+                type: "Behavioral",
+                status: "scheduled",
+                performance: null,
+                interviewer: "Sarah Johnson",
+                duration: 45,
+                preparation: "Emily has practiced behavioral questions and submitted her updated resume."
+            },
+            {
+                id: 3,
+                student: "David Wilson",
+                batch: "Batch C",
+                date: "2023-10-25",
+                time: "14:00",
+                type: "Technical",
+                status: "completed",
+                performance: 82,
+                interviewer: "Robert Davis (Senior Developer, XYZ Corp)",
+                duration: 60,
+                preparation: "David completed all technical assignments and mock tests."
+            },
+            {
+                id: 4,
+                student: "Sophia Martinez",
+                batch: "Batch A",
+                date: "2023-10-24",
+                time: "09:15",
+                type: "HR",
+                status: "completed",
+                performance: 78,
+                interviewer: "Lisa Brown (HR Manager, Tech Solutions)",
+                duration: 45,
+                preparation: "Sophia has prepared answers for common HR questions."
+            },
+            {
+                id: 5,
+                student: "James Thompson",
+                batch: "Batch B",
+                date: "2023-10-23",
+                time: "15:30",
+                type: "Technical",
+                status: "completed",
+                performance: 65,
+                interviewer: "John Smith (Tech Lead, ABC Company)",
+                duration: 60,
+                preparation: "James needs to improve his technical knowledge in certain areas."
+            }
+        ];
+
+        // Calendar functionality
+        let currentDate = new Date(2023, 9, 1); // October 2023
+
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day other-month';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'calendar-day-number';
+                dayNumber.textContent = i;
+                dayCell.appendChild(dayNumber);
+                
+                // Add interviews for this day
+                const dayInterviews = interviews.filter(interview => {
+                    const interviewDate = new Date(interview.date);
+                    return interviewDate.getDate() === i && 
+                           interviewDate.getMonth() === currentDate.getMonth() && 
+                           interviewDate.getFullYear() === currentDate.getFullYear();
+                });
+                
+                dayInterviews.forEach(interview => {
+                    const event = document.createElement('div');
+                    event.className = `calendar-event ${interview.status}`;
+                    event.textContent = `${interview.time} - ${interview.student}`;
+                    event.setAttribute('data-id', interview.id);
+                    event.addEventListener('click', () => openInterviewDetails(interview.id));
+                    dayCell.appendChild(event);
+                });
+                
+                calendarGrid.appendChild(dayCell);
+            }
+            
+            // Update current month display
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            document.getElementById('currentMonth').textContent = 
+                `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+        }
+
+        // Initialize calendar
+        generateCalendar();
+
+        // Calendar navigation
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar();
+        });
+
+        // Modal functionality
+        const scheduleInterviewBtn = document.getElementById('scheduleInterviewBtn');
+        const scheduleInterviewBtnCalendar = document.getElementById('scheduleInterviewBtnCalendar');
+        const scheduleInterviewModal = document.getElementById('scheduleInterviewModal');
+        const interviewDetailModal = document.getElementById('interviewDetailModal');
+        const startInterviewModal = document.getElementById('startInterviewModal');
+        const rescheduleInterviewModal = document.getElementById('rescheduleInterviewModal');
+        const generateReportModal = document.getElementById('generateReportModal');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const cancelInterviewBtn = document.getElementById('cancelInterview');
+        const interviewForm = document.getElementById('interviewForm');
+        const viewInterviewBtns = document.querySelectorAll('.view-interview');
+        const startInterviewBtns = document.querySelectorAll('.start-interview');
+        const feedbackInterviewBtns = document.querySelectorAll('.feedback-interview');
+        const rescheduleInterviewBtns = document.querySelectorAll('.reschedule-interview');
+        const viewFullScheduleBtn = document.getElementById('viewFullScheduleBtn');
+        const generateReportBtn = document.getElementById('generateReportBtn');
+        const provideFeedbackBtn = document.getElementById('provideFeedbackBtn');
+        
+        // Schedule Interview Modal
+        scheduleInterviewBtn.addEventListener('click', function() {
+            scheduleInterviewModal.style.display = 'flex';
+        });
+        
+        scheduleInterviewBtnCalendar.addEventListener('click', function() {
+            scheduleInterviewModal.style.display = 'flex';
+        });
+        
+        cancelInterviewBtn.addEventListener('click', function() {
+            scheduleInterviewModal.style.display = 'none';
+        });
+        
+        interviewForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            swal('Interview scheduled successfully!');
+            scheduleInterviewModal.style.display = 'none';
+        });
+        
+        // View Interview Details
+        function openInterviewDetails(interviewId) {
+            const interview = interviews.find(i => i.id === interviewId);
+            if (interview) {
+                document.getElementById('detail-interview-title').textContent = `${interview.type} Interview - ${interview.student}`;
+                document.getElementById('detail-date-time').textContent = `${formatDate(interview.date)} at ${interview.time}`;
+                document.getElementById('detail-duration').textContent = `${interview.duration} minutes`;
+                document.getElementById('detail-type').textContent = `${interview.type} Interview`;
+                document.getElementById('detail-interviewer').textContent = interview.interviewer;
+                document.getElementById('detail-status').innerHTML = `<span class="status-badge status-${interview.status}">${formatStatus(interview.status)}</span>`;
+                document.getElementById('detail-preparation').textContent = interview.preparation;
+                
+                // Reset tabs to overview
+                document.querySelectorAll('.detail-tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.detail-content').forEach(content => content.classList.remove('active'));
+                document.querySelector('.detail-tab[data-tab="overview"]').classList.add('active');
+                document.getElementById('overview-tab').classList.add('active');
+                
+                interviewDetailModal.style.display = 'flex';
+            }
+        }
+        
+        viewInterviewBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                const interviewId = parseInt(this.getAttribute('data-id'));
+                openInterviewDetails(interviewId);
+            });
+        });
+        
+        // Start Interview
+        startInterviewBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                const interviewId = parseInt(this.getAttribute('data-id'));
+                const interview = interviews.find(i => i.id === interviewId);
+                if (interview) {
+                    document.getElementById('start-interview-details').textContent = 
+                        `${interview.type} Interview with ${interview.student}`;
+                    startInterviewModal.style.display = 'flex';
+                }
+            });
+        });
+        
+        document.getElementById('copyLinkBtn').addEventListener('click', function() {
+            navigator.clipboard.writeText('https://meet.talentconnect.com/mock-interview-123')
+                .then(() => swal('Link copied to clipboard!'));
+        });
+        
+        document.getElementById('confirmStartInterview').addEventListener('click', function() {
+            swal('Interview started successfully!');
+            startInterviewModal.style.display = 'none';
+        });
+        
+        document.getElementById('cancelStartInterview').addEventListener('click', function() {
+            startInterviewModal.style.display = 'none';
+        });
+        
+        // Feedback
+        feedbackInterviewBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                const interviewId = parseInt(this.getAttribute('data-id'));
+                openInterviewDetails(interviewId);
+                
+                // Switch to feedback tab
+                document.querySelectorAll('.detail-tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.detail-content').forEach(content => content.classList.remove('active'));
+                document.querySelector('.detail-tab[data-tab="feedback"]').classList.add('active');
+                document.getElementById('feedback-tab').classList.add('active');
+            });
+        });
+        
+        document.getElementById('saveFeedback').addEventListener('click', function() {
+            swal('Feedback saved successfully!');
+            interviewDetailModal.style.display = 'none';
+        });
+        
+        document.getElementById('cancelFeedback').addEventListener('click', function() {
+            interviewDetailModal.style.display = 'none';
+        });
+        
+        // Reschedule
+        rescheduleInterviewBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                const interviewId = parseInt(this.getAttribute('data-id'));
+                const interview = interviews.find(i => i.id === interviewId);
+                if (interview) {
+                    document.getElementById('rescheduleStudent').value = interview.student;
+                    rescheduleInterviewModal.style.display = 'flex';
+                }
+            });
+        });
+        
+        document.getElementById('rescheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            swal('Interview rescheduled successfully!');
+            rescheduleInterviewModal.style.display = 'none';
+        });
+        
+        document.getElementById('cancelReschedule').addEventListener('click', function() {
+            rescheduleInterviewModal.style.display = 'none';
+        });
+        
+        // View Full Schedule
+        viewFullScheduleBtn.addEventListener('click', function() {
+            // Switch to calendar view
+            document.querySelectorAll('.view-option').forEach(option => option.classList.remove('active'));
+            document.querySelector('.view-option[data-view="calendar"]').classList.add('active');
+            document.getElementById('listView').style.display = 'none';
+            document.getElementById('calendarView').style.display = 'block';
+        });
+        
+        // Generate Report
+        generateReportBtn.addEventListener('click', function() {
+            generateReportModal.style.display = 'flex';
+        });
+        
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            swal('Report generated successfully!');
+            generateReportModal.style.display = 'none';
+        });
+        
+        document.getElementById('cancelReport').addEventListener('click', function() {
+            generateReportModal.style.display = 'none';
+        });
+        
+        // Provide Feedback
+        provideFeedbackBtn.addEventListener('click', function() {
+            swal('Redirecting to feedback page...');
+        });
+        
+        // Close modals
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+        
+        // Tab functionality within modals
+        const detailTabs = document.querySelectorAll('.detail-tab');
+        const detailContents = document.querySelectorAll('.detail-content');
+        
+        detailTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                const parentModal = this.closest('.modal');
+                
+                // Remove active class from all tabs and contents in this modal
+                const allTabs = parentModal.querySelectorAll('.detail-tab');
+                const allContents = parentModal.querySelectorAll('.detail-content');
+                
+                allTabs.forEach(t => t.classList.remove('active'));
+                allContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to current tab and content
+                this.classList.add('active');
+                parentModal.querySelector(`#${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Toggle between list and calendar views
+        const viewOptions = document.querySelectorAll('.view-option');
+        
+        viewOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const viewType = this.getAttribute('data-view');
+                const siblings = this.parentElement.querySelectorAll('.view-option');
+                siblings.forEach(sib => sib.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (viewType === 'calendar') {
+                    document.getElementById('listView').style.display = 'none';
+                    document.getElementById('calendarView').style.display = 'block';
+                } else {
+                    document.getElementById('listView').style.display = 'block';
+                    document.getElementById('calendarView').style.display = 'none';
+                }
+            });
+        });
+        
+        // Report period change
+        document.getElementById('reportPeriod').addEventListener('change', function() {
+            const customRangeGroup = document.getElementById('customRangeGroup');
+            if (this.value === 'custom') {
+                customRangeGroup.style.display = 'block';
+            } else {
+                customRangeGroup.style.display = 'none';
+            }
+        });
+        
+        // Helper functions
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+        
+        function formatStatus(status) {
+            return status.charAt(0).toUpperCase() + status.slice(1);
+        }
+        
+        // Initialize date pickers
+        flatpickr("#interviewDate", {
+            minDate: "today"
+        });
+        
+        flatpickr("#rescheduleDate", {
+            minDate: "today"
+        });
+        
+        flatpickr("#customStartDate");
+        flatpickr("#customEndDate");
+    </script>
+</body>
+</html>

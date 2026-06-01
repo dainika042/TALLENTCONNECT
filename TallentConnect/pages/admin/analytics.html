@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentConnect - Analytics Dashboard</title>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f4ff;
+        }
+
+        .sidebar-menu li.active {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-banner .btn {
+            background: white;
+            color: #4b6cb7;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b6cb7;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .student-item,
+        .registration-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-item:last-child,
+        .registration-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .student-details {
+            color: #718096;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-details i {
+            margin-right: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-view {
+            background: #e6eeff;
+            color: #4b6cb7;
+        }
+
+        .btn-view:hover {
+            background: #d4e1ff;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a559d;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ed8c00;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .badge-warning {
+            background: #fff8e1;
+            color: #ffa000;
+        }
+
+        .badge-danger {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        /* Analytics Specific Styles */
+        .chart-container {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            margin: 15px 0;
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            height: 200px;
+            padding: 0 10px;
+            gap: 15px;
+            justify-content: space-around;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: #e2e8f0;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            max-width: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .chart-bar:hover {
+            background: #4b6cb7;
+        }
+
+        .chart-bar-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .chart-label {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            color: #718096;
+        }
+
+        .pie-chart {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#4b6cb7 0% 30%,
+                    #4caf50 30% 55%,
+                    #ff9800 55% 75%,
+                    #f44336 75% 90%,
+                    #9c27b0 90% 100%);
+            margin: 0 auto;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            font-weight: 600;
+            color: #718096;
+        }
+
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4b6cb7;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu li {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-banner .btn {
+                margin-top: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-user-cog"></i>
+            <span>TalentConnect Admin</span>
+        </div>
+        <div class="user-info">
+            <img src="https://xsgames.co/randomusers/avatar.php?g=male" alt="User">
+            <span>Admin User</span>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pages/admin/student-management.html"><i class="fas fa-users"></i> Student Management</a>
+                </li>
+                <li><a href="/pages/admin/company-management.html"><i class="fas fa-building"></i> Company
+                        Management</a></li>
+                <li class="active"><a href="/pages/admin/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                </li>
+                <li><a href="/pages/admin/reports-n-trends.html"><i class="fas fa-chart-bar"></i> Reports & Trends</a>
+                </li>
+                <li><a href="/pages/admin/admin-controls.html"><i class="fas fa-cogs"></i> Admin Controls</a></li>
+                <li><a href="/pages/admin/drive-scheduling.html"><i class="fas fa-calendar-alt"></i> Drive
+                        Scheduling</a></li>
+                <li><a href="/pages/admin/Security-n-Fraud-Prevention.html"><i class="fas fa-shield-alt"></i> Security &
+                        Fraud Prevention</a></li>
+                <li><a href="/pages/admin/ai-enhancements.html"><i class="fas fa-robot"></i> AI Powered Enhancements</a>
+                </li>
+                <li><a href="/pages/admin/support-n-helpdesk.html"><i class="fas fa-headset"></i> Support & Helpdesk</a>
+                </li>
+                <li><a href="/pages/admin/future-proof-features.html"><i class="fas fa-rocket"></i> Future-Proof
+                        Features</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="/pages/admin/logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1>Analytics Dashboard</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="exportReportBtn"><i class="fas fa-download"></i> Export
+                        Report</button>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Platform Analytics Overview</h2>
+                    <p>Track student engagement, application rates, and platform performance metrics.</p>
+                </div>
+                <button class="btn" id="generateCustomReportBtn">Generate Custom Report</button>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <select class="filter-select" id="timeFilter">
+                    <option>Last 7 Days</option>
+                    <option>Last 30 Days</option>
+                    <option>Last 90 Days</option>
+                    <option>Last Year</option>
+                    <option>Custom Range</option>
+                </select>
+
+                <select class="filter-select" id="departmentFilter">
+                    <option>All Departments</option>
+                    <option>Computer Science</option>
+                    <option>Electrical Engineering</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                </select>
+
+                <select class="filter-select" id="yearFilter">
+                    <option>All Years</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Students</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1,248</div>
+                    <div class="stat-label">+12% from last month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Applications</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3,472</div>
+                    <div class="stat-label">+23% from last month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Placement Rate</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">68%</div>
+                    <div class="stat-label">+5% from last year</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg. Profile Score</h3>
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">76%</div>
+                    <div class="stat-label">+8% from last quarter</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 76%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Student Growth Chart -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Student Growth</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <div class="chart">
+                                <div class="chart-bar" style="height: 40%;">
+                                    <span class="chart-bar-value">124</span>
+                                </div>
+                                <div class="chart-bar" style="height: 55%;">
+                                    <span class="chart-bar-value">172</span>
+                                </div>
+                                <div class="chart-bar" style="height: 70%;">
+                                    <span class="chart-bar-value">218</span>
+                                </div>
+                                <div class="chart-bar" style="height: 85%;">
+                                    <span class="chart-bar-value">263</span>
+                                </div>
+                                <div class="chart-bar" style="height: 65%;">
+                                    <span class="chart-bar-value">202</span>
+                                </div>
+                                <div class="chart-bar" style="height: 90%;">
+                                    <span class="chart-bar-value">278</span>
+                                </div>
+                            </div>
+                            <div class="chart-labels" style="display: flex; justify-content: space-around;">
+                                <div class="chart-label">Jan</div>
+                                <div class="chart-label">Feb</div>
+                                <div class="chart-label">Mar</div>
+                                <div class="chart-label">Apr</div>
+                                <div class="chart-label">May</div>
+                                <div class="chart-label">Jun</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewDetailedReportBtn">View Detailed Report</button>
+                    </div>
+                </div>
+
+                <!-- Application Status Distribution -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Application Status</h3>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="pie-chart"></div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #4b6cb7;"></div>
+                                <span>Applied (30%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #4caf50;"></div>
+                                <span>Shortlisted (25%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ff9800;"></div>
+                                <span>Interview (20%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f44336;"></div>
+                                <span>Rejected (15%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #9c27b0;"></div>
+                                <span>Offered (10%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewBreakdownBtn">View Breakdown</button>
+                    </div>
+                </div>
+
+                <!-- Department-wise Performance -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Department Performance</h3>
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <div class="chart" style="height: 180px;">
+                                <div class="chart-bar" style="height: 85%;">
+                                    <span class="chart-bar-value">85%</span>
+                                    <div class="chart-label">CS</div>
+                                </div>
+                                <div class="chart-bar" style="height: 70%;">
+                                    <span class="chart-bar-value">70%</span>
+                                    <div class="chart-label">IT</div>
+                                </div>
+                                <div class="chart-bar" style="height: 65%;">
+                                    <span class="chart-bar-value">65%</span>
+                                    <div class="chart-label">EC</div>
+                                </div>
+                                <div class="chart-bar" style="height: 60%;">
+                                    <span class="chart-bar-value">60%</span>
+                                    <div class="chart-label">ME</div>
+                                </div>
+                                <div class="chart-bar" style="height: 55%;">
+                                    <span class="chart-bar-value">55%</span>
+                                    <div class="chart-label">CE</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="compareDepartmentsBtn">Compare Departments</button>
+                    </div>
+                </div>
+
+                <!-- Top Companies -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Top Hiring Companies</h3>
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Hires</th>
+                                    <th>Conversion</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tech Solutions Inc.</td>
+                                    <td>42</td>
+                                    <td>68%</td>
+                                </tr>
+                                <tr>
+                                    <td>DataWorks</td>
+                                    <td>37</td>
+                                    <td>72%</td>
+                                </tr>
+                                <tr>
+                                    <td>Cloud Innovations</td>
+                                    <td>31</td>
+                                    <td>65%</td>
+                                </tr>
+                                <tr>
+                                    <td>WebTech Solutions</td>
+                                    <td>28</td>
+                                    <td>61%</td>
+                                </tr>
+                                <tr>
+                                    <td>Analytics Pro</td>
+                                    <td>25</td>
+                                    <td>59%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewAllCompaniesBtn">View All Companies</button>
+                    </div>
+                </div>
+
+                <!-- Skill Demand -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>In-Demand Skills</h3>
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <div class="chart" style="height: 180px; align-items: flex-end; gap: 10px;">
+                                <div class="chart-bar" style="height: 95%; width: 40px;">
+                                    <span class="chart-bar-value">95%</span>
+                                    <div class="chart-label">JavaScript</div>
+                                </div>
+                                <div class="chart-bar" style="height: 85%; width: 40px;">
+                                    <span class="chart-bar-value">85%</span>
+                                    <div class="chart-label">Python</div>
+                                </div>
+                                <div class="chart-bar" style="height: 80%; width: 40px;">
+                                    <span class="chart-bar-value">80%</span>
+                                    <div class="chart-label">React</div>
+                                </div>
+                                <div class="chart-bar" style="height: 75%; width: 40px;">
+                                    <span class="chart-bar-value">75%</span>
+                                    <div class="chart-label">SQL</div>
+                                </div>
+                                <div class="chart-bar" style="height: 70%; width: 40px;">
+                                    <span class="chart-bar-value">70%</span>
+                                    <div class="chart-label">AWS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" id="updateCurriculumBtn">Update Curriculum</button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Recent Platform Activity</h3>
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Activity</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Today</td>
+                                    <td>Profile Updates</td>
+                                    <td>142</td>
+                                </tr>
+                                <tr>
+                                    <td>Today</td>
+                                    <td>Applications Submitted</td>
+                                    <td>87</td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>New Registrations</td>
+                                    <td>32</td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>Mock Interviews</td>
+                                    <td>18</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Week</td>
+                                    <td>Resume Downloads</td>
+                                    <td>256</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-view" id="viewFullLogBtn">View Full Log</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Export Report Modal -->
+    <div class="modal" id="exportReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Analytics Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="exportReportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select class="form-control" id="reportType" required>
+                            <option value="">Select Report Type</option>
+                            <option value="comprehensive">Comprehensive Analytics</option>
+                            <option value="student-growth">Student Growth</option>
+                            <option value="application-status">Application Status</option>
+                            <option value="department-performance">Department Performance</option>
+                            <option value="skill-demand">Skill Demand Analysis</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" class="form-control" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" class="form-control" id="endDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="format">Export Format</label>
+                        <select class="form-control" id="format" required>
+                            <option value="pdf">PDF</option>
+                            <option value="excel">Excel</option>
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="includeCharts">Include Charts</label>
+                        <input type="checkbox" id="includeCharts" checked>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="exportSubmitBtn">Export Report</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Report Modal -->
+    <div class="modal" id="customReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Generate Custom Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="customReportForm">
+                    <div class="form-group">
+                        <label for="reportName">Report Name</label>
+                        <input type="text" class="form-control" id="reportName" placeholder="Enter report name"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="metrics">Select Metrics</label>
+                        <div>
+                            <input type="checkbox" id="studentMetrics" checked>
+                            <label for="studentMetrics">Student Metrics</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="applicationMetrics" checked>
+                            <label for="applicationMetrics">Application Metrics</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="placementMetrics">
+                            <label for="placementMetrics">Placement Metrics</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="companyMetrics">
+                            <label for="companyMetrics">Company Metrics</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="skillMetrics">
+                            <label for="skillMetrics">Skill Metrics</label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customStartDate">Start Date</label>
+                            <input type="date" class="form-control" id="customStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customEndDate">End Date</label>
+                            <input type="date" class="form-control" id="customEndDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="visualizationType">Visualization Type</label>
+                        <select class="form-control" id="visualizationType">
+                            <option value="charts">Charts & Graphs</option>
+                            <option value="tables">Data Tables</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <!-- <button class="btn btn-primary" id="generateCustomReportBtn">Generate Report</button>
+                <button class="btn btn-view close-modal">Cancel</button> -->
+                <button class="btn btn-primary" id="submitCustomReportBtn">Generate Report</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Curriculum Modal -->
+    <div class="modal" id="updateCurriculumModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Curriculum Based on Skill Demand</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="updateCurriculumForm">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select class="form-control" id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="it">Information Technology</option>
+                            <option value="ec">Electronics & Communication</option>
+                            <option value="me">Mechanical Engineering</option>
+                            <option value="ce">Civil Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skillFocus">Skill Focus Areas</label>
+                        <select class="form-control" id="skillFocus" multiple required>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="react">React</option>
+                            <option value="sql">SQL</option>
+                            <option value="aws">AWS</option>
+                            <option value="ml">Machine Learning</option>
+                            <option value="devops">DevOps</option>
+                            <option value="cybersecurity">Cybersecurity</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple options</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="curriculumChanges">Proposed Curriculum Changes</label>
+                        <textarea class="form-control" id="curriculumChanges"
+                            placeholder="Describe the proposed curriculum changes..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="implementationTimeline">Implementation Timeline</label>
+                        <input type="text" class="form-control" id="implementationTimeline"
+                            placeholder="e.g., Next semester, 6 months" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="submitCurriculumBtn">Submit Proposal</button>
+                <button class="btn btn-view close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+
+        // Open modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        // Close modal functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Event listeners for opening modals
+        document.getElementById('exportReportBtn').addEventListener('click', () => openModal('exportReportModal'));
+        document.getElementById('generateCustomReportBtn').addEventListener('click', () => openModal('customReportModal'));
+        document.getElementById('updateCurriculumBtn').addEventListener('click', () => openModal('updateCurriculumModal'));
+        document.getElementById('viewDetailedReportBtn').addEventListener('click', () => swal('Detailed Report', 'Opening detailed student growth report...', 'info'));
+        document.getElementById('viewBreakdownBtn').addEventListener('click', () => swal('Breakdown View', 'Opening application status breakdown...', 'info'));
+        document.getElementById('compareDepartmentsBtn').addEventListener('click', () => swal('Department Comparison', 'Opening department comparison view...', 'info'));
+        document.getElementById('viewAllCompaniesBtn').addEventListener('click', () => swal('All Companies', 'Opening complete company listing...', 'info'));
+        document.getElementById('viewFullLogBtn').addEventListener('click', () => swal('Activity Log', 'Opening full activity log...', 'info'));
+
+        // Close modals when clicking close button or outside modal
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+            });
+        });
+
+        modals.forEach(modal => {
+            modal.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Form submission handlers
+        document.getElementById('exportSubmitBtn').addEventListener('click', function () {
+            const reportType = document.getElementById('reportType').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const format = document.getElementById('format').value;
+            const includeCharts = document.getElementById('includeCharts').checked;
+
+            if (!reportType || !startDate || !endDate) {
+                swal('Error', 'Please fill in all required fields', 'error');
+                return;
+            }
+
+            swal('Success', `Exporting ${reportType} report for ${startDate} to ${endDate} in ${format} format${includeCharts ? ' with charts' : ''}`, 'success');
+            closeModal('exportReportModal');
+        });
+        // Event listener for submitting the form (this is the fixed version)
+        document.getElementById('submitCustomReportBtn').addEventListener('click', function () {
+            const reportName = document.getElementById('reportName').value;
+            const startDate = document.getElementById('customStartDate').value;
+            const endDate = document.getElementById('customEndDate').value;
+
+            if (!reportName || !startDate || !endDate) {
+                swal('Error', 'Please fill in all required fields', 'error');
+                return;
+            }
+
+            swal('Success', `Generating custom report "${reportName}" for ${startDate} to ${endDate}`, 'success');
+            closeModal('customReportModal');
+        });
+
+        // document.getElementById('generateCustomReportBtn').addEventListener('click', function () {
+        //     const reportName = document.getElementById('reportName').value;
+        //     const startDate = document.getElementById('customStartDate').value;
+        //     const endDate = document.getElementById('customEndDate').value;
+
+        //     if (!reportName || !startDate || !endDate) {
+        //         swal('Error', 'Please fill in all required fields', 'error');
+        //         return;
+        //     }
+
+        //     swal('Success', `Generating custom report "${reportName}" for ${startDate} to ${endDate}`, 'success');
+        //     closeModal('customReportModal');
+        // });
+
+        document.getElementById('submitCurriculumBtn').addEventListener('click', function () {
+            const department = document.getElementById('department').value;
+            const skillFocus = document.getElementById('skillFocus').value;
+            const curriculumChanges = document.getElementById('curriculumChanges').value;
+            const timeline = document.getElementById('implementationTimeline').value;
+
+            if (!department || !skillFocus || !curriculumChanges || !timeline) {
+                swal('Error', 'Please fill in all required fields', 'error');
+                return;
+            }
+
+            swal('Success', `Curriculum update proposal submitted for ${department} department`, 'success');
+            closeModal('updateCurriculumModal');
+        });
+
+        // Filter functionality
+        document.getElementById('timeFilter').addEventListener('change', function () {
+            const selectedValue = this.value;
+            if (selectedValue === 'Custom Range') {
+                swal('Custom Date Range', 'Opening date range selector...', 'info');
+            }
+        });
+
+        // Chart bar hover effect
+        document.querySelectorAll('.chart-bar').forEach(bar => {
+            bar.addEventListener('mouseover', function () {
+                this.style.backgroundColor = '#4b6cb7';
+            });
+
+            bar.addEventListener('mouseout', function () {
+                this.style.backgroundColor = '#e2e8f0';
+            });
+        });
+
+        // Set default dates in forms
+        const today = new Date();
+        const lastWeek = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+        document.getElementById('startDate').valueAsDate = lastWeek;
+        document.getElementById('endDate').valueAsDate = today;
+        document.getElementById('customStartDate').valueAsDate = lastWeek;
+        document.getElementById('customEndDate').valueAsDate = today;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TalentConnect — Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #fff;
+            --muted: #6b7280;
+            --accent: #4b6cb7;
+            --success: #0ca678
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Segoe UI, Helvetica, Arial;
+            background: var(--bg);
+            color: #111
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--accent), #182848);
+            color: #fff;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+            border: 1px solid #e6eef8
+        }
+
+        .profile-card {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .avatar {
+            width: 74px;
+            height: 74px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--accent)
+        }
+
+        .profile-meta h2 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .btn.ghost {
+            background: #fff;
+            border: 1px solid #e6eef8
+        }
+
+        /* Left Column */
+        .left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .quick-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .quick-item:hover {
+            background: #f0f6ff
+        }
+
+        /* Right Column */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+        .small-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        /* Drives list */
+        .drive-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: #fbfcff;
+            border: 1px solid #eef6ff
+        }
+
+        .tag {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .tag.up {
+            background: #e6fff4;
+            color: var(--success)
+        }
+
+        .tag.open {
+            background: #e6eeff;
+            color: var(--accent)
+        }
+
+        /* Skills bar */
+        .skill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .bar {
+            background: #f1f5f9;
+            height: 9px;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .bar>span {
+            display: block;
+            height: 100%;
+            background: var(--accent)
+        }
+
+        /* Jobs list */
+        .job-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #eef6ff
+        }
+
+        /* Roadmap / Projects */
+        .roadmap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .project-card {
+            padding: 12px;
+            border-radius: 10px;
+            background: #f8fcff;
+            border-left: 4px solid var(--accent)
+        }
+
+        /* Right large column sections*/
+        .full-width {
+            grid-column: 1 / -1
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .modal.show {
+            display: flex
+        }
+
+        .modal .dialog {
+            width: 100%;
+            max-width: 720px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px
+        }
+
+        /* Interview Qs */
+        .iq-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .iq-tab {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #eef6ff;
+            cursor: pointer
+        }
+
+        .iq-tab.active {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .iq-list {
+            margin-top: 12px
+        }
+
+        .iq-item {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eef6ff;
+            margin-bottom: 8px
+        }
+
+        @media(max-width:980px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-graduation-cap"></i> TalentConnect</div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <button class="btn ghost" id="btnMock">Request Mock Interview</button>
+            <button class="btn primary" id="btnConsult">Career Consultation</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- LEFT COLUMN -->
+        <div class="left">
+            <div class="card profile-card">
+                <img class="avatar" id="stuAvatar" src="https://xsgames.co/randomusers/avatar.php?g=female"
+                    alt="avatar">
+                <div class="profile-meta">
+                    <h2 id="stuName">Sarah Johnson</h2>
+                    <div class="muted" id="stuCourse">B.Tech - Computer Science (2023)</div>
+                    <div style="margin-top:8px"><button class="btn ghost" id="editProfileBtn"><i
+                                class="fas fa-edit"></i> Edit Profile</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title"><strong>Upcoming Drives</strong><a class="muted" href="#"
+                        id="viewAllDrives">View all</a></div>
+                <div class="small-list" id="leftUpcoming"></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title"><strong>Demanding Skills</strong><a class="muted" href="#"
+                        id="goToSkills">See all</a></div>
+                <div class="small-list" id="leftSkills"></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title"><strong>Location Based Jobs</strong><span class="muted">Nearby</span></div>
+                <div class="small-list" id="leftJobs"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+            <div class="grid">
+                <div class="card">
+                    <div class="section-title"><strong>Current Drives</strong><span class="muted">Applied /
+                            Eligible</span></div>
+                    <div id="currentDrives" class="small-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title"><strong>Trending Projects</strong><a class="muted" href="#"
+                            id="viewProjects">Explore</a></div>
+                    <div id="projects" class="small-list"></div>
+                </div>
+
+                <div class="card full-width">
+                    <div class="section-title"><strong>Career Roadmaps</strong><span class="muted">Choose a track</span>
+                    </div>
+                    <div class="roadmap" id="roadmaps"></div>
+                </div>
+
+                <div class="card full-width">
+                    <div class="section-title"><strong>Interview Questions</strong><span class="muted">Select
+                            language</span></div>
+                    <div class="iq-tabs" id="iqTabs"></div>
+                    <div class="iq-list" id="iqList"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mock Interview Modal -->
+    <div class="modal" id="modalMock">
+        <div class="dialog">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h3 style="margin:0">Request Mock Interview</h3>
+                <button class="btn ghost" data-close="modalMock">Close</button>
+            </div>
+            <form id="formMock">
+                <div style="display:grid;grid-template-columns:1fr 200px;gap:12px">
+                    <div>
+                        <label class="muted">Select Role</label>
+                        <select name="role" class="input"
+                            style="padding:10px;border-radius:8px;border:1px solid #e6eef8">
+                            <option>Frontend Engineer</option>
+                            <option>Backend Engineer</option>
+                            <option>Data Scientist</option>
+                            <option>DevOps</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="muted">Preferred Date</label>
+                        <input type="date" name="date" class="input"
+                            style="padding:10px;border-radius:8px;border:1px solid #e6eef8" required>
+                    </div>
+                </div>
+                <div style="margin-top:10px">
+                    <label class="muted">Notes for interviewer</label>
+                    <textarea name="notes"
+                        style="width:100%;min-height:100px;padding:10px;border-radius:8px;border:1px solid #e6eef8"></textarea>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+                    <button class="btn ghost" type="button" data-close="modalMock">Cancel</button>
+                    <button class="btn primary" type="submit">Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Consultation Modal -->
+    <div class="modal" id="modalConsult">
+        <div class="dialog">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h3 style="margin:0">Career Consultation</h3>
+                <button class="btn ghost" data-close="modalConsult">Close</button>
+            </div>
+            <form id="formConsult">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label class="muted">Consultation Type</label>
+                        <select name="type" class="input"
+                            style="padding:10px;border-radius:8px;border:1px solid #e6eef8">
+                            <option>Resume Review</option>
+                            <option>Interview Prep</option>
+                            <option>Career Strategy</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="muted">Preferred Date</label>
+                        <input type="date" name="date" class="input"
+                            style="padding:10px;border-radius:8px;border:1px solid #e6eef8" required>
+                    </div>
+                </div>
+                <div style="margin-top:10px">
+                    <label class="muted">Brief</label>
+                    <textarea name="brief"
+                        style="width:100%;min-height:100px;padding:10px;border-radius:8px;border:1px solid #e6eef8"></textarea>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+                    <button class="btn ghost" type="button" data-close="modalConsult">Cancel</button>
+                    <button class="btn primary" type="submit">Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple demo data & helpers
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const db = {
+            get: (k) => JSON.parse(localStorage.getItem(k) || 'null'),
+            set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+            init: () => {
+                if (!db.get('student')) db.set('student', { name: 'Sarah Johnson', course: 'B.Tech - Computer Science (2023)', avatar: 'https://xsgames.co/randomusers/avatar.php?g=female' });
+                if (!db.get('drives')) db.set('drives', [
+                    { id: 1, company: 'Appticode', role: 'Frontend Engineer', date: '2025-09-12', location: 'Bhubaneswar', status: 'upcoming', salary: '3.6-5 LPA', mode: 'Online' },
+                    { id: 2, company: 'Innotech', role: 'Data Scientist', date: '2025-08-30', location: 'Bengaluru', status: 'open', salary: '6-10 LPA', mode: 'Onsite' },
+                    { id: 3, company: 'BlueRocket', role: 'QA Engineer', date: '2025-08-28', location: 'Hyderabad', status: 'closed', salary: '2.5-3.5 LPA', mode: 'Online' }
+                ]);
+                if (!db.get('skills')) db.set('skills', [{ name: 'React', demand: 92 }, { name: 'Python', demand: 90 }, { name: 'Node.js', demand: 86 }, { name: 'AWS', demand: 74 }]);
+                if (!db.get('jobs')) db.set('jobs', [
+                    { id: 1, title: 'Frontend Intern', company: 'StartupX', loc: 'Bhubaneswar', salary: '₹15k/mo' }, { id: 2, title: 'Backend Intern', company: 'Cloudy', loc: 'Bengaluru', salary: '₹20k/mo' }
+                ]);
+                if (!db.get('projects')) db.set('projects', [
+                    { id: 1, title: 'E-Commerce Dashboard', desc: 'Analytics & inventory dashboard using React + Node' },
+                    { id: 2, title: 'AI Tutor', desc: 'Adaptive learning platform with NLP-based suggestions' }
+                ]);
+                if (!db.get('roadmaps')) db.set('roadmaps', [
+                    { id: 'frontend', title: 'Frontend Engineer', steps: ['HTML/CSS', 'JavaScript', 'React', 'Testing & Performance', 'Build Portfolio'] },
+                    { id: 'ds', title: 'Data Scientist', steps: ['Python', 'Statistics', 'Machine Learning', 'Deep Learning', 'Projects'] }
+                ]);
+                if (!db.get('iq')) db.set('iq', {
+                    'JavaScript': ['Explain event loop.', 'What is closure?', 'Implement debounce.'],
+                    'Java': ['Explain OOP principles.', 'What is JVM?', 'Difference between abstract class and interface.'],
+                    'Python': ['Explain list vs tuple.', 'What is GIL?', 'Decorators usage.'],
+                    'C++': ['Explain pointers vs references.', 'What is RAII?', 'Templates basics.']
+                });
+            }
+        };
+        db.init();
+
+        // Render functions
+        function renderProfile() { const s = db.get('student'); $('#stuName').textContent = s.name; $('#stuCourse').textContent = s.course; $('#stuAvatar').src = s.avatar; }
+
+        function renderLeftUpcoming() { const list = db.get('drives').filter(d => d.status === 'upcoming').slice(0, 3); const wrap = $('#leftUpcoming'); wrap.innerHTML = ''; list.forEach(d => { const el = document.createElement('div'); el.className = 'drive-item'; el.innerHTML = `<div><strong>${d.company}</strong><div class="muted">${d.role} • ${d.date}</div></div><div><span class="tag up">Upcoming</span></div>`; wrap.appendChild(el); }); }
+
+        function renderLeftSkills() { const skills = db.get('skills').slice(0, 4); const wrap = $('#leftSkills'); wrap.innerHTML = ''; skills.forEach(s => { const el = document.createElement('div'); el.style.display = 'flex'; el.style.justifyContent = 'space-between'; el.style.alignItems = 'center'; el.innerHTML = `<div style="font-weight:700">${s.name}</div><div style="width:120px"><div class="bar"><span style="width:${s.demand}%"></span></div></div>`; wrap.appendChild(el); }); }
+
+        function renderLeftJobs() { const jobs = db.get('jobs').slice(0, 3); const wrap = $('#leftJobs'); wrap.innerHTML = ''; jobs.forEach(j => { const el = document.createElement('div'); el.className = 'job-item'; el.innerHTML = `<div style="font-weight:700">${j.title} • ${j.company}</div><div class="muted">${j.loc} • ${j.salary}</div>`; wrap.appendChild(el); }); }
+
+        function renderCurrentDrives() {
+            const drives = db.get('drives'); const wrap = $('#currentDrives'); wrap.innerHTML = ''; drives.forEach(d => { const el = document.createElement('div'); el.className = 'drive-item'; el.innerHTML = `<div><strong>${d.company}</strong><div class="muted">${d.role} • ${d.location}</div></div><div style="display:flex;gap:8px"><button class="btn ghost" data-view-drive="${d.id}">View</button><button class="btn" data-apply="${d.id}">Apply</button></div>`; wrap.appendChild(el); });
+            // attach events
+            $$('[data-apply]').forEach(btn => btn.addEventListener('click', () => { const id = +btn.dataset.apply; applyToDrive(id); }));
+            $$('[data-view-drive]').forEach(btn => btn.addEventListener('click', () => { const id = +btn.dataset.viewDrive; openDriveDetails(id); }));
+        }
+
+        function renderProjects() { const projects = db.get('projects'); const wrap = $('#projects'); wrap.innerHTML = ''; projects.forEach(p => { const el = document.createElement('div'); el.className = 'project-card'; el.innerHTML = `<div style="font-weight:800">${p.title}</div><div class="muted">${p.desc}</div><div style="margin-top:8px"><button class="btn ghost">Add to Portfolio</button></div>`; wrap.appendChild(el); }); }
+
+        function renderRoadmaps() { const r = db.get('roadmaps'); const wrap = $('#roadmaps'); wrap.innerHTML = ''; r.forEach(rm => { const el = document.createElement('div'); el.style.borderLeft = '4px solid #eef6ff'; el.style.padding = '10px'; el.style.borderRadius = '8px'; el.innerHTML = `<div style="font-weight:800">${rm.title}</div><div class="muted">${rm.steps.join(' → ')}</div>`; wrap.appendChild(el); }); }
+
+        function renderIQ() { const iq = db.get('iq'); const tabs = $('#iqTabs'); const list = $('#iqList'); tabs.innerHTML = ''; list.innerHTML = ''; Object.keys(iq).forEach((lang, idx) => { const t = document.createElement('button'); t.className = 'iq-tab ' + (idx === 0 ? 'active' : ''); t.textContent = lang; t.dataset.lang = lang; t.addEventListener('click', () => { $$('.iq-tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); renderIQList(lang); }); tabs.appendChild(t); if (idx === 0) renderIQList(lang); }); }
+        function renderIQList(lang) { const iq = db.get('iq'); const list = $('#iqList'); list.innerHTML = ''; (iq[lang] || []).forEach(q => { const el = document.createElement('div'); el.className = 'iq-item'; el.innerHTML = `<div style="font-weight:700">${q}</div><div class="muted">Suggested answer: <em>Provide concise explanation, show sample code if needed.</em></div>`; list.appendChild(el); }); }
+
+        // Actions
+        function applyToDrive(id) {
+            const drive = (db.get('drives') || []).find(d => d.id === id); if (!drive) return alert('Drive not found'); // save application record
+            const apps = db.get('applications') || []; if (apps.some(a => a.driveId === id)) return alert('Already applied'); apps.push({ driveId: id, company: drive.company, role: drive.role, date: new Date().toISOString() }); db.set('applications', apps); alert('Applied to ' + drive.company + ' for ' + drive.role);
+        }
+
+        function openDriveDetails(id) {
+            const drive = (db.get('drives') || []).find(d => d.id === id); if (!drive) return alert('Not found'); // open details in a new tab/window with query param
+            const params = new URLSearchParams(drive).toString(); const url = 'drive-details.html?' + params; window.open(url, '_blank');
+        }
+
+        // Modals
+        $$('[data-close]').forEach(b => b.addEventListener('click', () => { document.getElementById(b.dataset.close).classList.remove('show'); }));
+        $('#btnMock').addEventListener('click', () => document.getElementById('modalMock').classList.add('show'));
+        $('#btnConsult').addEventListener('click', () => document.getElementById('modalConsult').classList.add('show'));
+
+        $('#formMock').addEventListener('submit', (e) => { e.preventDefault(); const fd = new FormData(e.target); const req = { id: Date.now(), role: fd.get('role'), date: fd.get('date'), notes: fd.get('notes') }; const reqs = db.get('mockRequests') || []; reqs.push(req); db.set('mockRequests', reqs); alert('Mock interview requested'); document.getElementById('modalMock').classList.remove('show'); e.target.reset(); });
+
+        $('#formConsult').addEventListener('submit', (e) => { e.preventDefault(); const fd = new FormData(e.target); const req = { id: Date.now(), type: fd.get('type'), date: fd.get('date'), brief: fd.get('brief') }; const cs = db.get('consultRequests') || []; cs.push(req); db.set('consultRequests', cs); alert('Consultation requested'); document.getElementById('modalConsult').classList.remove('show'); e.target.reset(); });
+
+        // Edit profile (simple inline)
+        $('#editProfileBtn').addEventListener('click', () => {
+            const s = db.get('student'); const name = prompt('Full name', s.name); if (name) { s.name = name; db.set('student', s); renderProfile(); }
+        });
+
+        // View all drives link opens drives page
+        $('#viewAllDrives').addEventListener('click', (e) => { e.preventDefault(); window.open('drives.html', '_blank'); });
+
+        // Initialize
+        function init() { renderProfile(); renderLeftUpcoming(); renderLeftSkills(); renderLeftJobs(); renderCurrentDrives(); renderProjects(); renderRoadmaps(); renderIQ(); }
+        init();
+    </script>
+</body>
+
+</html>
